@@ -1,0 +1,14 @@
+# licensed or bulky data stay local (TAQ via WRDS is never redistributed)
+/data/
+/logs/
+/scratch/
+/runs/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist-py/
+.claude/
+*.tmp
