@@ -154,7 +154,7 @@ class DQN:
 
     @staticmethod
     def prep(f: np.ndarray) -> np.ndarray:
-        return np.clip(np.asarray(f, dtype=float) * FEATURE_SCALE, -5.0, 5.0)
+        return np.clip(np.nan_to_num(np.asarray(f, dtype=float) * FEATURE_SCALE), -5.0, 5.0)
 
     def q(self, f: np.ndarray) -> np.ndarray:
         return self.net(self.prep(f)[None, :])[0]
@@ -164,6 +164,19 @@ class DQN:
 
     def act(self, f: np.ndarray, eps: float) -> int:
         return int(self.rng.integers(self.n_actions)) if self.rng.random() < eps else self.policy(f)
+
+    def save(self, path) -> None:
+        np.savez_compressed(path, **{f"p{i}": p for i, p in enumerate(self.net.params)})
+
+    @staticmethod
+    def load(path) -> "DQN":
+        with np.load(path) as z:
+            params = [z[f"p{i}"].copy() for i in range(len(z.files))]
+        sizes = [params[0].shape[0]] + [params[i].shape[1] for i in range(0, len(params), 2)]
+        agent = DQN(n_in=sizes[0], n_actions=sizes[-1], hidden=tuple(sizes[1:-1]))
+        agent.net.params = params
+        agent.target = copy.deepcopy(agent.net)
+        return agent
 
     def remember(self, f, a, r, f2, done) -> None:
         self.buf.add(self.prep(f), a, r * REWARD_SCALE, self.prep(f2), float(done))

@@ -31,7 +31,8 @@ import pandas as pd
 from ..sim import Market, MarketParams
 
 TARGETED = ("spread_ticks", "depth", "trade_rate", "sd_5m_ticks", "resp_60s_ticks", "sign_ac1")
-UNTARGETED = ("sd_1m_ticks", "p_spread1", "quote_rate_min", "resp_1s_ticks", "resp_300s_ticks", "mean_trade_size")
+UNTARGETED = ("sd_1m_ticks", "p_spread1", "quote_rate_min", "resp_1s_ticks", "resp_300s_ticks", "mean_trade_size",
+              "sign_ac5")
 SIZE_REPS = (30, 100, 150, 200, 300, 700, 1300, 3000, 6000)     # representative sizes of the TAQ size bins
 
 
@@ -125,7 +126,7 @@ def initial_params(name: str, t: dict) -> MarketParams:
         name=name, tick=0.01, p0=round(float(t["mid"]), 2), lo_rate=lo_rate, lo_dist=tuple(dist.tolist()),
         lo_sizes=lo_sizes, lo_size_p=lo_p, cancel_rate=tuple([cancel] * K), lp_band=max(0.0, spread / 2 - 0.5),
         requote_rate=0.5, requote_tol=1.0, max_depth_ticks=int(max(40, 4 * spread)),
-        mo_rate=max(0.005, 0.5 * t["trade_rate"]), mo_persist=float(min(0.9, max(0.0, t["sign_ac1"]))),
+        mo_rate=max(0.005, 0.5 * t["trade_rate"]), mo_run_alpha=1.7,
         mo_sizes=mo_sizes, mo_size_p=mo_p, mo_collar=int(max(10, 2 * spread)),
         inf_rate=max(0.002, 0.05 * t["trade_rate"]), inf_threshold=1.0, inf_sizes=(100, 200), inf_size_p=(0.7, 0.3),
         sigma=t["sd_5m_ticks"] / math.sqrt(300.0), perm_impact=0.002, burn_in=600.0)
@@ -140,7 +141,7 @@ def calibrate(name: str, t: dict, n_iter: int = 16, seeds=tuple(range(101, 113))
         m = sim_moments(p, seeds, hours)
         err = {k: (m[k] - t[k]) / t[k] for k in TARGETED}
         hist.append({"iter": it, **{f"sim_{k}": m[k] for k in m}, "lp_band": p.lp_band, "lo_rate": p.lo_rate,
-                     "mo_rate": p.mo_rate, "mo_persist": p.mo_persist, "sigma": p.sigma, "perm_impact": p.perm_impact,
+                     "mo_rate": p.mo_rate, "mo_run_alpha": p.mo_run_alpha, "sigma": p.sigma, "perm_impact": p.perm_impact,
                      "max_rel_err": max(abs(v) for v in err.values())})
         if verbose:
             print(f"  [{name}] it {it}: " + "  ".join(f"{k} {m[k]:.3g}/{t[k]:.3g}" for k in TARGETED), flush=True)
@@ -152,9 +153,10 @@ def calibrate(name: str, t: dict, n_iter: int = 16, seeds=tuple(range(101, 113))
         sigma = p.sigma * (t["sd_5m_ticks"] / max(m["sd_5m_ticks"], 1e-6)) ** damp
         resp = max(m["resp_60s_ticks"], 0.02)
         perm = min(0.05, max(1e-6, p.perm_impact * (t["resp_60s_ticks"] / resp) ** damp))
-        phi = min(0.95, max(0.0, p.mo_persist + damp * (t["sign_ac1"] - m["sign_ac1"])))
+        # longer runs (smaller alpha) raise the sign autocorrelation
+        alpha = min(3.0, max(1.05, p.mo_run_alpha + damp * 1.5 * (m["sign_ac1"] - t["sign_ac1"])))
         p = replace(p, lp_band=band, lo_rate=lo_rate, mo_rate=mo_rate, inf_rate=0.1 * mo_rate, sigma=sigma,
-                    perm_impact=perm, mo_persist=phi)
+                    perm_impact=perm, mo_run_alpha=alpha)
     return p, hist
 
 

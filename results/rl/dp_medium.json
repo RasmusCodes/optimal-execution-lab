@@ -1,0 +1,10 @@
+{
+ "preset": "medium",
+ "episodes": 20000,
+ "transitions": 200000,
+ "seconds": 1952.1,
+ "visited_share": 0.4177777777777778,
+ "validation_mean_is_bps": 84.25344511235477,
+ "validation_se": 7.0779872850747765,
+ "random_policy_mean_is_bps": 103.14609952590229
+}

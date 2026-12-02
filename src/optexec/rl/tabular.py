@@ -83,6 +83,20 @@ class TabularQ:
     def visited_share(self) -> float:
         return float((self.N > 0).mean())
 
+    def save(self, path) -> None:
+        c = self.cfg
+        np.savez_compressed(path, Q=self.Q, N=self.N, cfg=np.array([c.qty, c.horizon, c.n_steps, c.start, c.settle,
+                                                                     c.improve_min_spread, c.inv_buckets], dtype=float))
+
+    @staticmethod
+    def load(path) -> "TabularQ":
+        with np.load(path) as z:
+            c = z["cfg"]
+            cfg = EnvConfig(int(c[0]), float(c[1]), int(c[2]), float(c[3]), float(c[4]), int(c[5]), int(c[6]))
+            tq = TabularQ(cfg)
+            tq.Q, tq.N = z["Q"].copy(), z["N"].copy()
+        return tq
+
 
 def run_episode(env: ExecEnv, seed: int, act) -> list[tuple]:
     """One episode; ``act(features, step) -> action``. Returns transitions (f, a, r, f2, done)."""

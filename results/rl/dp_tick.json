@@ -1,0 +1,10 @@
+{
+ "preset": "tick",
+ "episodes": 20000,
+ "transitions": 200000,
+ "seconds": 970.3,
+ "visited_share": 0.5456790123456791,
+ "validation_mean_is_bps": 12.404029584474031,
+ "validation_se": 4.362206891074861,
+ "random_policy_mean_is_bps": 41.80162256377142
+}

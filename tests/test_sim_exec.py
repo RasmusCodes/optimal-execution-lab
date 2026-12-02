@@ -68,7 +68,9 @@ def test_seasonality_round_trip():
 
 STRATS = [lambda: ImmediateMarket(), lambda: PassivePeg(), lambda: TWAP(n_slices=6),
           lambda: TWAP(n_slices=6, tactic="aggressive"), lambda: VWAP(n_slices=6),
-          lambda: AlmgrenChriss(MODEL, 1e-6, n_slices=6), lambda: ImplementationShortfall(MODEL, 1e-6, n_slices=6, aim=0.5),
+          lambda: AlmgrenChriss(urgency=2.0, n_slices=6),
+          lambda: AlmgrenChriss(model=MODEL, risk_aversion=1e-6, n_slices=6),
+          lambda: ImplementationShortfall(urgency=2.0, n_slices=6, aim=0.5, sigma=0.35),
           lambda: AdaptiveMicro(dt=10.0)]
 
 

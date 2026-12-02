@@ -78,8 +78,10 @@ def features(ctx, k: int, n_steps: int) -> np.ndarray:
     steps_left = n_steps - k
     q = max(1.0, R / max(steps_left, 1))
     far_sz = v.ask_sz if s == BUY else v.bid_sz
-    return np.array([steps_left / n_steps, R / ctx.parent.qty, float(v.spread), s * v.imbalance,
-                     s * (v.mid - ctx.arrival.mid), min(far_sz / q, 5.0)], dtype=float)
+    move = s * (v.mid - ctx.arrival.mid)
+    spread = float(v.spread) if (v.bid is not None and v.ask is not None) else 10.0   # one side empty: very wide
+    return np.array([steps_left / n_steps, R / ctx.parent.qty, spread, s * v.imbalance,
+                     move if math.isfinite(move) else 0.0, min(far_sz / q, 5.0)], dtype=float)
 
 
 def discretize(f: np.ndarray, n_steps: int, inv_buckets: int) -> tuple[int, int, int, int]:
@@ -127,7 +129,7 @@ class ExecEnv:
         self._settle()
         done = self.k + 1 >= c.n_steps
         if done:
-            for _ in range(60):          # cleanup: cross for the residual (retry if the book is too thin)
+            for _ in range(900):         # cleanup: cross for the residual, once a second until done
                 if ctx.remaining <= 0:
                     break
                 ctx.take(ctx.remaining, "cleanup")
@@ -137,6 +139,8 @@ class ExecEnv:
         new = ctx.fills[self._nf:]
         self._nf = len(ctx.fills)
         m_next = ctx.view(1).mid
+        if not math.isfinite(m_next):        # both sides swept empty: carry the last valid mid
+            m_next = self.m_j
         s, X, tick = self.parent.side, self.parent.qty, v.tick
         p = self.params
         cost_ticks = s * sum(f["qty"] * (f["price"] - self.m_j) for f in new)

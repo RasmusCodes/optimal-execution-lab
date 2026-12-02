@@ -12,3 +12,6 @@ build/
 dist-py/
 .claude/
 *.tmp
+
+# intermediate tuning runs (large; may contain price levels derived from licensed quotes)
+/results/replay/_tuning/

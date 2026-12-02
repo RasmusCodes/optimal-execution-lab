@@ -208,20 +208,31 @@ class VWAP(ScheduleStrategy):
 
 
 class AlmgrenChriss(ScheduleStrategy):
-    """Static optimal trajectory of Almgren & Chriss (2001) for a pre-trade model (sigma, eta, gamma) and risk
-    aversion; computed once at the start."""
+    """Static optimal trajectory of Almgren & Chriss (2001), computed once at the start.
+
+    The trajectory depends on the model only through the urgency kappa: x(t) = X sinh(kappa (T - t)) / sinh(kappa T).
+    Give either ``urgency`` = kappa T directly (as pre-registered), or a pre-trade model and a risk aversion
+    (``model``, ``risk_aversion``), from which kappa follows by ``ac_kappa``."""
     name = "almgren_chriss"
 
-    def __init__(self, model: ACParams, risk_aversion: float, **kw):
+    def __init__(self, urgency: float | None = None, model: ACParams | None = None, risk_aversion: float = 0.0,
+                 **kw):
         super().__init__(**kw)
+        if urgency is None and model is None:
+            raise ValueError("give urgency or (model, risk_aversion)")
+        self.urgency = urgency
         self.model = model
         self.risk_aversion = risk_aversion
 
+    def kappa(self, horizon: float) -> float:
+        if self.urgency is not None:
+            return self.urgency / horizon
+        return ac_kappa(self.model, self.risk_aversion, horizon / self.n_slices)
+
     def fractions(self, ctx):
         N = self.n_slices
-        tau = ctx.parent.horizon / N
-        kappa = ac_kappa(self.model, self.risk_aversion, tau)
         T = ctx.parent.horizon
+        kappa = self.kappa(T)
         t = np.linspace(0.0, T, N + 1)
         if kappa * T < 1e-8:
             return t / T
@@ -236,9 +247,11 @@ class ImplementationShortfall(AlmgrenChriss):
     money, after Almgren & Lorenz 2007) and slows down when it has moved against it."""
     name = "implementation_shortfall"
 
-    def __init__(self, model: ACParams, risk_aversion: float, aim: float = 0.0, **kw):
-        super().__init__(model, risk_aversion, **kw)
+    def __init__(self, urgency: float | None = None, model: ACParams | None = None, risk_aversion: float = 0.0,
+                 aim: float = 0.0, sigma: float | None = None, **kw):
+        super().__init__(urgency, model, risk_aversion, **kw)
         self.aim = aim
+        self.sigma = sigma if sigma is not None else (model.sigma if model is not None else 1.0)  # ticks/sqrt(s)
 
     def _act(self, ctx):
         k = self._k
@@ -248,7 +261,7 @@ class ImplementationShortfall(AlmgrenChriss):
         if R <= 0 or k >= N:
             return
         tau = ctx.parent.horizon / N
-        kappa = ac_kappa(self.model, self.risk_aversion, tau)
+        kappa = self.kappa(ctx.parent.horizon)
         t_next = self._times[min(k + 1, N)]
         if t_next >= ctx.t_end - 1e-9 or T_left <= 0:
             frac_done_next = 1.0
@@ -258,7 +271,7 @@ class ImplementationShortfall(AlmgrenChriss):
             frac_done_next = 1.0 - math.sinh(kappa * (ctx.t_end - t_next)) / math.sinh(kappa * T_left)
         if self.aim:
             v = ctx.view(1)
-            sig = self.model.sigma * math.sqrt(max(ctx.elapsed, tau))
+            sig = self.sigma * math.sqrt(max(ctx.elapsed, tau))
             z = ctx.side * (ctx.arrival.mid - v.mid) / max(sig, 1e-9)   # > 0: price moved in our favour
             frac_done_next = min(1.0, max(0.0, frac_done_next * (1.0 + self.aim * max(-1.0, min(1.0, z)))))
         goal = int(round(frac_done_next * R))

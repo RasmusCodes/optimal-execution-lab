@@ -22,6 +22,20 @@ from ..lob import BUY, SELL
 from ..sim import AGENT, AgentOrder, Market, MarketParams
 
 
+def ffill(x: np.ndarray) -> np.ndarray:
+    """Carry the last finite value forward (a mid is undefined while one side of the book is empty)."""
+    x = np.asarray(x, dtype=float).copy()
+    ok = np.isfinite(x)
+    if ok.all() or not ok.any():
+        return x
+    idx = np.where(ok, np.arange(len(x)), 0)
+    np.maximum.accumulate(idx, out=idx)
+    out = x[idx]
+    first = np.argmax(ok)
+    out[:first] = x[first]
+    return out
+
+
 @dataclass(frozen=True)
 class Parent:
     side: int = BUY
@@ -50,8 +64,11 @@ class View:
 
     @property
     def mid(self) -> float:
+        """Mid price in ticks; one side's price if the other is empty; NaN if the book is empty."""
         if self.bid is not None and self.ask is not None:
             return 0.5 * (self.bid + self.ask)
+        if self.bid is None and self.ask is None:
+            return math.nan
         return float(self.bid if self.bid is not None else self.ask)
 
     @property
@@ -183,7 +200,7 @@ class SimVenue:
 
     def mid_series(self) -> tuple[np.ndarray, np.ndarray]:
         s = self.m.series()
-        return s["t"], 0.5 * (s["bid"] + s["ask"])
+        return s["t"], ffill(0.5 * (s["bid"] + s["ask"]))
 
 
 # ---------------------------------------------------------------------------------------------------- context
@@ -340,8 +357,9 @@ class ExecContext:
         if self.open_orders():
             self.venue.wake_at(self.t + 0.02, "__close__")  # wait for cancel / cleanup confirmations
             return
-        if self.parent.cleanup and self.remaining > 0 and self.t < self.t_end + 60.0:
-            # cross for the residual; if the book could not absorb it (thin side), retry once a second for 60 s
+        if self.parent.cleanup and self.remaining > 0 and self.t < self.t_end + max(60.0, self.parent.post - 5.0):
+            # cross for the residual; if the book could not absorb it (a side swept empty), retry once a second
+            # until done (bounded by the observation window)
             n = self.state.get("_cleanup_attempts", 0)
             self.state["_cleanup_attempts"] = n + 1
             o = self.venue.market(self.side, self.remaining)
@@ -387,7 +405,7 @@ def run_parent(venue, strategy, parent: Parent, record: bool = False) -> Executi
     venue.wake_at(parent.end, "__end__")
     venue.run_until(parent.end + 5.0)
     guard = 0
-    while not ctx.finished and guard < 200:      # residual retries (rare)
+    while not ctx.finished and guard < 4000:     # residual retries when the book was swept empty (rare)
         venue.run_until(venue.now + 1.0)
         guard += 1
     venue.run_until(max(venue.now, parent.end) + parent.post)
@@ -409,7 +427,7 @@ def baseline_mid(params: MarketParams, seed: int, t_end: float, record_dt: float
     m = Market(params, seed, record_dt=record_dt)
     m.run_until(t_end)
     s = m.series()
-    return s["t"], 0.5 * (s["bid"] + s["ask"])
+    return s["t"], ffill(0.5 * (s["bid"] + s["ask"]))
 
 
 __all__ = ["Parent", "View", "SimVenue", "ExecContext", "ExecutionResult", "run_parent", "baseline_mid",

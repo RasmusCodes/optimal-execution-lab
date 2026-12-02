@@ -21,10 +21,10 @@ Independent Poisson streams of background orders act on a price-time-priority bo
 2. **Quote revision**: on a Poisson clock (``requote_rate``) and right after every trade, providers pull quotes
    left more than ``requote_tol`` ticks on the wrong side of their band (market makers react to order flow within
    milliseconds; without this the book lags V and prices trend artificially).
-3. **Noise traders** send marketable orders of random size at total rate 2 ``mo_rate``; the side follows a
-   two-state Markov chain, P(same side as the previous noise order) = (1 + ``mo_persist``)/2, which reproduces
-   the positive autocorrelation of trade signs seen in TAQ (order splitting). Persistent flow is what lets a large
-   per-trade price response coexist with modest volatility (see the propagator discussion in the tutorial).
+3. **Noise traders** send marketable orders of random size at total rate 2 ``mo_rate``, in same-side runs of
+   Pareto length (``mo_run_alpha``): split orders, which reproduce the long memory of trade signs in TAQ (lag-1
+   autocorrelation 0.47, still 0.16 at lag 10). Persistent flow is what lets a large per-trade price response
+   coexist with modest volatility (the propagator discussion in the tutorial).
 4. **Informed traders** arrive at rate ``inf_rate``; one buys only if V exceeds the best ask by at least
    ``inf_threshold`` ticks (and sells symmetrically), with a limit at V -/+ threshold. They trade against quotes
    that V has made stale, which is the adverse-selection risk of a slow resting order (such as ours).
@@ -83,7 +83,7 @@ class MarketParams:
     max_depth_ticks: int = 40
     # market orders
     mo_rate: float = 0.04         # noise market orders per second per side
-    mo_persist: float = 0.0       # sign persistence: P(same side as the previous noise order) = (1 + persist) / 2
+    mo_run_alpha: float = 0.0     # >1: same-side runs of Pareto length, P(L >= l) = l^-alpha (0: independent signs)
     mo_sizes: tuple = (100, 200, 300, 500, 1000)
     mo_size_p: tuple = (0.55, 0.20, 0.10, 0.10, 0.05)
     mo_collar: int = 10           # marketable orders are IOC limits this many ticks through the touch
@@ -335,6 +335,7 @@ class Market:
         self._b_next = {}
         b_start = self.season.to_business(self.t)
         self._mo_side = BUY
+        self._mo_left = 0
         for kind, rate, stream in ((LO_BID, params.lo_rate, self.s_lob), (LO_ASK, params.lo_rate, self.s_loa),
                                    (MO, 2.0 * params.mo_rate, self.s_mob),
                                    (INF, params.inf_rate, self.s_inf), (REQ, params.requote_rate, self.s_req)):
@@ -544,9 +545,18 @@ class Market:
         self._push(self.t + life, CANCEL, oid)
 
     def _mo_arrival(self, s: Stream) -> None:
-        """A noise market order; its side follows a two-state Markov chain (persistent order flow)."""
-        if s.u() >= 0.5 * (1.0 + self.p.mo_persist):
-            self._mo_side = -self._mo_side
+        """A noise market order. With ``mo_run_alpha`` > 1 noise traders split their trades: orders come in
+        same-side runs whose lengths are Pareto distributed, P(L >= l) = l^-alpha, so trade signs have long memory,
+        C(n) ~ n^-(alpha - 1) (Lillo, Mike & Farmer 2005)."""
+        u_side, u_len = s.u(), s.u()            # always drawn: the stream's consumption never depends on state
+        a = self.p.mo_run_alpha
+        if a <= 1.0:
+            self._mo_side = BUY if u_side < 0.5 else SELL
+        else:
+            if self._mo_left <= 0:
+                self._mo_side = BUY if u_side < 0.5 else SELL
+                self._mo_left = int(min(1e6, math.floor(max(u_len, 1e-12) ** (-1.0 / a))))
+            self._mo_left -= 1
         side = self._mo_side
         k = bisect_right(self._mo_szc, s.u())
         ref = self.book.best_ask if side == BUY else self.book.best_bid
