@@ -74,10 +74,11 @@ def engine() -> None:
 
 
 def summarize_sim(name: str) -> dict | None:
-    f = RES / "sim" / name / "rows.parquet"
-    if not f.exists():
+    from optexec.experiments.io import read_rows
+
+    df = read_rows(RES / "sim" / name)
+    if df is None:
         return None
-    df = pd.read_parquet(f)
     cols = ["is_bps", "spread_bps", "drift_bps", "fees_bps", "impact_cost_bps", "timing_cost_bps", "maker_share",
             "passive_fill_rate", "completion_before_cleanup", "markout_passive_60s_bps", "markout_passive_300s_bps",
             "exec_time", "impact_end_bps", "impact_post15m_bps", "vs_vwap_bps", "participation", "qty"]
@@ -130,19 +131,23 @@ def data() -> None:
     sim["kind"] = "simulation (presets calibrated to TAQ training data); evaluation seeds 1..400"
     write("results_sim.json", sim)
     rep = {}
+    from optexec.experiments.io import read_rows
+
     for name in ("test", "test_sensitivity"):
-        f = RES / "replay" / name / "rows.parquet"
-        if f.exists():
-            df = pd.read_parquet(f)
+        df = read_rows(RES / "replay" / name)
+        if df is not None:
             g = df.groupby(["variant", "group", "strategy_key"])
             a = g[["is_bps", "spread_bps", "drift_bps", "maker_share", "passive_fill_rate", "adv_frac"]].mean()
             a["n"] = g.size()
             a["is_sd"] = g.is_bps.std()
             rep[name] = {"rows": a.reset_index().to_dict("records"),
                          "manifest": json.loads((RES / "replay" / name / "manifest.json").read_text(encoding="utf-8"))}
-    summ = RES / "summary" / "headline.json"
+    summ = RES / "summary" / "summary.json"
     if summ.exists():
-        rep["headline"] = json.loads(summ.read_text(encoding="utf-8"))
+        s = json.loads(summ.read_text(encoding="utf-8"))
+        rep["headline"] = {k: s[k] for k in ("replay_up_to_10pct_adv", "sim_base", "validation_choice", "H2b_power_law",
+                                             "H5b") if k in s}
+        write("hypotheses.json", {"rows": s.get("hypotheses", []), "kind": "pre-registered tests (docs/PREREGISTRATION.md)"})
     rep["kind"] = "historical replay backtest on TAQ test days (own impact modelled; not live trading)"
     write("results_replay.json", rep)
     write("manifest.json", {"project": "optimal-execution-lab", "package_version": __version__,

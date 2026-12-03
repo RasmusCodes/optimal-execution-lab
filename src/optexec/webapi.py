@@ -169,9 +169,12 @@ def live_step(dt: float = 0.25, levels: int = 10) -> str:
               for (t, px, q, ag, mk, tk) in m.trades[i0:]]
     _LIVE["trade_idx"] = len(m.trades)
     snap = m.snapshot(levels)
+    # open orders plus the 20 most recently closed ones (the list would otherwise grow with every order ever sent)
+    orders = list(m.agent_orders.values())
+    closed = [o for o in orders if o.done][-20:]
     own = [{"cid": o.cid, "side": o.side, "kind": o.kind, "price": o.price, "qty": o.qty, "filled": o.filled,
             "status": o.status, "ahead": m.queue_ahead(o.cid) if o.status == "live" else None}
-           for o in m.agent_orders.values()]
+           for o in orders if not o.done or o in closed]
     ev = _LIVE["agent"].events
     _LIVE["agent"].events = []
     pos = sum(o.filled * o.side for o in m.agent_orders.values())
@@ -232,10 +235,9 @@ def run_execution(preset: str, cond: str = "{}", strategy: str = "twap", seed: i
         "series": {"t": s["t"][keep], "bid": s["bid"][keep], "ask": s["ask"][keep], "V": s["V"][keep]},
         "baseline": {"t": tb[kb], "mid": mb[kb]},
         "impact": {"t": t_rel, "bps": impact_path(res, base, t_rel)},
-        "fills": [{"t": f["t"], "price": f["price"], "qty": f["qty"], "maker": f["maker"], "mid": f["mid"]}
-                  for f in res.fills],
-        "timeline": res.timeline, "snapshots": snaps,
-        "actions": (res.timeline and None) or None})
+        "fills": [{"t": f["t"], "price": f["price"], "qty": f["qty"], "maker": f["maker"], "mid": f["mid"],
+                   "cid": f["cid"], "cleanup": f["cid"] in set(res.cleanup_cids)} for f in res.fills],
+        "timeline": res.timeline, "snapshots": snaps})
 
 
 def compare(preset: str, cond: str = "{}", strategies: str = '["twap"]', seeds: str = "[1]", qty: int | None = None,

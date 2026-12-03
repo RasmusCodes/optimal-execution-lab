@@ -15,3 +15,7 @@ dist-py/
 
 # intermediate tuning runs (large; may contain price levels derived from licensed quotes)
 /results/replay/_tuning/
+
+# full experiment rows: Parquet and plain CSV stay local; rows.csv.gz is published
+/results/**/rows.parquet
+/results/**/rows.csv

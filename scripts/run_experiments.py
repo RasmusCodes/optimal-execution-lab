@@ -34,6 +34,7 @@ SPECS = {
     "E2": dict(conditions=[{"adv_frac": s} for s in SIZES],
                strategies=["immediate", "passive", "twap", "twap_aggr", "ac"], seeds=range(1, 201)),
     "E3": dict(conditions=GRID, strategies=STRATS, seeds=range(1, 201)),
+    "V1": dict(conditions=[{}], strategies=STRATS, seeds=range(2_000_000, 2_000_200)),   # validation seeds
     "smoke": dict(conditions=[{}], strategies=STRATS, seeds=range(1, 4)),
 }
 

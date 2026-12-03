@@ -1,0 +1,20 @@
+id,description,a,b,metric,n,mean_diff,ci_lo,ci_hi,p,share_a_better,sd_diff,direction,sign_as_predicted,p_holm,material,verdict
+H1a,"passive - twap_aggr, wide preset",passive,twap_aggr,is_bps,400,-90.6999,-93.7286,-87.531,0.0001,0.9725,32.1797,neg,True,0.0019,True,supported
+H1b,(passive - twap_aggr) in tick minus the same in wide (> 0: smaller advantage in tick),,,,400,49.8541,45.7107,53.9391,0.0001,,,pos,True,0.0019,True,supported
+H1c,"(passive - twap_aggr) at double volatility minus at base, wide (> 0: advantage shrinks)",,,,200,-8.44014,-11.0357,-5.75647,0.0001,,,pos,False,0.0019,True,contradicted
+H3b-sim-tick,"adaptive - adaptive_noimb, tick preset",adaptive,adaptive_noimb,is_bps,400,0.0658755,-0.205405,0.344658,0.6271,0.5025,2.78402,neg,False,1,False,not significant
+H4a-tick,"rl_q - twap, tick preset",rl_q,twap,is_bps,400,-1.83863,-3.38825,-0.29799,0.0197,0.6,15.5269,neg,True,0.1182,False,not significant
+H4b-tick,"rl_dqn - twap, tick preset",rl_dqn,twap,is_bps,400,-4.87368,-6.26194,-3.47463,0.0001,0.7125,14.171,neg,True,0.0019,True,supported
+H3b-sim-medium,"adaptive - adaptive_noimb, medium preset",adaptive,adaptive_noimb,is_bps,400,0,0,0,1,0,0,neg,False,1,False,not significant
+H4a-medium,"rl_q - twap, medium preset",rl_q,twap,is_bps,400,5.81448,1.62242,9.91528,0.005,0.4575,42.2382,neg,False,0.035,True,contradicted
+H4b-medium,"rl_dqn - twap, medium preset",rl_dqn,twap,is_bps,400,-12.9154,-16.2116,-9.76347,0.0001,0.6525,33.1012,neg,True,0.0019,True,supported
+H3b-sim-wide,"adaptive - adaptive_noimb, wide preset",adaptive,adaptive_noimb,is_bps,400,0,0,0,1,0,0,neg,False,1,False,not significant
+H4a-wide,"rl_q - twap, wide preset",rl_q,twap,is_bps,400,-1.86061,-4.71893,0.983567,0.2005,0.54,29.3412,neg,True,1,False,not significant
+H4b-wide,"rl_dqn - twap, wide preset",rl_dqn,twap,is_bps,400,-9.15907,-11.9086,-6.43065,0.0001,0.685,28.2609,neg,True,0.0019,True,supported
+H4c-tick,"best RL on validation (rl_dqn) - best classical on validation (passive), tick",rl_dqn,passive,is_bps,400,-0.536885,-4.34959,3.33754,0.7923,0.5025,39.2466,neg,True,1,False,not significant
+H4c-medium,"best RL on validation (rl_dqn) - best classical on validation (passive), medium",rl_dqn,passive,is_bps,400,8.0536,5.79009,10.2191,0.0001,0.2575,22.5739,neg,False,0.0019,True,contradicted
+H4c-wide,"best RL on validation (rl_dqn) - best classical on validation (passive), wide",rl_dqn,passive,is_bps,400,36.4096,33.4004,39.5203,0.0001,0.07,31.2724,neg,False,0.0019,True,contradicted
+H2a,"impact cost - spread cost, twap, medium, orders >= 5% of daily volume (> 0: impact dominates)",,,,600,81.4649,76.7695,86.2078,0.0001,,,pos,True,0.0019,True,supported
+H3b-replay-tick,"adaptive - adaptive_noimb, TAQ replay, tick stocks",adaptive,adaptive_noimb,is_bps,1488,-0.116738,-0.161563,-0.0695406,0.00025,0.491935,0.801937,neg,True,0.0025,False,supported
+H3b-replay-medium,"adaptive - adaptive_noimb, TAQ replay, medium stocks",adaptive,adaptive_noimb,is_bps,2967,0.10308,0.0565544,0.155165,0.00075,0.224806,1.32588,neg,False,0.006,False,contradicted
+H3b-replay-wide,"adaptive - adaptive_noimb, TAQ replay, wide stocks",adaptive,adaptive_noimb,is_bps,5580,0.0720328,0.0527712,0.0912482,0.00025,0.116308,0.758316,neg,False,0.0025,False,contradicted

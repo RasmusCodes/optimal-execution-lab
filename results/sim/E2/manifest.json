@@ -1,0 +1,51 @@
+{
+ "experiment": "E2",
+ "package_version": "0.1.0",
+ "model_version": "oel-1",
+ "git_commit": "b8f639d7f303235ad593b0e0a19c07429e4ce223-dirty",
+ "started_at": "2026-12-02T01:56:29+00:00",
+ "finished_at": "2026-12-02T02:12:33+00:00",
+ "seconds": 964.1,
+ "presets": [
+  "tick",
+  "medium",
+  "wide"
+ ],
+ "conditions": [
+  {
+   "adv_frac": 0.0025
+  },
+  {
+   "adv_frac": 0.005
+  },
+  {
+   "adv_frac": 0.01
+  },
+  {
+   "adv_frac": 0.02
+  },
+  {
+   "adv_frac": 0.05
+  },
+  {
+   "adv_frac": 0.1
+  },
+  {
+   "adv_frac": 0.2
+  }
+ ],
+ "strategies": [
+  "immediate",
+  "passive",
+  "twap",
+  "twap_aggr",
+  "ac"
+ ],
+ "seeds": [
+  1,
+  200
+ ],
+ "n_rows": 21000,
+ "data": "simulator presets calibrated to TAQ training-period moments (results/calibration/presets.json)",
+ "kind": "simulation"
+}

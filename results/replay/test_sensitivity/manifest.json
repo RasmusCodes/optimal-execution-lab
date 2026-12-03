@@ -1,0 +1,41 @@
+{
+ "experiment": "replay_test_sensitivity",
+ "package_version": "0.1.0",
+ "model_version": "oel-1",
+ "git_commit": "b8f639d7f303235ad593b0e0a19c07429e4ce223-dirty",
+ "started_at": "2026-12-02T06:40:39+00:00",
+ "finished_at": "2026-12-02T07:02:18+00:00",
+ "seconds": 1299.5,
+ "days": [
+  "20260601",
+  "20261125"
+ ],
+ "n_days": 124,
+ "strategies": [
+  "immediate",
+  "passive",
+  "twap",
+  "twap_aggr",
+  "is",
+  "adaptive"
+ ],
+ "variants": {
+  "kyle": {
+   "model": "linear"
+  },
+  "no_impact": {
+   "model": "none"
+  },
+  "no_cross_fills": {
+   "model": "sqrt",
+   "Y": 0.5,
+   "cross_fills": false
+  }
+ },
+ "starts": [
+  7200.0
+ ],
+ "n_rows": 60192,
+ "data": "WRDS TAQ millisecond NBBO + WRDS consolidated trades (licensed; not redistributed)",
+ "kind": "historical replay (backtest; impact of own orders modelled)"
+}

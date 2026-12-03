@@ -1,0 +1,170 @@
+# Optimal Execution Lab
+
+**How should you buy $50,000 of a relatively illiquid stock?** This repository is a research laboratory for that
+question: a limit-order-book simulator calibrated to TAQ data for 30 illiquid US stocks, the classical and learned
+execution algorithms, the mathematics behind them (derived step by step and checked against independent methods),
+pre-registered experiments, a historical replay on 124 out-of-sample trading days, and an interactive terminal that
+runs the same Python code in the browser.
+
+[Live demo and write-up](https://rasmuscodes.github.io/projects/optimal-execution/) ·
+[Results](reports/RESULTS.md) · [Mathematical tutorial](docs/tutorial/README.md) ·
+[Pre-registration](docs/PREREGISTRATION.md) · [Calibration](reports/CALIBRATION.md) · [Data](docs/DATA.md) ·
+[API](docs/API.md)
+
+> Research software. It never connects to a broker and never places an order. Simulation results describe a
+> calibrated model market; replay results are backtests with modelled impact of our own orders.
+
+## What I found
+
+Results below are from frozen evaluation seeds (simulator) and test days 2026-06-01 .. 2026-11-25 (TAQ replay),
+after everything was tuned and trained on separate data. Costs are implementation shortfall in basis points of the
+arrival value, positive = cost. Full tables, intervals and the hypothesis tests: [reports/RESULTS.md](reports/RESULTS.md).
+
+1. **Patience paid, and crossing the spread at once was among the most expensive choices.** Resting the order at the
+   near touch (one tick inside a spread of two ticks or more), re-pegging when the price moves away and crossing only
+   what is left at the end had the lowest mean cost in the TAQ replay for orders up to 10% of daily volume in all
+   three groups of stocks: **9.2 bps** for tick-constrained stocks (TWAP 36.0, immediate sweep 21.7), **24.0** for
+   medium spreads (TWAP 46.7, immediate 38.5) and **28.1** for wide spreads (TWAP 48.5, immediate 55.1). The simulator
+   agrees: passive pegging had the lowest, or statistically tied lowest, mean cost in all three calibrated markets
+   (E1, 400 seeds each). The price is variance and incomplete fills: in the replay the passive strategy left on average
+   8% (tick-constrained) to 44% (wide-spread) of the order to the final sweep. The replay's fill rules matter: if an
+   opposite quote at or through our price is *not* counted as a fill (only prints are), the passive strategy's cost
+   for orders up to 10% of daily volume rises from 20.9 to 29.2 bps (11:30 starts), still below implementation
+   shortfall (31.0) and TWAP (41.0) but with a thin margin. Neither the simulator nor the replay models other traders
+   reacting to a large visible order (stepping ahead of it, inferring it), so this advantage is an upper bound.
+2. **When impact dominates.** In the simulator, exact impact (the same market with and without the order) exceeds
+   the spread paid once an order is more than about 2% (tick-constrained, medium) to 5% (wide-spread) of daily volume;
+   for orders of 5% or more, impact exceeded spread cost by 81 bps on average in the medium market (H2a). Above
+   10% of daily volume every strategy is expensive and the passive approach no longer completes.
+3. **Order-book imbalance predicts the next price move but was not worth trading on.** Out of sample, the sign of
+   the next mid move within 10 seconds is predicted from NBBO size imbalance 57% of the time (63% for tick-constrained
+   stocks; 11 million test moves). Rules that cross the spread when the book leans against you changed costs by less
+   than 0.2 bps, and tuning on simulated training seeds switched them off for two of three markets.
+4. **Reinforcement learning beat TWAP but not the best simple strategy.** A Double DQN written in NumPy cut costs vs
+   TWAP by 4.9, 12.9 and 9.2 bps in the three simulated markets (significant after Holm). Tabular Q-learning did not
+   (it was significantly worse than TWAP in the medium market), and the model-based dynamic programme was worse than
+   TWAP in two of three markets. No learned policy beat passive pegging: chosen on validation seeds, the best one was
+   0.5 bps better (not significant), 8.1 and 36.4 bps worse. On TAQ test days, policies trained only in the simulator
+   cost 9–17 bps less than TWAP for wide-spread stocks, were mixed for tick-constrained stocks (the DQN slightly worse
+   than TWAP, Q-learning and the DP better), and none beat passive pegging.
+5. **Robustness.** Rankings were stable when volatility, liquidity, informed flow, latency or the horizon changed
+   (mean Kendall tau 0.84–0.93 against the base ranking). The simulator's ranking of the classical strategies carried
+   over to the TAQ replay for wide-spread stocks (tau 0.71) but much less for tick-constrained (0.36) and medium (0.14)
+   stocks, which is the main reason to test on history as well.
+6. **Surprises and negative results.** Doubling volatility *widened* the passive strategy's advantage over aggressive
+   slicing (the pre-registered expectation was the opposite). The simulator's impact grows roughly linearly with order
+   size for two of three markets (fitted exponent 1.0) instead of the square-root law found in metaorder studies. The
+   hand-built adaptive strategy lost to plain TWAP everywhere.
+
+## What is inside
+
+| Part | Contents |
+|---|---|
+| **Order book** (`lob.py`) | price-time priority, limit / market / IOC orders, cancellations, size reductions, partial fills, queue position, self-trade prevention; differential test against a naive reference book |
+| **Simulator** (`sim.py`) | event-driven market: liquidity providers (Cont–Stoikov–Talreja placement), quote revision, long-memory noise flow (Pareto order splitting), informed traders, hidden value with Kyle-type permanent impact, intraday activity curve, latency, common random numbers for exact causal impact |
+| **Execution** (`execution/`) | immediate, passive pegging, TWAP, VWAP, Almgren–Chriss, adaptive implementation shortfall, a microstructure-adaptive strategy; overfill-safe context with delayed fills and a public-data queue estimate; historical replay venue on TAQ |
+| **Theory** (`theory/`) | Almgren–Chriss (closed form, frontier), propagator and Obizhaeva–Wang, Cartea–Jaimungal HJB, Guéant–Lehalle–Fernandez-Tapia limit-order liquidation, Bertsimas–Lo DP, Kyle, Glosten–Milgrom, Roll, power-law impact fits |
+| **Dynamic programming and RL** (`mdp.py`, `rl/`) | value / policy iteration and LP, backward induction, the execution MDP (rewards telescope exactly to shortfall), tabular Q-learning, fitted Q-iteration, model-based DP, a Double DQN with hand-written backpropagation |
+| **Metrics** (`execution/metrics.py`) | shortfall and its decomposition, exact impact vs timing cost, slippage vs VWAP and TWAP, fill probability, completion, markouts (adverse selection), execution time, mean-variance and CARA risk adjustment |
+| **Data** (`data/`, `calibrate/`) | WRDS TAQ pull (ex-ante universe, survivorship-free), cleaning, per stock-day statistics, calibration by the method of moments |
+| **Terminal** (`web/`) | live simulated book with order entry and queue positions, execution lab with replay, strategy comparison, results, interactive mathematics, data |
+
+Every important algorithm is implemented from scratch with NumPy and checked against a trusted library or an
+independent method: SciPy's banded solver and L-BFGS (Almgren–Chriss), SLSQP (propagator), RK45 and a brute-force DP
+(HJB / Riccati), `expm` and Monte Carlo (GLFT), `linprog` and enumeration (MDPs), exact Q* (Q-learning), finite
+differences and PyTorch autograd (DQN). The [tutorial](docs/tutorial/README.md) derives each one.
+
+## Quick start
+
+```bash
+python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt && pip install --no-deps -e .
+python -m pytest -q -m "not slow"                  # about 1 minute; no market data needed
+python -m optexec run --preset wide --strategy is --seed 1
+python -m optexec compare --preset tick --strategies twap,passive,immediate,rl_dqn --seeds 1-20
+```
+
+To open the terminal locally: `python -m http.server 8000` in the repository and visit
+<http://127.0.0.1:8000/web/index.html> (it loads Pyodide and Plotly from jsDelivr).
+
+## Reproducing everything
+
+Simulator experiments need only this repository. The TAQ parts need a WRDS subscription ([docs/DATA.md](docs/DATA.md)).
+
+```bash
+python scripts/taq_pull.py universe && python scripts/taq_pull.py pull     # WRDS: 415 days, ~75 min, 1.8 GB
+python scripts/taq_stats.py                                                # per stock-day statistics
+python scripts/calibrate_presets.py && python scripts/replay_params.py      # calibration (training days only)
+python scripts/empirical_taq.py imbalance && python scripts/empirical_taq.py propagator && python scripts/empirical_taq.py profiles
+python scripts/train_policies.py adaptive                                  # training seeds -> validation choice
+python scripts/train_policies.py qlearn --preset tick                      # also medium, wide
+python scripts/train_policies.py dqn --preset tick                         # also medium, wide
+python scripts/train_policies.py dp
+python scripts/run_replay.py tune
+python scripts/run_experiments.py V1 && python scripts/run_experiments.py E1   # also E2, E3
+python scripts/run_replay.py eval && python scripts/run_replay.py sens
+python scripts/results_report.py && python scripts/make_reports.py calibration
+python scripts/export_results.py && python scripts/build_web.py && python scripts/make_figures.py all
+```
+
+Runs are deterministic for a given seed (separate PCG64 streams per random process). With five worker processes on a
+laptop, the simulator experiments (V1, E1, E2, E3: 114,600 parent orders) took 75 minutes and the replay (120,420
+parent orders plus the sensitivity runs) 66 minutes.
+
+## Repository layout
+
+```
+src/optexec/        package (lob, sim, execution, theory, mdp, rl, data, calibrate, experiments, webapi, integrations)
+tests/              51 tests: differential order book, known-answer theory checks, MDP/RL, simulator and engine invariants
+scripts/            data pull, calibration, training, experiments, reports, exports, web build
+docs/tutorial/      nine chapters of derivations; docs/figures/ their figures
+docs/               PREREGISTRATION.md, DATA.md, API.md
+results/            calibration, empirical aggregates, learned policies, experiment rows (CSV/Parquet), summaries, qros manifests
+reports/            RESULTS.md, CALIBRATION.md, figures
+web/                the browser terminal (vanilla JS modules, Plotly, Pyodide)
+schemas/            JSON schema of a result row
+quant-project.json  machine-readable project metadata
+```
+
+## Data and what is not in this repository
+
+TAQ, the WRDS intraday indicators and CRSP are licensed and stay out of the repository (`/data/` is ignored). The
+repository publishes only aggregates (per stock-day statistics summarised by stock or group, calibrated parameters,
+response functions, intraday volume shares) and strategy results in relative terms (basis points); absolute price
+levels from the replay are kept local. Without WRDS access, every simulator experiment, all tests and the terminal
+still run.
+
+## Integration with the wider research platform
+
+`quant-project.json` describes entry points, outputs, schemas, splits and data provenance. Each experiment writes a
+manifest (package and model version, git commit, UTC timestamps, seeds, data provenance); `results/summary/` holds the
+hypothesis table and per-strategy summaries in JSON and CSV; `results/qros/` holds one
+[quant-research-os](https://github.com/RasmusCodes/quant-research-os) run manifest per experiment, preset and
+strategy. Nothing here requires the central platform to run.
+
+## Limitations
+
+* **No strategic counterparties.** Background traders never detect or react to our order beyond the mechanical
+  effect on the book and the market-wide price response. Passive strategies are therefore flattered in both the
+  simulator and the replay.
+* **One venue, displayed liquidity only.** No fragmentation, midpoint or hidden liquidity, auctions or retail
+  internalisation in the simulator; in the replay, only lit prints can fill a resting order.
+* **Calibration misses** (reported in [CALIBRATION.md](reports/CALIBRATION.md)): the immediate price response is too
+  small in two presets, one-tick spreads are rarer than in TAQ, the wide market revises quotes too often, sign memory
+  beyond lag 5 is about half the measured value, and impact is close to linear in size.
+* **Replay assumptions.** The depth beyond the NBBO is modelled; our own impact follows the square-root law with
+  Y = 0.5 (sensitivity: Kyle lambda, no impact, no crossing-quote fills). Results for orders above 10% of daily volume
+  mostly reflect those assumptions.
+* **One sample period** (April 2025 – November 2026) and 30 stocks; no claim is made that these costs persist.
+
+## Related projects
+
+[hft-sim](https://github.com/RasmusCodes/hft-sim) (Rust exchange and HFT simulator, replay validated on Nasdaq ITCH),
+[multi-venue-smart-router](https://github.com/RasmusCodes/multi-venue-smart-router) (routing child orders across
+venues), [rl-trading-lab](https://github.com/RasmusCodes/rl-trading-lab) (RL for trading decisions),
+[quant-research-os](https://github.com/RasmusCodes/quant-research-os) (experiment registry). This lab focuses on the
+parent-order problem: how much to trade when, and how.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

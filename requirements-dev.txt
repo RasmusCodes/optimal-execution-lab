@@ -1,0 +1,7 @@
+# Enough to run the tests, the simulator, the experiments and the reports (no WRDS access needed).
+numpy>=1.26
+scipy>=1.11
+pandas>=2.2
+pyarrow>=15
+matplotlib>=3.8
+pytest>=8

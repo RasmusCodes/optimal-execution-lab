@@ -1,0 +1,72 @@
+{
+  "schema": "qros.run-manifest/1",
+  "project": "optimal-execution-lab",
+  "experiment": {
+    "name": "E3 tick vwap",
+    "family": "E3-tick",
+    "tags": [
+      "execution",
+      "simulation",
+      "E3"
+    ],
+    "notes": "shortfall in bps of arrival notional; positive = cost",
+    "model": "vwap",
+    "model_version": "oel-1"
+  },
+  "code": {
+    "language": "python",
+    "commit": "b8f639d7f303235ad593b0e0a19c07429e4ce223",
+    "dirty": true,
+    "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
+    "entry_point": "scripts/run_experiments.py",
+    "command": [
+      "python",
+      "scripts/run_experiments.py",
+      "E3"
+    ]
+  },
+  "params": {
+    "strategy": "vwap",
+    "preset": "tick",
+    "conditions": [
+      "horizon=300.0",
+      "horizon=7200.0",
+      "inf=0.0",
+      "inf=3.0",
+      "latency=0.02",
+      "latency=0.2",
+      "liq=0.5",
+      "liq=2.0",
+      "vol=0.5",
+      "vol=2.0"
+    ],
+    "parent": "buy $50,000 over 30 min (base)"
+  },
+  "data": [
+    {
+      "role": "calibration",
+      "dataset": "simulator-presets",
+      "path": "../calibration/presets.json",
+      "sha256": "88ec9adedf8fdc1800b90517ba0eb51ebb4834a6665df6fee6cd2df51c1c727a",
+      "source": "TAQ training-period aggregates"
+    }
+  ],
+  "results": {
+    "metrics": {
+      "mean_is_bps": 13.930877843234315,
+      "mean_spread_bps": -1.2827330383575455,
+      "mean_drift_bps": 15.396297829811973,
+      "mean_fees_bps": -0.18268694822011133,
+      "mean_impact_cost_bps": 14.919213764133724,
+      "mean_timing_cost_bps": 0.4770840656782478,
+      "mean_maker_share": 0.6243653948772678,
+      "mean_passive_fill_rate": 0.5476695717027161,
+      "mean_completion_before_cleanup": 0.9662311232657417,
+      "mean_markout_passive_60s_bps": 4.344141091614976,
+      "sd_is_bps": 50.27614963065308,
+      "n_runs": 2000.0
+    }
+  },
+  "started_at": "2026-12-03T00:56:35Z",
+  "finished_at": "2026-12-03T00:56:36Z"
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "rasmusquant.project/1",
+  "name": "optimal-execution-lab",
+  "title": "Optimal Execution Lab",
+  "summary": "How to execute a large order in an illiquid stock: an order-book simulator calibrated to TAQ data for 30 illiquid US stocks, classical and learned execution algorithms, stochastic control and dynamic programming, pre-registered experiments and a historical replay on TAQ.",
+  "package": "optexec",
+  "version": "0.1.0",
+  "model_version": "oel-1",
+  "license": "MIT",
+  "repository": "https://github.com/RasmusCodes/optimal-execution-lab",
+  "demo": "https://rasmuscodes.github.io/projects/optimal-execution/",
+  "app": "https://rasmuscodes.github.io/apps/optimal-execution/",
+  "domains": ["market microstructure", "optimal execution", "transaction cost analysis", "stochastic control", "dynamic programming", "reinforcement learning"],
+  "status": "complete",
+  "language": "python",
+  "python": ">=3.12",
+  "entry_points": {
+    "cli": "python -m optexec {info|run|compare}",
+    "tests": "python -m pytest -q -m 'not slow'",
+    "experiments": "python scripts/run_experiments.py {V1|E1|E2|E3}",
+    "replay": "python scripts/run_replay.py {tune|eval|sens}",
+    "reports": "python scripts/results_report.py && python scripts/make_reports.py calibration",
+    "web_assets": "python scripts/build_web.py"
+  },
+  "api": {
+    "python": [
+      "optexec.lob.OrderBook",
+      "optexec.sim.Market, optexec.sim.MarketParams",
+      "optexec.execution.core.run_parent, SimVenue, Parent",
+      "optexec.execution.replay.ReplayVenue, ReplayImpact",
+      "optexec.execution.strategies.{ImmediateMarket, PassivePeg, TWAP, VWAP, AlmgrenChriss, ImplementationShortfall, AdaptiveMicro}",
+      "optexec.execution.metrics.summarize",
+      "optexec.theory.{almgren_chriss, propagator, cartea_jaimungal, glft, bertsimas_lo, microstructure}",
+      "optexec.mdp, optexec.rl.{env, tabular, dqn}",
+      "optexec.webapi (JSON in/out; also runs in Pyodide)"
+    ],
+    "docs": "docs/API.md"
+  },
+  "outputs": [
+    {"path": "results/sim/{V1,E1,E2,E3}/rows.csv", "kind": "simulation", "schema": "schemas/execution_result.schema.json", "manifest": "results/sim/*/manifest.json"},
+    {"path": "results/replay/{test,test_sensitivity}/rows.csv", "kind": "backtest (historical replay)", "schema": "schemas/execution_result.schema.json", "manifest": "results/replay/*/manifest.json"},
+    {"path": "results/summary/summary.json", "kind": "summary", "description": "hypothesis tests, validation choices, fits"},
+    {"path": "results/summary/hypotheses.csv", "kind": "summary"},
+    {"path": "results/qros/*.json", "kind": "quant-research-os run manifests", "schema": "https://github.com/RasmusCodes/quant-research-os/blob/main/schemas/run-manifest.schema.json"},
+    {"path": "results/calibration/*.json", "kind": "calibration (historical aggregates)"},
+    {"path": "results/empirical/*", "kind": "historical (TAQ aggregates)"},
+    {"path": "reports/RESULTS.md", "kind": "report"},
+    {"path": "reports/CALIBRATION.md", "kind": "report"}
+  ],
+  "data_provenance": [
+    {"name": "WRDS TAQ millisecond NBBO and consolidated trades", "period": "2025-04-01..2026-11-25", "licensed": true, "published": "aggregates only"},
+    {"name": "WRDS Intraday Indicators", "period": "2025-01-02..2026-11-25", "licensed": true, "published": "no"},
+    {"name": "CRSP daily stock file v2 (share types, 2025-03-31)", "licensed": true, "published": "no"},
+    {"name": "simulated markets", "licensed": false, "published": "yes"}
+  ],
+  "splits": {"train": ["2025-04-01", "2025-12-31"], "validation": ["2026-01-02", "2026-05-29"], "test": ["2026-06-01", "2026-11-25"], "simulator_seeds": {"train": "1000000+", "validation": "2000000+", "evaluation": "1..400"}},
+  "preregistration": "docs/PREREGISTRATION.md",
+  "related": ["https://github.com/RasmusCodes/hft-sim", "https://github.com/RasmusCodes/multi-venue-smart-router", "https://github.com/RasmusCodes/rl-trading-lab", "https://github.com/RasmusCodes/quant-research-os"]
+}

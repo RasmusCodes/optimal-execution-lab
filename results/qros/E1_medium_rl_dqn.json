@@ -1,0 +1,63 @@
+{
+  "schema": "qros.run-manifest/1",
+  "project": "optimal-execution-lab",
+  "experiment": {
+    "name": "E1 medium rl_dqn",
+    "family": "E1-medium",
+    "tags": [
+      "execution",
+      "simulation",
+      "E1"
+    ],
+    "notes": "shortfall in bps of arrival notional; positive = cost",
+    "model": "rl_dqn",
+    "model_version": "oel-1"
+  },
+  "code": {
+    "language": "python",
+    "commit": "b8f639d7f303235ad593b0e0a19c07429e4ce223",
+    "dirty": true,
+    "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
+    "entry_point": "scripts/run_experiments.py",
+    "command": [
+      "python",
+      "scripts/run_experiments.py",
+      "E1"
+    ]
+  },
+  "params": {
+    "strategy": "rl_dqn",
+    "preset": "medium",
+    "conditions": [
+      "base"
+    ],
+    "parent": "buy $50,000 over 30 min (base)"
+  },
+  "data": [
+    {
+      "role": "calibration",
+      "dataset": "simulator-presets",
+      "path": "../calibration/presets.json",
+      "sha256": "88ec9adedf8fdc1800b90517ba0eb51ebb4834a6665df6fee6cd2df51c1c727a",
+      "source": "TAQ training-period aggregates"
+    }
+  ],
+  "results": {
+    "metrics": {
+      "mean_is_bps": 66.31136136564716,
+      "mean_spread_bps": 20.165596124736943,
+      "mean_drift_bps": 44.46841461123635,
+      "mean_fees_bps": 1.6773506296738798,
+      "mean_impact_cost_bps": 38.029414998719965,
+      "mean_timing_cost_bps": 6.438999612516377,
+      "mean_maker_share": 0.349182749850389,
+      "mean_passive_fill_rate": 0.19407464825662588,
+      "mean_completion_before_cleanup": 0.4743634051466188,
+      "mean_markout_passive_60s_bps": 9.408967761983005,
+      "sd_is_bps": 85.00881944641482,
+      "n_runs": 400.0
+    }
+  },
+  "started_at": "2026-12-03T00:55:33Z",
+  "finished_at": "2026-12-03T00:55:33Z"
+}

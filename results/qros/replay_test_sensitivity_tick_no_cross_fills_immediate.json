@@ -1,0 +1,68 @@
+{
+  "schema": "qros.run-manifest/1",
+  "project": "optimal-execution-lab",
+  "experiment": {
+    "name": "replay test_sensitivity tick no_cross_fills immediate",
+    "family": "replay-tick",
+    "tags": [
+      "execution",
+      "backtest",
+      "taq"
+    ],
+    "model": "immediate",
+    "model_version": "oel-1"
+  },
+  "code": {
+    "language": "python",
+    "commit": "b8f639d7f303235ad593b0e0a19c07429e4ce223",
+    "dirty": true,
+    "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
+    "entry_point": "scripts/run_replay.py",
+    "command": [
+      "python",
+      "scripts/run_replay.py",
+      "eval"
+    ]
+  },
+  "params": {
+    "strategy": "immediate",
+    "spread_group": "tick",
+    "impact_variant": "no_cross_fills"
+  },
+  "data": [
+    {
+      "role": "market-data",
+      "dataset": "wrds-taq-days",
+      "sha256": "ddd46a8adde382240cb47be0744bbb207daeb4b5b86fb73bed252a42f8be6042",
+      "source": "WRDS TAQ (licensed)",
+      "license": "WRDS subscription",
+      "licensed": true
+    }
+  ],
+  "results": {
+    "metrics": {
+      "mean_is_bps": 19.04074729434992,
+      "mean_spread_bps": 12.516579379039246,
+      "mean_drift_bps": -0.007012622720897616,
+      "mean_fees_bps": 6.531180538031573,
+      "mean_maker_share": 0.0,
+      "mean_passive_fill_rate": NaN,
+      "mean_completion_before_cleanup": 1.0,
+      "mean_markout_passive_60s_bps": NaN,
+      "sd_is_bps": 19.26722049619968,
+      "n_runs": 496.0
+    }
+  },
+  "periods": {
+    "train": [
+      "2025-04-01",
+      "2025-12-31"
+    ],
+    "test": [
+      "2026-06-01",
+      "2026-11-25"
+    ]
+  },
+  "started_at": "2026-12-03T00:57:17Z",
+  "finished_at": "2026-12-03T00:57:17Z"
+}

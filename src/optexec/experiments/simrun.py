@@ -80,8 +80,8 @@ def run(name: str, presets: list[str], conditions: list[dict], strategies: list[
                     print(f"  {name}: {i}/{len(tasks)} tasks, {el:.0f}s, eta {el / i * (len(tasks) - i) / 60:.1f} min",
                           flush=True)
     df = pd.DataFrame(rows).sort_values(["preset", "cond", "strategy_key", "seed"]).reset_index(drop=True)
-    df.to_parquet(out_dir / "rows.parquet", index=False)
-    df.to_csv(out_dir / "rows.csv", index=False, float_format="%.6g")
+    df.to_parquet(out_dir / "rows.parquet", index=False)                       # local (git-ignored)
+    df.to_csv(out_dir / "rows.csv.gz", index=False, float_format="%.6g", compression="gzip")   # published
     root = F.ROOT
     manifest = {
         "experiment": name, "package_version": __version__, "model_version": MODEL_VERSION, "git_commit": git_commit(root),

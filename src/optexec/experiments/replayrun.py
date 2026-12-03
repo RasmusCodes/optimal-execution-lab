@@ -19,6 +19,7 @@ import pandas as pd
 from .. import MODEL_VERSION, __version__
 
 STARTS = (1800.0, 7200.0, 12600.0)          # 10:00, 11:30, 13:00 (seconds after the open)
+PRICE_COLUMNS = ("arrival_mid", "avg_price", "market_vwap", "notional", "is_dollars", "market_volume")
 
 
 def _init_worker() -> None:
@@ -117,8 +118,13 @@ def run(name: str, days: list[str], days_dir: Path, params: dict, groups: dict, 
     df = pd.DataFrame(rows)
     if len(df):
         df = df.sort_values(["variant", "strategy_key", "sym", "date", "start"]).reset_index(drop=True)
-    df.to_parquet(out_dir / "rows.parquet", index=False)
-    df.to_csv(out_dir / "rows.csv", index=False, float_format="%.6g")
+    # absolute price levels come from licensed quotes: keep them only in the git-ignored data/ folder
+    private = F.ROOT / "data" / "derived" / f"replay_{name}_full.parquet"
+    private.parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(private, index=False)
+    pub = df.drop(columns=[c for c in PRICE_COLUMNS if c in df.columns])
+    pub.to_parquet(out_dir / "rows.parquet", index=False)                      # local (git-ignored)
+    pub.to_csv(out_dir / "rows.csv.gz", index=False, float_format="%.6g", compression="gzip")  # published
     manifest = {"experiment": name, "package_version": __version__, "model_version": MODEL_VERSION,
                 "git_commit": git_commit(F.ROOT), "started_at": started,
                 "finished_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
