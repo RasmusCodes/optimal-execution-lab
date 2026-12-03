@@ -132,7 +132,8 @@ TAQ, the WRDS intraday indicators and CRSP are licensed and stay out of the repo
 repository publishes only aggregates (per stock-day statistics summarised by stock or group, calibrated parameters,
 response functions, intraday volume shares) and strategy results in relative terms (basis points); absolute price
 levels from the replay are kept local. Without WRDS access, every simulator experiment, all tests and the terminal
-still run.
+still run. The universe was fixed before the sample and never refreshed: NVEE and USM stopped trading in August 2025
+and UDMY in May 2026, so 27 of the 30 stocks appear in the test period.
 
 ## Integration with the wider research platform
 

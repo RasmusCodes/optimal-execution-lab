@@ -215,10 +215,35 @@ def simulator() -> None:
     save(fig, "calibration_fit")
 
 
+def cover() -> None:
+    """Website card: replay test-period mean shortfall for orders up to 10% of daily volume, by spread group."""
+    s = json.loads((ROOT / "results" / "summary" / "summary.json").read_text(encoding="utf-8"))["replay_up_to_10pct_adv"]
+    strats = [("passive", "Passive, pegged"), ("is", "Impl. shortfall"), ("immediate", "Immediate sweep"),
+              ("twap", "TWAP")]
+    groups = [("tick", "Tick-constrained"), ("medium", "Medium spread"), ("wide", "Wide spread")]
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    w = 0.2
+    for j, (k, lab) in enumerate(strats):
+        vals = [s[g]["means"][k] for g, _ in groups]
+        ax.bar(np.arange(3) + (j - 1.5) * w, vals, w * 0.92, color=[C[2], C[0], C[1], C[6]][j], label=lab)
+    ax.set_xticks(range(3), [g for _, g in groups])
+    ax.set_ylabel("mean implementation shortfall (bps)")
+    ax.set_title("Buying $50,000 in 30 minutes: 27 illiquid US stocks, 124 out-of-sample days\n"
+                 "(TAQ replay, orders up to 10% of daily volume)")
+    ax.legend(ncol=4, loc="upper left", fontsize=8)
+    FIG.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(FIG / "cover.png", dpi=150)
+    plt.close(fig)
+    print("wrote cover")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["theory", "empirical", "simulator", "all"])
+    ap.add_argument("what", choices=["theory", "empirical", "simulator", "cover", "all"])
     a = ap.parse_args()
+    if a.what in ("cover", "all"):
+        cover()
     if a.what in ("theory", "all"):
         theory()
     if a.what in ("empirical", "all"):
