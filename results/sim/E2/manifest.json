@@ -1,11 +1,11 @@
 {
  "experiment": "E2",
- "package_version": "0.1.0",
- "model_version": "oel-1",
- "git_commit": "b8f639d7f303235ad593b0e0a19c07429e4ce223-dirty",
- "started_at": "2026-12-02T01:56:29+00:00",
- "finished_at": "2026-12-02T02:12:33+00:00",
- "seconds": 964.1,
+ "package_version": "0.2.0",
+ "model_version": "oel-2",
+ "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
+ "started_at": "2026-12-04T01:01:56+00:00",
+ "finished_at": "2026-12-04T01:10:48+00:00",
+ "seconds": 532.0,
  "presets": [
   "tick",
   "medium",
