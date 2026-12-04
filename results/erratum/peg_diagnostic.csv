@@ -1,0 +1,10 @@
+preset,rule,n,is_bps,posts,reposts_up,reposts_down,reposts_same,maker_share,spread_bps,drift_bps
+medium,oel-1 (own order in the book),50,48.919,576.42,9.4,9.08,556.94,0.442047,18.8337,29.0312
+medium,oel-2 (corrected),50,73.2965,4.64,3.64,0,0,0.473615,24.9269,47.5265
+medium,two-way peg (exploratory),50,37.6732,29.22,13.3,14.92,0,0.424692,16.4907,20.0127
+tick,oel-1 (own order in the book),50,15.7856,10.16,2.08,0.1,6.98,0.9992,-7.80066,26.5791
+tick,oel-2 (corrected),50,15.9798,3.06,2.06,0,0,1,-7.80474,26.7833
+tick,two-way peg (exploratory),50,13.2484,3.88,2.14,0.74,0,1,-7.99992,24.2471
+wide,oel-1 (own order in the book),50,-23.4116,811.98,46.6,39.56,724.82,0.843408,-21.7076,-1.28962
+wide,oel-2 (corrected),50,16.0864,8.06,7.06,0,0,0.91027,-11.3157,27.9301
+wide,two-way peg (exploratory),50,-26.9615,89.88,48.1,40.78,0,0.843643,-22.9694,-3.5773

@@ -3,6 +3,7 @@
     python scripts/run_replay.py tune --workers 6     # adaptive thresholds per spread group: train days -> pick on validation days
     python scripts/run_replay.py eval --workers 6     # all strategies, test days, central impact model
     python scripts/run_replay.py sens --workers 6     # sensitivity: Kyle-lambda impact, no impact, no crossing-quote fills
+    python scripts/run_replay.py x2way --workers 6    # exploratory: one-way vs two-way peg, central and no crossing fills
 
 Outputs: results/replay/<name>/rows.parquet, rows.csv, manifest.json; results/tuning/adaptive_replay.json.
 """
@@ -109,13 +110,22 @@ def cmd_sens(a) -> None:
         workers=a.workers, starts=(7200.0,), adaptive_kw=tuned())
 
 
+def cmd_x2way(a) -> None:
+    """Exploratory (not pre-registered): the two-way peg on the test days, central model and without
+    crossing-quote fills, every start; paired with the evaluation rows of the other strategies."""
+    params, groups, days = setup()
+    run("replay_x_passive_2way", days["test"], DATA / "days", params, groups, ["passive", "passive_2way"],
+        {**CENTRAL, "no_cross_fills": SENS["no_cross_fills"]}, OUT / "x_passive_2way", workers=a.workers,
+        adaptive_kw=None)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=["tune", "eval", "sens"])
+    ap.add_argument("what", choices=["tune", "eval", "sens", "x2way"])
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--n-days", type=int, default=20)
     a = ap.parse_args()
-    {"tune": cmd_tune, "eval": cmd_eval, "sens": cmd_sens}[a.what](a)
+    {"tune": cmd_tune, "eval": cmd_eval, "sens": cmd_sens, "x2way": cmd_x2way}[a.what](a)
 
 
 if __name__ == "__main__":

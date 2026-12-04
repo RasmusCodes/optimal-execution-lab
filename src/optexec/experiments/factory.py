@@ -43,11 +43,16 @@ def touch_depth(preset: str) -> float:
     return float(doc["fit"][preset]["targets"]["depth"])
 
 
-def predator_params(D: float, m: float) -> dict:
-    """E4 predators at intensity m, scaled to touch depth D (docs/PREREGISTRATION.md, addendum)."""
+def predator_params(D: float, m: float, kind: str = "front") -> dict:
+    """E4 strategic counterparties at intensity m, scaled to touch depth D (docs/PREREGISTRATION.md, addendum).
+
+    kind "front": front-runners (marketable buying ahead of a detected large buyer, penny-jumping, unwinding);
+    kind "penny": the same rules without the marketable buying (penny-jumping and unwinding only)."""
+    if kind not in ("front", "penny"):
+        raise ValueError(kind)
     return dict(pred_rate=1.0, pred_size_thresh=3.0 * D, pred_detect_secs=5.0, pred_vol_thresh=3.0 * D,
-                pred_window=60.0, pred_front_qty=int(round(m * D)), pred_max_inv=int(round(4.0 * m * D)),
-                pred_penny_qty=100, pred_markup=1, pred_hold_secs=300.0)
+                pred_window=60.0, pred_front_qty=int(round(m * D)) if kind == "front" else 0,
+                pred_max_inv=int(round(4.0 * m * D)), pred_penny_qty=100, pred_markup=1, pred_hold_secs=300.0)
 
 
 def conditioned(p: MarketParams, cond: dict) -> MarketParams:
@@ -57,8 +62,12 @@ def conditioned(p: MarketParams, cond: dict) -> MarketParams:
         q = q.with_(latency=float(cond["latency"]))
     if cond.get("no_season"):
         q = q.with_(seasonality=None)
-    if cond.get("pred"):
-        q = q.with_(**predator_params(touch_depth(p.name), float(cond["pred"])))
+    if cond.get("pred") and cond.get("pj"):
+        raise ValueError("one predator kind per condition")
+    if cond.get("pred"):                       # front-runners at intensity m
+        q = q.with_(**predator_params(touch_depth(p.name), float(cond["pred"]), "front"))
+    if cond.get("pj"):                         # penny-jumpers (no marketable buying)
+        q = q.with_(**predator_params(touch_depth(p.name), float(cond["pj"]), "penny"))
     return q
 
 
@@ -91,6 +100,8 @@ def build(name: str, preset: str, p: MarketParams):
         return PassivePeg()
     if name == "passive_iceberg":
         return PassivePeg(max_display=int(round(touch_depth(preset))))
+    if name == "passive_2way":                  # exploratory (added after the oel-2 correction)
+        return PassivePeg(two_way=True)
     if name == "twap":
         return TWAP(n_slices=N_SLICES)
     if name == "twap_aggr":

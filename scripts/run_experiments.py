@@ -3,6 +3,8 @@
     python scripts/run_experiments.py E1 --workers 6      # all strategies, base conditions, seeds 1..400
     python scripts/run_experiments.py E2 --workers 6      # order size 0.25% .. 20% of daily volume
     python scripts/run_experiments.py E3 --workers 6      # robustness grid (one condition changed at a time)
+    python scripts/run_experiments.py E4 --workers 6      # strategic counterparties (pre-registration addendum)
+    python scripts/run_experiments.py X1 --workers 6      # exploratory: two-way peg on E1's seeds
     python scripts/run_experiments.py smoke               # a few seeds of everything (not an evaluation)
 
 Each writes results/sim/<name>/rows.parquet, rows.csv and manifest.json.
@@ -25,6 +27,9 @@ from optexec.experiments.simrun import run  # noqa: E402
 
 PRESETS = ["tick", "medium", "wide"]
 STRATS = F.ALL + ["adaptive_noimb"]
+E4_STRATS = ["passive", "passive_iceberg", "twap", "twap_aggr", "immediate", "is", "rl_dqn",
+             "passive_2way"]                                     # the last one descriptive only (exploratory)
+E4_CONDS = [{}, {"pj": 1}, {"pred": 1}, {"pred": 3}]     # none, penny-jumpers, front-runners m = 1 and m = 3
 SIZES = [0.0025, 0.005, 0.01, 0.02, 0.05, 0.10, 0.20]
 GRID = [{"vol": 0.5}, {"vol": 2.0}, {"liq": 0.5}, {"liq": 2.0}, {"inf": 0.0}, {"inf": 3.0},
         {"latency": 0.02}, {"latency": 0.2}, {"horizon": 300.0}, {"horizon": 7200.0}]
@@ -35,7 +40,11 @@ SPECS = {
                strategies=["immediate", "passive", "twap", "twap_aggr", "ac"], seeds=range(1, 201)),
     "E3": dict(conditions=GRID, strategies=STRATS, seeds=range(1, 201)),
     "V1": dict(conditions=[{}], strategies=STRATS, seeds=range(2_000_000, 2_000_200)),   # validation seeds
+    "E4": dict(conditions=E4_CONDS, strategies=E4_STRATS, seeds=range(1, 201)),        # strategic counterparties
+    # exploratory, not pre-registered: the two-way peg on E1's seeds (added after the oel-2 correction)
+    "X1": dict(conditions=[{}], strategies=["passive_2way"], seeds=range(1, 401)),
     "smoke": dict(conditions=[{}], strategies=STRATS, seeds=range(1, 4)),
+    "smoke4": dict(conditions=E4_CONDS, strategies=E4_STRATS, seeds=range(1_000_000, 1_000_003)),   # training seeds
 }
 
 

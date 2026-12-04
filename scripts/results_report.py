@@ -37,7 +37,10 @@ LEARNED = ["rl_q", "rl_dqn", "dp"]
 NAMES = {"immediate": "Immediate", "passive": "Passive (pegged)", "twap": "TWAP", "twap_aggr": "TWAP, aggressive",
          "vwap": "VWAP", "ac": "Almgren-Chriss", "is": "Implementation shortfall", "adaptive": "Adaptive",
          "adaptive_noimb": "Adaptive without imbalance", "rl_q": "Q-learning", "rl_dqn": "Double DQN",
-         "dp": "Dynamic programme"}
+         "dp": "Dynamic programme", "passive_iceberg": "Passive iceberg",
+         "passive_2way": "Two-way peg (exploratory)"}
+E4_KINDS = {"pj=1": ("pj", "penny-jumpers"), "pred=1": ("fr", "front-runners")}
+E4_CONDS = {"base": "none", "pj=1": "penny-jumpers", "pred=1": "front-runners, m = 1", "pred=3": "front-runners, m = 3"}
 MATERIAL = 2.0
 plt.rcParams.update({"figure.dpi": 110, "savefig.dpi": 140, "font.size": 9, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.grid": True, "grid.alpha": 0.25, "legend.frameon": False})
@@ -92,6 +95,242 @@ def md_table(t: pd.DataFrame, sim: bool = True) -> list[str]:
     return L
 
 
+def verdicts(tdf: pd.DataFrame, material_ids=None) -> pd.DataFrame:
+    """Two-sided bootstrap p-values, Holm across the family; the verdict reads the sign."""
+    tdf = tdf.copy()
+    tdf["p_holm"] = holm(tdf.p.to_numpy())
+    big = tdf.mean_diff.abs() >= MATERIAL
+    if material_ids is not None:                         # tests where materiality is just significance
+        big = big | tdf.id.isin(material_ids)
+    tdf["material"] = big & (tdf.p_holm < 0.05)
+    tdf["verdict"] = np.where(tdf.p_holm < 0.05, np.where(tdf.sign_as_predicted, "supported", "contradicted"),
+                              "not significant")
+    return tdf
+
+
+def hyp_table(tdf: pd.DataFrame, unit: str = "") -> list[str]:
+    L = ["| ID | Comparison | n | Mean diff | 95% CI | p (Holm) | Verdict | Material |",
+         "|---|---|---:|---:|---|---:|---|---|"]
+    for r in tdf.itertuples():
+        L.append(f"| {r.id} | {r.description} | {r.n} | {f1(r.mean_diff, 2)}{unit} | [{f1(r.ci_lo, 2)}, {f1(r.ci_hi, 2)}] | "
+                 f"{r.p_holm:.4f} | {r.verdict} | {'yes' if r.material else 'no'} |")
+    return L
+
+
+def e4_section(E4: pd.DataFrame, summary: dict) -> list[str]:
+    """E4: strategic counterparties (pre-registration addendum)."""
+    tests: list[dict] = []
+
+    def ser(d, cond, strat, col="is_bps"):
+        x = d[(d.cond == cond) & (d.strategy_key == strat)]
+        return x.set_index("seed")[col]
+
+    def boot(x, hid, desc, direction):
+        x = x.dropna().to_numpy(dtype=float)
+        m, lo, hi, p = bootstrap_mean_ci(x)
+        tests.append({"id": hid, "description": desc, "n": len(x), "mean_diff": m, "ci_lo": lo, "ci_hi": hi, "p": p,
+                      "direction": direction, "sign_as_predicted": bool(m < 0 if direction == "neg" else m > 0)})
+
+    for cond, (short, kname) in E4_KINDS.items():
+        for pr in PRESETS:
+            d = E4[E4.preset == pr]
+            p0, p1 = ser(d, "base", "passive"), ser(d, cond, "passive")
+            t0, t1 = ser(d, "base", "twap"), ser(d, cond, "twap")
+            boot(p1 - p0, f"H7a-{short}-{pr}", f"passive with {kname} - without, {pr}", "pos")
+            boot((p1 - t1) - (p0 - t0), f"H7b-{short}-{pr}", f"(passive - twap) with {kname} - without, {pr}", "pos")
+            boot(p1 - t1, f"H7c-{short}-{pr}", f"passive - twap with {kname}, {pr}", "pos")
+            boot(ser(d, cond, "passive_iceberg") - p1, f"H7d-{short}-{pr}",
+                 f"passive_iceberg - passive with {kname}, {pr}", "neg")
+            boot(ser(d, cond, "passive", "pred_pnl"), f"H7e-{short}-{pr}",
+                 f"{kname}' profit per run ($, marked to mid), passive runs, {pr}", "pos")
+    tdf = verdicts(pd.DataFrame(tests), material_ids=[t["id"] for t in tests if t["id"].startswith("H7e")])
+    SUM.mkdir(parents=True, exist_ok=True)
+    tdf.to_csv(SUM / "hypotheses_e4.csv", index=False, float_format="%.6g")
+    summary["hypotheses_e4"] = tdf.to_dict("records")
+    n_seeds = E4.seed.nunique()
+    L = ["## E4. Strategic counterparties: does passive pegging survive traders who react to it? (SIMULATION)", "",
+         f"Pre-registered in the addendum of [docs/PREREGISTRATION.md](../docs/PREREGISTRATION.md) before this run; "
+         f"{n_seeds} evaluation seeds per cell, paired across conditions (the same market with and without the "
+         "predators). *Penny-jumpers* detect a large displayed order from public data and rest 100 shares one tick "
+         "ahead of it; *front-runners* also buy ahead of it with marketable orders. Both unwind their inventory and "
+         "are uninformed flow for the market's impact. The parameters are assumed, not calibrated to any real "
+         "trader.", ""]
+    strat_order = [s for s in ["passive", "passive_iceberg", "twap", "twap_aggr", "immediate", "is", "rl_dqn",
+                               "passive_2way"] if s in set(E4.strategy_key)]
+    conds = [c for c in E4_CONDS if c in set(E4.cond)]
+    fig, axs = plt.subplots(1, 3, figsize=(14, 4.4), sharey=False)
+    e4sum = {}
+    for i, pr in enumerate(PRESETS):
+        d = E4[E4.preset == pr]
+        piv = d.groupby(["strategy_key", "cond"]).is_bps.mean().unstack().reindex(index=strat_order, columns=conds)
+        e4sum[pr] = piv.round(2).to_dict()
+        L += [f"### {pr}", "", "Mean shortfall (bps) by predator condition:", "",
+              "| Strategy | " + " | ".join(E4_CONDS[c] for c in conds) + " |", "|---|" + "---:|" * len(conds)]
+        for s, r in piv.iterrows():
+            L.append(f"| {NAMES.get(s, s)} | " + " | ".join(f1(v) for v in r.to_numpy()) + " |")
+        # predator activity and the passive order's cost components
+        L += ["", "Passive (fully displayed) order and the predators, by condition (means per run):", "",
+              "| Condition | Shortfall | Spread | Drift | Impact | Passive share | Done before cleanup | "
+              "Predator profit ($) | Predator volume | Detection wakes |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        for c in conds:
+            x = d[(d.cond == c) & (d.strategy_key == "passive")]
+            pnl = x.pred_pnl.mean() if "pred_pnl" in x and x.pred_pnl.notna().any() else float("nan")
+            vol = x.pred_volume.mean() if "pred_volume" in x and x.pred_volume.notna().any() else float("nan")
+            wk = x.pred_signal_wakes.mean() if "pred_signal_wakes" in x and x.pred_signal_wakes.notna().any() else float("nan")
+            L.append(f"| {E4_CONDS[c]} | {f1(x.is_bps.mean())} | {f1(x.spread_bps.mean())} | {f1(x.drift_bps.mean())} | "
+                     f"{f1(x.impact_cost_bps.mean())} | {x.maker_share.mean():.0%} | "
+                     f"{x.completion_before_cleanup.mean():.0%} | {f1(pnl, 2)} | {f1(vol, 0)} | {f1(wk, 0)} |")
+        L.append("")
+        y = np.arange(len(strat_order))
+        w = 0.8 / len(conds)
+        for j, c in enumerate(conds):
+            axs[i].barh(y + (j - (len(conds) - 1) / 2) * w, piv[c].to_numpy(), height=w, color=C[j], alpha=0.85,
+                        label=E4_CONDS[c])
+        axs[i].set_yticks(y, [NAMES.get(s, s) for s in strat_order])
+        axs[i].invert_yaxis()
+        axs[i].axvline(0, color="k", lw=0.6)
+        axs[i].set(title=f"{pr}: mean shortfall (bps)", xlabel="bps")
+        if i == 0:
+            axs[i].legend(fontsize=7, loc="lower right")
+    savefig(fig, "e4_predators")
+    summary["E4_means"] = e4sum
+    L += ["![E4](figures/e4_predators.png)", "",
+          "**Hypotheses H7a-H7e** (30 tests, Holm-corrected together; two-sided bootstrap p-values; *material* = at "
+          "least 2 bps and significant, for H7e significant):", ""]
+    L += hyp_table(tdf) + [""]
+    return L
+
+
+def x_section(E1: pd.DataFrame | None, X1: pd.DataFrame | None, XR: pd.DataFrame | None, RT: pd.DataFrame | None,
+              summary: dict) -> list[str]:
+    """Exploratory, not pre-registered: the two-way peg."""
+    L = ["## Exploratory (not pre-registered): a two-way peg", "",
+         "The correction below showed that oel-1's simulated passive order had followed falling prices by accident. "
+         "The pre-registered `passive` re-pegs only when the market moves away (up, for a buyer). This section adds "
+         "`passive_2way`, which also follows the market down, as a variant designed *after* the correction: treat it as "
+         "a hypothesis for future testing, not as a pre-registered result.", ""]
+    xs = {}
+    if E1 is not None and X1 is not None:
+        L += ["**Simulator, E1's 400 evaluation seeds** (paired differences with 95% bootstrap intervals, no "
+              "multiple-testing correction):", "",
+              "| Preset | Two-way peg | Passive | TWAP | IS | Double DQN | Two-way - passive | Two-way - best other |",
+              "|---|---:|---:|---:|---:|---:|---|---|"]
+        for pr in PRESETS:
+            d = pd.concat([E1[E1.preset == pr], X1[X1.preset == pr]])
+            mm = d.groupby("strategy_key").is_bps.mean()
+            r1 = paired(d, "passive_2way", "passive")
+            others = mm.drop(["passive_2way", "adaptive_noimb"], errors="ignore")
+            best = others.idxmin()
+            r2 = paired(d, "passive_2way", best)
+            L.append(f"| {pr} | {f1(mm['passive_2way'])} | {f1(mm['passive'])} | {f1(mm['twap'])} | {f1(mm['is'])} | "
+                     f"{f1(mm['rl_dqn'])} | {f1(r1['mean_diff'])} [{f1(r1['ci_lo'])}, {f1(r1['ci_hi'])}] | "
+                     f"{f1(r2['mean_diff'])} vs {NAMES.get(best, best)} [{f1(r2['ci_lo'])}, {f1(r2['ci_hi'])}] |")
+            xs[f"sim_{pr}"] = {"means": mm.round(2).to_dict(), "vs_passive": r1, "best_other": best, "vs_best_other": r2}
+        L.append("")
+    if XR is not None:
+        L += ["**TAQ replay, test days** (all three starts; intervals resample days; orders up to 10% of daily volume "
+              "and all orders):", "",
+              "| Group | Fill rules | Orders | One-way (pre-registered) | Two-way | Two-way - one-way | TWAP (central) |",
+              "|---|---|---|---:|---:|---|---:|"]
+        twap = None
+        if RT is not None:
+            twap = RT[(RT.variant == "central") & (RT.strategy_key == "twap")]
+        for grp in PRESETS:
+            for var in ("central", "no_cross_fills"):
+                for lab, cap in (("<= 10% ADV", 0.10), ("all", 99.0)):
+                    g = XR[(XR.group == grp) & (XR.variant == var) & (XR.adv_frac <= cap)].copy()
+                    if g.empty:
+                        continue
+                    g["key"] = g.sym + "|" + g.date.astype(str) + "|" + g.start.astype(str)
+                    mm = g.groupby("strategy_key").is_bps.mean()
+                    r = paired(g, "passive_2way", "passive", key="key", cluster="date", n_boot=4000)
+                    tw = ""
+                    if twap is not None and var == "central":
+                        tt = twap[(twap.group == grp) & (twap.adv_frac <= cap)]
+                        tw = f1(tt.is_bps.mean())
+                    L.append(f"| {grp} | {var} | {lab} | {f1(mm.get('passive'))} | {f1(mm.get('passive_2way'))} | "
+                             f"{f1(r['mean_diff'])} [{f1(r['ci_lo'])}, {f1(r['ci_hi'])}] | {tw} |")
+                    xs[f"replay_{grp}_{var}_{'small' if cap < 1 else 'all'}"] = {"means": mm.round(2).to_dict(), "diff": r}
+        L.append("")
+    summary["exploratory_two_way_peg"] = xs
+    return L
+
+
+def correction_section(E1: pd.DataFrame | None, RT: pd.DataFrame | None, tdf: pd.DataFrame | None,
+                       summary: dict) -> tuple[list[str], list[str]]:
+    """oel-1 -> oel-2: what changed, why, and by how much. Returns (notice for the top, full section)."""
+    ER = RES / "erratum"
+    if not (ER / "oel1_means.csv").exists() or E1 is None:
+        return [], []
+    old = pd.read_csv(ER / "oel1_means.csv")
+    o1 = old[old.experiment == "E1"].set_index(["preset", "strategy_key"])["mean"]
+    n1 = E1.groupby(["preset", "strategy_key"]).is_bps.mean()
+    L = ["## Correction (2026-12-03): model version oel-2", "",
+         "The first published results (model oel-1) contained a bug in the execution strategies. In the simulator our "
+         "resting orders are part of the public book, and `passive_price` read that book: an order alone one tick "
+         "inside the spread was itself the best bid, so its target moved one tick further and the passive strategy "
+         "cancelled and re-posted at the same price every 2 seconds (783 orders in 30 minutes on one wide-preset "
+         "training seed). The adaptive strategy also counted its own size as buying pressure. Fixed in oel-2: "
+         "strategies read the book of everybody else (`ExecContext.view(levels, exclude_own=True)`); the adaptive "
+         "thresholds were re-tuned on training seeds; V1, E1, E2 and E3 were re-run on the same seeds. The TAQ replay's "
+         "view never contained our virtual orders, so it was unaffected, except that its queue estimate had subtracted "
+         "our virtual shares from the displayed level (it affects only the adaptive strategy with a finite queue "
+         "limit; its replay thresholds were re-tuned and the replay re-run).", "",
+         "**Why the passive results moved.** Each oel-1 re-post was priced from the book *without* the cancelled order, "
+         "so the churn let the order follow falling prices as well as rising ones: an unintended two-way peg. The "
+         "pre-registered rule re-pegs only when the market moves away (up, for a buyer), and that is how the strategy "
+         "always ran in the TAQ replay. Diagnostic on training seeds (the oel-1 rule re-created, the corrected rule, "
+         "and an explicit two-way peg without churn):", ""]
+    dg = pd.read_csv(ER / "peg_diagnostic.csv") if (ER / "peg_diagnostic.csv").exists() else None
+    if dg is not None:
+        L += ["| Preset | Rule | Seeds | Mean shortfall (bps) | Orders posted | Re-posts up | Re-posts down | "
+              "Re-posts at the same price | Passive share |", "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+        for r in dg.itertuples():
+            L.append(f"| {r.preset} | {r.rule} | {r.n} | {f1(r.is_bps)} | {f1(r.posts, 0)} | {f1(r.reposts_up)} | "
+                     f"{f1(r.reposts_down)} | {f1(r.reposts_same, 0)} | {r.maker_share:.0%} |")
+        L.append("")
+    L += ["**E1 means before and after** (bps, 400 evaluation seeds; strategies that only post after cancelling "
+          "everything, i.e. the schedules and the learned policies, reproduce oel-1 exactly):", "",
+          "| Preset | Strategy | oel-1 | oel-2 | Change |", "|---|---|---:|---:|---:|"]
+    chg = {}
+    for pr in PRESETS:
+        for s in sorted(set(n1.loc[pr].index) | set(o1.loc[pr].index), key=lambda k: n1.get((pr, k), np.inf)):
+            a, b = o1.get((pr, s), np.nan), n1.get((pr, s), np.nan)
+            chg[f"{pr}/{s}"] = {"oel1": a, "oel2": b}
+            L.append(f"| {pr} | {NAMES.get(s, s)} | {f1(a)} | {f1(b)} | {f1(b - a, 2)} |")
+    L.append("")
+    oh = ER / "oel1_hypotheses.csv"
+    if tdf is not None and oh.exists():
+        oh = pd.read_csv(oh).set_index("id")
+        L += ["**Pre-registered hypotheses before and after:**", "",
+              "| ID | oel-1 mean diff | oel-1 verdict | oel-2 mean diff | oel-2 verdict |", "|---|---:|---|---:|---|"]
+        for r in tdf.itertuples():
+            if r.id in oh.index:
+                o = oh.loc[r.id]
+                L.append(f"| {r.id} | {f1(o.mean_diff, 2)} | {o.verdict} | {f1(r.mean_diff, 2)} | {r.verdict} |")
+        L.append("")
+    if RT is not None:
+        ro = old[old.experiment == "replay_test"].set_index(["preset", "cond", "strategy_key"])["mean"]
+        rn = RT.groupby(["group", "variant", "strategy_key"]).is_bps.mean()
+        L += ["**TAQ replay means before and after** (central model, bps; only the adaptive strategy can change):", "",
+              "| Group | Adaptive oel-1 | Adaptive oel-2 | Without imbalance oel-1 | Without imbalance oel-2 | "
+              "Largest change, other strategies |", "|---|---:|---:|---:|---:|---:|"]
+        for grp in PRESETS:
+            others = [abs(rn.get((grp, "central", s), np.nan) - ro.get((grp, "central", s), np.nan))
+                      for s in rn.loc[(grp, "central")].index if s not in ("adaptive", "adaptive_noimb")]
+            L.append(f"| {grp} | {f1(ro.get((grp, 'central', 'adaptive')))} | {f1(rn.get((grp, 'central', 'adaptive')))} | "
+                     f"{f1(ro.get((grp, 'central', 'adaptive_noimb')))} | {f1(rn.get((grp, 'central', 'adaptive_noimb')))} | "
+                     f"{f1(np.nanmax(others) if others else np.nan, 3)} |")
+        L.append("")
+    summary["correction_oel2"] = {"E1": chg}
+    pa = {pr: (o1.get((pr, "passive"), np.nan), n1.get((pr, "passive"), np.nan)) for pr in PRESETS}
+    notice = ["> **Correction (2026-12-03, model oel-2).** The first published simulator results contained a bug: the "
+              "strategies read their own resting orders as part of the market. Corrected, the simulated passive peg "
+              "costs " + ", ".join(f"{f1(b)} bps in {pr} (was {f1(a)})" for pr, (a, b) in pa.items()) +
+              "; the TAQ replay results for passive pegging are unchanged. See [Correction](#correction-2026-12-03-model-version-oel-2).", ""]
+    return notice, L
+
+
 def main() -> None:
     out: list[str] = []
     tests: list[dict] = []
@@ -99,15 +338,19 @@ def main() -> None:
                      "package_version": __version__, "model_version": MODEL_VERSION}
     E1, V1 = load(RES / "sim/E1/rows.parquet"), load(RES / "sim/V1/rows.parquet")
     E2, E3 = load(RES / "sim/E2/rows.parquet"), load(RES / "sim/E3/rows.parquet")
+    E4, X1 = load(RES / "sim/E4/rows.parquet"), load(RES / "sim/X1/rows.parquet")
     RT, RS = load(RES / "replay/test/rows.parquet"), load(RES / "replay/test_sensitivity/rows.parquet")
+    XR = load(RES / "replay/x_passive_2way/rows.parquet")
     imb = pd.read_csv(RES / "empirical/imbalance_oos.csv")
+    tdf_main = None
     out += ["# Results", "",
             "Generated by `scripts/results_report.py` from the files in `results/`; hypotheses, tests and the "
             "materiality rule (2 bps and significant after Holm) are fixed in "
             "[docs/PREREGISTRATION.md](../docs/PREREGISTRATION.md). Shortfall is in basis points of the arrival "
-            "notional, positive = cost. **SIMULATION** results come from markets calibrated to TAQ training data; "
-            "**BACKTEST** results replay real TAQ test-period quotes and trades with modelled own impact. Nothing "
-            "here is live trading.", ""]
+            f"notional, positive = cost. Model version {MODEL_VERSION}. **SIMULATION** results come from markets "
+            "calibrated to TAQ training data; **BACKTEST** results replay real TAQ test-period quotes and trades with "
+            "modelled own impact. Nothing here is live trading.", ""]
+    notice_at = len(out)
 
     # ------------------------------------------------------------------ E1
     e1_tabs = {}
@@ -201,22 +444,16 @@ def main() -> None:
             add(f"H3b-replay-{grp}", f"adaptive - adaptive_noimb, TAQ replay, {grp} stocks", r)
     # Holm over the primary family
     if tests:
-        tdf = pd.DataFrame(tests)
         # two-sided bootstrap p-values, Holm-corrected across the whole family (conservative); the verdict then
         # reads the sign: significant in the predicted direction = supported, in the opposite one = contradicted
-        tdf["p_holm"] = holm(tdf.p.to_numpy())
-        tdf["material"] = (tdf.mean_diff.abs() >= MATERIAL) & (tdf.p_holm < 0.05)
-        tdf["verdict"] = np.where(tdf.p_holm < 0.05, np.where(tdf.sign_as_predicted, "supported", "contradicted"),
-                                  "not significant")
+        tdf = verdicts(pd.DataFrame(tests))
+        tdf_main = tdf
         h3a = imb[(imb.scope == "all") & (imb.horizon_s == 10)].iloc[0]
         out += ["## Pre-registered hypotheses", "",
                 "Mean differences in bps with 95% bootstrap intervals; two-sided bootstrap p-values, Holm-corrected "
                 "across the family. *Supported* = significant in the predicted direction; *contradicted* = significant "
-                "in the opposite direction. *Material* = at least 2 bps and significant.", "",
-                "| ID | Comparison | n | Mean diff | 95% CI | p (Holm) | Verdict | Material |", "|---|---|---:|---:|---|---:|---|---|"]
-        for r in tdf.itertuples():
-            out.append(f"| {r.id} | {r.description} | {r.n} | {f1(r.mean_diff, 2)} | [{f1(r.ci_lo, 2)}, {f1(r.ci_hi, 2)}] | "
-                       f"{r.p_holm:.4f} | {r.verdict} | {'yes' if r.material else 'no'} |")
+                "in the opposite direction. *Material* = at least 2 bps and significant.", ""]
+        out += hyp_table(tdf)
         out += ["",
                 f"**H3a** (TAQ, test period, out of sample): NBBO imbalance predicts the sign of the next mid move "
                 f"within 10 s with pooled accuracy {h3a.pooled_accuracy:.1%} (daily mean {h3a.mean_daily_accuracy:.1%}, "
@@ -399,10 +636,26 @@ def main() -> None:
     if E1 is not None:
         summary["sim_base"] = {pr: {r.strategy: {"mean": r.mean, "lo": r.lo, "hi": r.hi, "median": r.median, "sd": r.sd}
                                     for r in e1_tabs[pr].itertuples()} for pr in PRESETS}
+    if E4 is not None:
+        out += e4_section(E4, summary)
+    if X1 is not None or XR is not None:
+        out += x_section(E1, X1, XR, RT, summary)
+    notice, corr = correction_section(E1, RT, tdf_main, summary)
+    out[notice_at:notice_at] = notice
+    out += corr
+    off = []
+    for pr in PRESETS:
+        f = RES / "tuning" / f"adaptive_{pr}.json"
+        if f.exists() and str(json.loads(f.read_text(encoding="utf-8"))["selected"].get("imb_take")) in ("inf", "Infinity"):
+            off.append(pr)
     out += ["## Deviations from the pre-registration", "",
             "- **H2a** did not name a strategy; it was tested on TWAP (the default schedule) and every strategy is shown in E2.",
-            "- **Adaptive tuning** selected `imb_take = inf` (imbalance rule switched off) for the medium and wide presets "
-            "on training seeds, so H3b compares a strategy with itself there; this is reported as found, not re-tuned.",
+            *([f"- **Adaptive tuning** selected `imb_take = inf` (imbalance rule switched off) for the {', '.join(off)} "
+               "preset(s) on training seeds, so H3b compares a strategy with itself there; this is reported as found, "
+               "not re-tuned."] if off else []),
+            "- **Re-run after a correction:** V1, E1, E2, E3 and the replay were run a second time on the same "
+            "evaluation seeds and days after the bug described under *Correction* was fixed (model oel-2); the first "
+            "results are superseded and kept in the git history (commit d92d2cb).",
             "- **Replay tuning** of the adaptive thresholds used 20 randomly drawn training days and 20 validation days "
             "(11:30 start) rather than every day, to keep the grid search tractable.",
             "- **Learned policies in the replay** come from the simulator preset of each stock's spread group (no "

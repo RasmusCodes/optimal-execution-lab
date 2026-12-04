@@ -52,3 +52,25 @@ def test_predators_are_deterministic_and_aggressive_strategies_do_not_trigger_th
     c, _ = _run("wide", "twap_aggr", 7, 1)        # never displays size: nothing to detect from its orders
     assert c.pred_signal_wakes <= a.pred_signal_wakes
     assert BUY == 1
+
+
+def test_penny_jumpers_are_the_front_runners_without_marketable_buying():
+    D = F.touch_depth("medium")
+    front, penny = F.predator_params(D, 1, "front"), F.predator_params(D, 1, "penny")
+    assert penny["pred_front_qty"] == 0 and front["pred_front_qty"] == round(D)
+    assert {k: v for k, v in front.items() if k != "pred_front_qty"} == \
+           {k: v for k, v in penny.items() if k != "pred_front_qty"}
+    with pytest.raises(ValueError):
+        F.conditioned(F.presets()["medium"], {"pred": 1, "pj": 1})
+    p = F.conditioned(F.presets()["medium"], {"pj": 1})
+    v = SimVenue(p, 4)
+    run_parent(v, F.build("passive", "medium", p), F.parent_for("medium", p, {}))
+    m = v.m
+    assert m.pred_signal_wakes > 0
+    fm, _ = _run("medium", "passive", 4, 1)
+
+    def taker_volume(mk):
+        return sum(q for t, px, q, ag, mkr, tkr in mk.trades if tkr == PRED)
+
+    # penny-jumpers cross the spread only to get out of inventory (after 300 s without a signal)
+    assert taker_volume(m) < taker_volume(fm) and m.pred_volume < fm.pred_volume

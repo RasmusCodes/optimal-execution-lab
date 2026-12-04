@@ -117,6 +117,9 @@ class MarketParams:
     pred_penny_qty: int = 100          # shares rested one tick ahead of the large order
     pred_markup: int = 1               # ticks above average cost at which inventory is offered back
     pred_hold_secs: float = 300.0      # cross out of inventory held this long after the signal ends
+    # exit rules explored on training seeds before E4 (both lost money there; off in E4)
+    pred_take_profit: bool = False     # sell inventory into bids (the chased large order) at avg cost + markup or better
+    pred_stop_ticks: int = 0           # cross out when the best bid (excluding own orders) is this far below avg cost
 
     def with_(self, **kw) -> "MarketParams":
         return replace(self, **kw)
@@ -664,7 +667,8 @@ class Market:
         for o in self._pred_orders(side):
             self.book.cancel(o.oid)
 
-    def _pred_take(self, d: int, qty: int) -> None:
+    def _pred_take(self, d: int, qty: int, limit: int | None = None) -> None:
+        """Marketable IOC order (d = +1 buy); with ``limit`` it trades only at that price or better."""
         bk = self.book
         if qty <= 0:
             return
@@ -672,7 +676,10 @@ class Market:
         ref = bk.best_ask if d == BUY else bk.best_bid
         if ref is None:
             return
-        lim = ref + self.p.mo_collar if d == BUY else max(1, ref - self.p.mo_collar)
+        if limit is not None:
+            lim = int(limit)
+        else:
+            lim = ref + self.p.mo_collar if d == BUY else max(1, ref - self.p.mo_collar)
         pre_mid = bk.mid()
         _, fills = bk.limit(d, lim, int(qty), PRED, self.t, ioc=True)
         self._record_fills(fills, True, pre_mid)  # predators are uninformed flow for the market's impact
@@ -752,7 +759,19 @@ class Market:
             if not sig and t - self._pred_last_sig > p.pred_hold_secs:
                 self._pred_cancel(-d)
                 self._pred_take(-d, abs(inv))      # held too long without a reason: cross out
-            else:
+                return
+            # exit price: average cost plus the markup (long), minus it (short)
+            exit_px = math.ceil(self._pred_avg) + p.pred_markup if d > 0 else math.floor(self._pred_avg) - p.pred_markup
+            opp = self._pred_best(-d)              # where it can sell now (bids for a long), own orders excluded
+            if p.pred_take_profit and opp is not None and (opp - exit_px) * d >= 0:
+                self._pred_cancel(-d)
+                self._pred_take(-d, abs(inv), limit=max(exit_px, 1))   # sell into the (chased) large order
+            elif p.pred_stop_ticks > 0 and opp is not None and (self._pred_avg - opp) * d >= p.pred_stop_ticks:
+                self._pred_cancel(-d)
+                self._pred_take(-d, abs(inv))      # stop loss
+            inv = self.pred_inv
+            if inv:
+                d = 1 if inv > 0 else -1
                 if d > 0:
                     best = bk.best_ask
                     px = max(best if best is not None else 0, math.ceil(self._pred_avg) + p.pred_markup)

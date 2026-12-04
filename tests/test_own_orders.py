@@ -116,6 +116,19 @@ def test_peg_follows_the_market_away_and_stays_ahead_of_others():
     assert sum(o.remaining for o in v.live) == 2500
 
 
+def test_one_way_peg_stays_above_a_falling_market_and_two_way_follows_it():
+    for two_way, want in ((False, [101]), (True, [98])):
+        v = StaticVenue({100: 300, 99: 500}, {110: 400})
+        s = PassivePeg(two_way=two_way)
+        ctx = ExecContext(v, Parent(qty=2500, horizon=600.0), s)
+        s.start(ctx)
+        del v.others[BUY][100]                                # the best bid of others falls from 100 to 99 ...
+        v.others[BUY] = {97: 800}                             # ... and then to 97
+        _checks(v, s, ctx)
+        assert [o.price for o in v.live] == want             # one tick inside others' bid of 97 = 98
+        assert v.n_cancel == (1 if two_way else 0)
+
+
 def test_iceberg_refills_at_the_same_price():
     v = StaticVenue({100: 300}, {110: 400})
     s = PassivePeg(max_display=300)

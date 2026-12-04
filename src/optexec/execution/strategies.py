@@ -89,17 +89,27 @@ class PassivePeg(Strategy):
     the book of everybody else, so an order alone at the best bid stays put (and keeps its place in the queue).
 
     With ``max_display`` it becomes an iceberg: at most that many shares rest at a time, and each fill is topped
-    up with a new order (which joins the back of the queue, as refreshed reserve orders do on most exchanges)."""
+    up with a new order (which joins the back of the queue, as refreshed reserve orders do on most exchanges).
+
+    The pre-registered rule re-pegs only when the market moves *away* (up, for a buyer); an order left above a
+    falling market stays where it is. With ``two_way`` it also follows the market down (re-pegs whenever its target
+    differs from its price by ``repeg_ticks``): an exploratory variant, added after the oel-2 correction showed that
+    oel-1's cancel/re-post churn had made the simulated order follow falling prices (reports/RESULTS.md)."""
     name = "passive"
 
     def __init__(self, check_dt: float = 2.0, repeg_ticks: int = 1, improve_min_spread: int = 2,
-                 max_display: int | None = None):
+                 max_display: int | None = None, two_way: bool = False):
         self.check_dt = check_dt
         self.repeg_ticks = repeg_ticks
         self.improve_min_spread = improve_min_spread
         self.max_display = max_display
+        self.two_way = two_way
+        if max_display is not None and two_way:
+            raise ValueError("the iceberg variant re-pegs one way, as pre-registered")
         if max_display is not None:
             self.name = "passive_iceberg"
+        if two_way:
+            self.name = "passive_2way"
 
     def _target(self, ctx):
         return passive_price(ctx, self.improve_min_spread)
@@ -116,8 +126,11 @@ class PassivePeg(Strategy):
     def on_wake(self, ctx, tag):
         px = self._target(ctx)
         for o in ctx.open_orders():
-            if not o.cancel_pending and px is not None and (px - o.price) * ctx.side >= self.repeg_ticks:
-                ctx.cancel(o)  # price moved away: re-peg after the cancel is confirmed
+            if o.cancel_pending or px is None:
+                continue
+            gap = (px - o.price) * ctx.side          # > 0: the market moved away from us; < 0: it came towards us
+            if gap >= self.repeg_ticks or (self.two_way and -gap >= self.repeg_ticks):
+                ctx.cancel(o)  # re-peg after the cancel is confirmed
         if self._want(ctx) > 0 and px is not None:
             ctx.post(px, self._want(ctx), "top up")
         ctx.wake_in(self.check_dt)

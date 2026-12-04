@@ -50,10 +50,12 @@ def run_task(task: tuple) -> list[dict]:
 
 
 def git_commit(root: Path) -> str | None:
+    """HEAD, with "-dirty" if tracked code or docs differ from it (results/ is excluded: a run rewrites its own
+    tracked outputs before the manifest is written, which marked every earlier manifest dirty)."""
     try:
         r = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, timeout=10)
-        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=root, capture_output=True,
-                               text=True, timeout=10).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", ".", ":(exclude)results"],
+                               cwd=root, capture_output=True, text=True, timeout=10).stdout.strip()
         return (r.stdout.strip() + ("-dirty" if dirty else "")) if r.returncode == 0 else None
     except (OSError, subprocess.SubprocessError):
         return None
