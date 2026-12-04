@@ -52,7 +52,7 @@ export async function mount(panel, app) {
 
   const tiles = [
     ['live', 'Live book', 'A simulated order book with hidden fundamental value, informed and uninformed flow and latency. Place orders yourself and watch your queue position.'],
-    ['exec', 'Execution lab', 'Run one of 12 strategies on a $50,000 parent order and replay it: fills, queue position, schedule, exact impact against the same market without you.'],
+    ['exec', 'Execution lab', 'Run one of 14 strategies on a $50,000 parent order and replay it: fills, queue position, schedule, exact impact against the same market without you; optionally against predators that react to a large visible order.'],
     ['compare', 'Compare', 'Paired comparisons over seeds with common random numbers: mean shortfall, standard errors and differences against a baseline.'],
     ['results', 'Results', 'The pre-registered experiments (base case, order-size sweep, robustness grid), the TAQ replay and the reinforcement-learning curves.'],
     ['math', 'Math', 'Almgren–Chriss, Obizhaeva–Wang, limit-order liquidation (GLFT), dynamic programming and the TAQ propagator, computed live.'],
@@ -120,7 +120,7 @@ export async function mount(panel, app) {
     <div class="oel-card oel-hero">
       <span class="oel-kicker">The question</span>
       <h2 class="oel-hero-q">How should I execute <em>$50,000</em> of an illiquid stock?</h2>
-      <p class="oel-text">Buying at once crosses a wide spread and walks a thin book; buying slowly risks the price drifting away and leaves resting orders exposed to better-informed traders. This lab measures that trade-off: a limit-order-book simulator calibrated to TAQ data for 30 illiquid US stocks, twelve execution strategies from immediate to reinforcement learning, the stochastic-control theory behind them, and a historical replay on TAQ.</p>
+      <p class="oel-text">Buying at once crosses a wide spread and walks a thin book; buying slowly risks the price drifting away and leaves resting orders exposed to better-informed traders. This lab measures that trade-off: a limit-order-book simulator calibrated to TAQ data for 30 illiquid US stocks, twelve execution strategies from immediate to reinforcement learning (plus two passive variants tested against traders who react to a visible order), the stochastic-control theory behind them, and a historical replay on TAQ.</p>
       <div class="oel-note"><b>Nothing here is live trading.</b> The “live” book is a simulated market running in your browser; no order ever reaches an exchange. Every chart and table carries its provenance: ${badge('sim')} ${badge('hist')} ${badge('backtest')} ${badge('theory')}</div>
     </div>
     <div class="oel-tiles">${tiles.map(([id, title, text]) => `<button type="button" class="oel-tile" data-go="${id}"><span class="oel-tile-h"><span>${esc(title)}</span><span aria-hidden="true">→</span></span><span class="oel-tile-p">${esc(text)}</span></button>`).join('')}</div>

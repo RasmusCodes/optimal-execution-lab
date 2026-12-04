@@ -9,7 +9,7 @@ import { createEngine } from './engine.js';
 const HERE = import.meta.url;
 const VQ = new URL(HERE).search;            // cache-busting query of the entry (e.g. ?v=1), reused for tab modules
 const BASE = new URL('../', HERE);          // web/ (or /apps/optimal-execution/)
-const DATA_FILES = ['manifest', 'calibration', 'empirical', 'learning', 'results_sim', 'results_replay'];
+const DATA_FILES = ['manifest', 'calibration', 'empirical', 'learning', 'results_sim', 'results_replay', 'hypotheses'];
 
 /** Tabs: id, label, whether it needs the Python engine. */
 const TABS = [

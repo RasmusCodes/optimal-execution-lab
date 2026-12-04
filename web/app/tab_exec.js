@@ -139,7 +139,7 @@ export function mount(panel, app) {
   r.dl.addEventListener('click', () => {
     if (!S.R) return;
     const d = S.R.raw;
-    const blob = JSON.stringify({ preset: d.preset, cond: d.cond, strategy: d.strategy, seed: d.seed, parent: d.parent, metrics: d.metrics, schedule: d.schedule, fills: d.fills, timeline: d.timeline }, null, 1);
+    const blob = JSON.stringify({ preset: d.preset, cond: d.cond, strategy: d.strategy, seed: d.seed, parent: d.parent, metrics: d.metrics, predators: d.predators, schedule: d.schedule, fills: d.fills, timeline: d.timeline }, null, 1);
     download(`execution_${d.preset}_${d.strategy}_seed${d.seed}.json`, blob, 'application/json');
   });
 
@@ -183,7 +183,9 @@ export function mount(panel, app) {
     try {
       const res = await app.engine.callRaw('run_execution', preset, JSON.stringify(cond), strategy, seed, qty, horizon, bookDt);
       S.R = prepare(res.data);
-      status(`${stratLabel(strategy)} · ${preset} · seed ${seed} · ${fmtInt(S.R.parent.qty)} sh over ${fmtDur(horizon)} · ${condText(cond)}. Computed in ${fmt(res.ms / 1000, 2)} s in your browser (${fmt(res.bytes / 1024, 0)} KB).`);
+      const pr = S.R.raw.predators;
+      const predText = pr ? ` Predators: profit ${fmtUsd(pr.pnl, 0)} (marked to the mid at the end), ${fmtInt(pr.volume)} sh traded, ${fmtInt(pr.signal_wakes)} decisions with a large order detected.` : '';
+      status(`${stratLabel(strategy)} · ${preset} · seed ${seed} · ${fmtInt(S.R.parent.qty)} sh over ${fmtDur(horizon)} · ${condText(cond)}. Computed in ${fmt(res.ms / 1000, 2)} s in your browser (${fmt(res.bytes / 1024, 0)} KB).${predText}`);
       r.out.hidden = false;
       r.rsub.textContent = `book every ${bookDt} s; our orders highlighted`;
       r.rslider.max = String(Math.max(0, S.R.snaps.length - 1));

@@ -232,6 +232,11 @@ def run_execution(preset: str, cond: str = "{}", strategy: str = "twap", seed: i
     res = run_parent(venue, strat, parent, record=True)
     base = baseline_mid(p, int(seed), parent.end + parent.post + 70.0, record_dt=1.0)
     met = summarize(res, base)
+    pred = None
+    if p.pred_rate > 0:   # strategic counterparties (E4): their profit, marked to the mid at the end, and activity
+        pm = venue.m
+        pred = {"pnl": pm.pred_pnl(), "volume": pm.pred_volume, "inv_end": pm.pred_inv,
+                "signal_wakes": pm.pred_signal_wakes}
     s = venue.m.series()
     keep = s["t"] <= parent.end + parent.post
     t_rel = np.arange(0.0, parent.horizon + parent.post, 5.0)
@@ -242,7 +247,7 @@ def run_execution(preset: str, cond: str = "{}", strategy: str = "twap", seed: i
     return _dump({
         "preset": preset, "cond": c, "strategy": strategy, "seed": seed, "tick": p.tick,
         "parent": {"qty": parent.qty, "horizon": parent.horizon, "post": parent.post, "side": "buy"},
-        "metrics": met, "schedule": getattr(strat, "_x", None),
+        "metrics": met, "predators": pred, "schedule": getattr(strat, "_x", None),
         "series": {"t": s["t"][keep], "bid": s["bid"][keep], "ask": s["ask"][keep], "V": s["V"][keep]},
         "baseline": {"t": tb[kb], "mid": mb[kb]},
         "impact": {"t": t_rel, "bps": impact_path(res, base, t_rel)},
@@ -260,10 +265,12 @@ def compare(preset: str, cond: str = "{}", strategies: str = '["twap"]', seeds: 
     for sd in json.loads(seeds):
         base = baseline_mid(p, int(sd), parent.end + parent.post + 70.0)
         for name in json.loads(strategies):
-            res = run_parent(SimVenue(p, int(sd)), build(name, preset, p), parent)
+            venue = SimVenue(p, int(sd))
+            res = run_parent(venue, build(name, preset, p), parent)
             d = summarize(res, base)
             rows.append({"seed": sd, "strategy": name, **{k: d.get(k) for k in (
                 "is_bps", "spread_bps", "drift_bps", "fees_bps", "impact_cost_bps", "timing_cost_bps", "maker_share",
                 "passive_fill_rate", "completion_before_cleanup", "markout_passive_60s_bps", "exec_time",
-                "impact_end_bps", "impact_post5m_bps")}})
+                "impact_end_bps", "impact_post5m_bps")},
+                **({"pred_pnl": venue.m.pred_pnl(), "pred_volume": venue.m.pred_volume} if p.pred_rate > 0 else {})})
     return _dump({"preset": preset, "cond": c, "qty": parent.qty, "horizon": parent.horizon, "rows": rows})

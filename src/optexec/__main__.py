@@ -3,6 +3,10 @@
     info                                   version, presets, strategies
     run --preset wide --strategy is --seed 1 [--qty N] [--horizon S] [--json out.json]
     compare --preset tick --strategies twap,passive,immediate --seeds 1-20 [--csv out.csv]
+
+--cond takes market conditions as JSON: multipliers {"vol": 2, "liq": 0.5, "inf": 3, "act": 1.5}, latency in seconds
+{"latency": 0.05}, {"no_season": true}, and the E4 strategic counterparties: {"pj": 1} (penny-jumpers) or
+{"pred": 1} / {"pred": 3} (front-runners at intensity m).
 """
 from __future__ import annotations
 
@@ -13,7 +17,7 @@ import sys
 from . import MODEL_VERSION, __version__, webapi
 
 STRATS = ["immediate", "passive", "twap", "twap_aggr", "vwap", "ac", "is", "adaptive", "adaptive_noimb", "rl_q",
-          "rl_dqn", "dp"]
+          "rl_dqn", "dp", "passive_iceberg", "passive_2way"]
 
 
 def _seeds(s: str) -> list[int]:
@@ -38,7 +42,7 @@ def main(argv=None) -> int:
     r.add_argument("--seed", type=int, default=1)
     r.add_argument("--qty", type=int, default=None)
     r.add_argument("--horizon", type=float, default=1800.0)
-    r.add_argument("--cond", default="{}", help='JSON, e.g. {"vol": 2, "liq": 0.5, "latency": 0.05}')
+    r.add_argument("--cond", default="{}", help='JSON, e.g. {"vol": 2, "liq": 0.5, "latency": 0.05} or {"pred": 1}')
     r.add_argument("--json", default=None, help="write the full result (series, fills, snapshots) here")
     c = sub.add_parser("compare")
     c.add_argument("--preset", default="wide", choices=["tick", "medium", "wide"])
@@ -66,6 +70,10 @@ def main(argv=None) -> int:
                   "passive_fill_rate", "completion_before_cleanup", "exec_time", "impact_post15m_bps"):
             v = m.get(k)
             print(f"  {k:26s} {v:10.3f}" if isinstance(v, (int, float)) else f"  {k:26s} {v}")
+        pr = res.get("predators")
+        if pr:
+            print(f"  predators: profit ${pr['pnl']:,.0f} (marked to mid), {pr['volume']:,} shares traded, "
+                  f"{pr['signal_wakes']:,} decisions with a large order detected")
         if a.json:
             with open(a.json, "w", encoding="utf-8") as fh:
                 json.dump(res, fh)
@@ -76,7 +84,8 @@ def main(argv=None) -> int:
         import pandas as pd
 
         df = pd.DataFrame(res["rows"])
-        print(df.groupby("strategy").is_bps.agg(["count", "mean", "std"]).sort_values("mean").round(2).to_string())
+        cols = {"is_bps": ["count", "mean", "std"], **({"pred_pnl": ["mean"]} if "pred_pnl" in df else {})}
+        print(df.groupby("strategy").agg(cols).sort_values(("is_bps", "mean")).round(2).to_string())
         if a.csv:
             df.to_csv(a.csv, index=False)
         return 0

@@ -28,18 +28,23 @@ export async function mount(panel, app) {
 
   panel.innerHTML = `
     <p class="oel-text">Frozen evaluation: simulator seeds 1–400 and the TAQ test period 2026-06-01 to 2026-11-25, each used once, after the code that produces the table was committed (see the pre-registration). Implementation shortfall in bps of the arrival notional; positive = cost; ± = standard error.</p>
+    <p class="oel-text" data-r="corr" hidden></p>
     <section class="oel-card">${head('E1 · base case: every strategy, $50,000 over 30 minutes', 'sim', `<span data-r="e1seg"></span>${dlBtn('e1csv')}`)}
       <div data-r="e1"></div></section>
     <div class="oel-grid oel-g2">
       <section class="oel-card">${head('E2 · cost against order size', 'sim', `<span data-r="e2ctl" class="oel-btnrow"></span>${dlBtn('e2csv')}`)}<div data-r="e2"></div></section>
       <section class="oel-card">${head('E3 · robustness grid', 'sim', `<span data-r="e3seg"></span>${dlBtn('e3csv')}`)}<div data-r="e3"></div></section>
     </div>
+    <section class="oel-card">${head('E4 · strategic counterparties: does passive pegging survive traders who react to it?', 'sim', `<span data-r="e4seg"></span>${dlBtn('e4csv')}`, 'pre-registered addendum; evaluation seeds 1–200')}
+      <div data-r="e4"></div></section>
+    <section class="oel-card">${head('Exploratory · a two-way peg', 'sim', dlBtn('x2csv'), 'not pre-registered: designed after the correction')}
+      <div data-r="x2"></div></section>
     <section class="oel-card">${head('Historical replay on TAQ (test period)', 'backtest', `<span data-r="repctl" class="oel-btnrow"></span>${dlBtn('repcsv')}`, 'own impact modelled; not live trading')}
       <div data-r="rep"></div></section>
     <section class="oel-card">${head('Learning curves: Q-learning, DQN and the dynamic programme', 'sim', `<span data-r="rlseg"></span>${dlBtn('rlcsv')}`, 'training seeds; selection on validation seeds')}
       <div data-r="rl"></div></section>
     <section class="oel-card"><div class="oel-card-head"><h3 class="oel-card-title">Raw files</h3><span class="oel-card-sub">exactly what this page reads</span></div>
-      <div class="oel-btnrow">${['results_sim', 'results_replay', 'learning', 'calibration', 'empirical', 'manifest'].map((k) => `<button type="button" class="oel-btn oel-btn-ghost oel-btn-sm" data-raw="${k}"${d[k] ? '' : ' disabled'}>${k}.json</button>`).join('')}</div></section>`;
+      <div class="oel-btnrow">${['results_sim', 'results_replay', 'hypotheses', 'learning', 'calibration', 'empirical', 'manifest'].map((k) => `<button type="button" class="oel-btn oel-btn-ghost oel-btn-sm" data-raw="${k}"${d[k] ? '' : ' disabled'}>${k}.json</button>`).join('')}</div></section>`;
   const r = refs(panel);
   panel.querySelectorAll('[data-raw]').forEach((b) => b.addEventListener('click', () => {
     const k = b.dataset.raw;
@@ -169,6 +174,120 @@ export async function mount(panel, app) {
     })).catch(console.error);
   }
   charts.push(drawE3);
+
+  // ---------------------------------------------------------------------------------------------- correction notice
+  const corr = rep.headline && rep.headline.correction_oel2 && rep.headline.correction_oel2.E1;
+  if (corr) {
+    const pp = PRESETS.map((p) => corr[`${p.key}/passive`]).filter(Boolean);
+    if (pp.length === PRESETS.length) {
+      r.corr.hidden = false;
+      r.corr.innerHTML = `<b>Correction (2026-12-03, model oel-2).</b> The first published simulator results contained a bug: the strategies read their own resting orders as part of the market, so the passive peg cancelled and re-posted itself every few seconds. Corrected, the simulated passive peg costs ${PRESETS.map((p, i) => `${fmt(pp[i].oel2, 1)} bps in ${esc(p.key)} (was ${fmt(pp[i].oel1, 1)})`).join(', ')}. The TAQ replay never contained the bug for the passive peg. Details in reports/RESULTS.md.`;
+    }
+  }
+
+  // ---------------------------------------------------------------------------------------------- E4
+  const E4 = rowsOf(sim.E4);
+  const H7 = d.hypotheses && Array.isArray(d.hypotheses.e4) ? d.hypotheses.e4 : [];
+  const E4C = [['base', 'none'], ['pj=1', 'penny-jumpers'], ['pred=1', 'front-runners, m = 1'], ['pred=3', 'front-runners, m = 3']];
+  r.e4csv.disabled = !E4.length;
+  r.e4csv.addEventListener('click', () => download('E4_predators.csv', toCSV(E4)));
+  let e4Preset = null;
+  if (E4.length) {
+    r.e4.innerHTML = `<p class="oel-text">Penny-jumpers detect a large displayed order from public data and rest 100 shares one tick ahead of it; front-runners also buy ahead of it with marketable orders. Both unwind their inventory. The same seeds run with and without them, so differences are paired. Their parameters are assumptions, not a calibrated model of any real trader.</p>
+      <div data-r="e4t"></div><div class="oel-chart oel-chart-md" data-r="e4c" role="img" aria-label="Mean shortfall per strategy under each predator condition"></div>
+      <div class="oel-sec-title" style="margin:14px 0 6px">The fully displayed passive order and the predators (means per run)</div><div data-r="e4p"></div>
+      <div class="oel-sec-title" style="margin:14px 0 6px">Hypotheses H7a–H7e for this preset (30 tests over both kinds and all presets, Holm-corrected together)</div><div data-r="e4h"></div>`;
+    e4Preset = seg('Preset', PRESET_OPTIONS.filter(([k]) => E4.some((x) => x.preset === k)), E4.some((x) => x.preset === 'wide') ? 'wide' : E4[0].preset, () => drawE4());
+    r.e4seg.append(e4Preset.el);
+  } else r.e4.innerHTML = pendingHTML('E4 pending', 'The strategic-counterparty experiment (penny-jumpers and front-runners, 8 strategies x 3 presets x 200 seeds) has not been written to results_sim.json yet.');
+  const e4r = refs(r.e4);
+  function drawE4() {
+    if (!E4.length) return;
+    const p = e4Preset.value;
+    const rows = E4.filter((x) => x.preset === p);
+    const conds = E4C.filter(([c]) => rows.some((x) => x.cond === c));
+    const strats = [...new Set(rows.map((x) => x.strategy_key))].sort(byStrategy);
+    const cell = (s, c) => rows.find((x) => x.strategy_key === s && x.cond === c);
+    renderTable(e4r.e4t, {
+      sortKey: 'base', sortDir: 1,
+      columns: [{ key: 'label', label: 'Strategy', cls: 'l' }, ...conds.map(([c, lab]) => ({
+        key: c, label: lab, html: true, fmt: (v, x) => (isNum(v) ? `${fmt(v, 1)} <span class="oel-se">± ${fmt(x[c + '_se'], 1)}</span>` : '—'),
+      }))],
+      rows: strats.map((s) => {
+        const o = { label: stratLabel(s) };
+        for (const [c] of conds) { const x = cell(s, c); o[c] = x ? x.is_bps_mean : null; o[c + '_se'] = x ? x.is_se : null; }
+        return o;
+      }),
+    });
+    renderTable(e4r.e4p, {
+      sortable: false,
+      columns: [
+        { key: 'cond', label: 'Condition', cls: 'l' },
+        { key: 'is_bps_mean', label: 'passive IS (bps)', fmt: (v) => fmt(v, 1) },
+        { key: 'spread_bps_mean', label: 'spread', fmt: (v) => fmt(v, 1) },
+        { key: 'drift_bps_mean', label: 'drift', fmt: (v) => fmt(v, 1) },
+        { key: 'maker_share_mean', label: 'maker share', fmt: (v) => fmtPct(v, 0) },
+        { key: 'pred_pnl_mean', label: 'predator profit ($)', fmt: (v) => (isNum(v) ? fmt(v, 1) : '—') },
+        { key: 'pred_volume_mean', label: 'predator volume (sh)', fmt: (v) => (isNum(v) ? fmtInt(v) : '—') },
+        { key: 'pred_signal_wakes_mean', label: 'decisions with detection', fmt: (v) => (isNum(v) ? fmtInt(v) : '—') },
+      ],
+      rows: conds.map(([c, lab]) => ({ ...(cell('passive', c) || {}), cond: lab })),
+    });
+    const hs = H7.filter((x) => String(x.id).endsWith(`-${p}`));
+    if (hs.length) {
+      renderTable(e4r.e4h, {
+        sortable: false,
+        columns: [
+          { key: 'id', label: 'ID', cls: 'l' }, { key: 'description', label: 'Comparison', cls: 'l' },
+          { key: 'mean_diff', label: 'mean diff', fmt: (v) => fmt(v, 2) },
+          { key: 'ci', label: '95% CI', fmt: (_, x) => `${fmt(x.ci_lo, 2)} to ${fmt(x.ci_hi, 2)}` },
+          { key: 'p_holm', label: 'p (Holm)', fmt: (v) => fmt(v, 4) },
+          { key: 'verdict', label: 'verdict', cls: 'l' }, { key: 'material', label: 'material', fmt: (v) => (v ? 'yes' : 'no') },
+        ],
+        rows: hs,
+      });
+    } else e4r.e4h.innerHTML = pendingHTML('Tests pending', 'hypotheses.json has no E4 rows yet.');
+    const t = theme();
+    plot(e4r.e4c, conds.map(([c, lab], j) => ({
+      type: 'bar', orientation: 'h', name: lab, y: strats.map(stratLabel), x: strats.map((s) => { const x = cell(s, c); return x ? x.is_bps_mean : null; }),
+      marker: { color: t.c[j % t.c.length] }, hovertemplate: `%{y}: %{x:.1f} bps<extra>${lab}</extra>`,
+    })), layout(t, {
+      barmode: 'group', margin: { l: 10, r: 14, t: 28, b: 44 },
+      xaxis: axis(t, { title: { text: `mean IS, bps, ${p} preset` }, zeroline: true }),
+      yaxis: axis(t, { autorange: 'reversed', showline: false, tickfont: { family: t.sans, size: 11, color: t.ink2 } }),
+    })).catch(console.error);
+  }
+  charts.push(drawE4);
+
+  // ---------------------------------------------------------------------------------------------- exploratory two-way peg
+  const X2 = (rep.headline && rep.headline.exploratory_two_way_peg) || {};
+  const x2rows = [];
+  for (const p of PRESETS) {
+    const s = X2[`sim_${p.key}`];
+    if (s) x2rows.push({ where: 'simulator, E1 seeds', group: p.key, orders: 'all', one: s.means.passive, two: s.means.passive_2way, diff: s.vs_passive.mean_diff, lo: s.vs_passive.ci_lo, hi: s.vs_passive.ci_hi });
+  }
+  for (const p of PRESETS) {
+    for (const v of ['central', 'no_cross_fills']) {
+      for (const [sz, lab] of [['small', '≤ 10% ADV'], ['all', 'all']]) {
+        const s = X2[`replay_${p.key}_${v}_${sz}`];
+        if (s) x2rows.push({ where: `TAQ replay, ${v === 'central' ? 'central' : 'no crossing-quote fills'}`, group: p.key, orders: lab, one: s.means.passive, two: s.means.passive_2way, diff: s.diff.mean_diff, lo: s.diff.ci_lo, hi: s.diff.ci_hi });
+      }
+    }
+  }
+  r.x2csv.disabled = !x2rows.length;
+  r.x2csv.addEventListener('click', () => download('exploratory_two_way_peg.csv', toCSV(x2rows)));
+  if (x2rows.length) {
+    r.x2.innerHTML = '<p class="oel-text">The pre-registered passive peg re-pegs only when the market moves away (up, for a buyer). The two-way peg also follows it down. It was designed after the corrected results had been seen, so these numbers are a hypothesis for future testing, not a pre-registered result. Intervals: paired bootstrap, no multiple-testing correction (replay: resampling days).</p><div data-r="x2t"></div>';
+    renderTable(refs(r.x2).x2t, {
+      sortable: false,
+      columns: [
+        { key: 'where', label: 'Where', cls: 'l' }, { key: 'group', label: 'Preset / group', cls: 'l' }, { key: 'orders', label: 'Orders', cls: 'l' },
+        { key: 'one', label: 'one-way (bps)', fmt: (v) => fmt(v, 1) }, { key: 'two', label: 'two-way (bps)', fmt: (v) => fmt(v, 1) },
+        { key: 'diff', label: 'two-way − one-way', fmt: (v) => fmt(v, 1) }, { key: 'ci', label: '95% CI', fmt: (_, x) => `${fmt(x.lo, 1)} to ${fmt(x.hi, 1)}` },
+      ],
+      rows: x2rows,
+    });
+  } else r.x2.innerHTML = pendingHTML('Pending', 'The exploratory two-way-peg runs have not been summarised yet.');
 
   // ---------------------------------------------------------------------------------------------- replay
   r.repcsv.disabled = !repSets.length;

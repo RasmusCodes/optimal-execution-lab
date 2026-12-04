@@ -4,6 +4,7 @@
     python scripts/run_replay.py eval --workers 6     # all strategies, test days, central impact model
     python scripts/run_replay.py sens --workers 6     # sensitivity: Kyle-lambda impact, no impact, no crossing-quote fills
     python scripts/run_replay.py x2way --workers 6    # exploratory: one-way vs two-way peg, central and no crossing fills
+    python scripts/run_replay.py xiceberg --workers 6 # exploratory: full display vs iceberg (stock's own median depth)
 
 Outputs: results/replay/<name>/rows.parquet, rows.csv, manifest.json; results/tuning/adaptive_replay.json.
 """
@@ -119,13 +120,22 @@ def cmd_x2way(a) -> None:
         adaptive_kw=None)
 
 
+def cmd_xiceberg(a) -> None:
+    """Exploratory (designed after the E4 results were seen): the iceberg peg of E4 on the test days, showing at most
+    the stock's own training-period median touch depth, central model and without crossing-quote fills."""
+    params, groups, days = setup()
+    run("replay_x_passive_iceberg", days["test"], DATA / "days", params, groups, ["passive", "passive_iceberg"],
+        {**CENTRAL, "no_cross_fills": SENS["no_cross_fills"]}, OUT / "x_passive_iceberg", workers=a.workers,
+        adaptive_kw=None)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=["tune", "eval", "sens", "x2way"])
+    ap.add_argument("what", choices=["tune", "eval", "sens", "x2way", "xiceberg"])
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--n-days", type=int, default=20)
     a = ap.parse_args()
-    {"tune": cmd_tune, "eval": cmd_eval, "sens": cmd_sens, "x2way": cmd_x2way}[a.what](a)
+    {"tune": cmd_tune, "eval": cmd_eval, "sens": cmd_sens, "x2way": cmd_x2way, "xiceberg": cmd_xiceberg}[a.what](a)
 
 
 if __name__ == "__main__":

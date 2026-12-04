@@ -29,9 +29,11 @@ def _init_worker() -> None:
 
 def replay_strategy(name: str, group: str, pp: dict, adaptive_kw: dict | None):
     """Strategy objects for the replay; learned policies come from the stock's simulator preset."""
-    from ..execution.strategies import AdaptiveMicro, ImplementationShortfall
+    from ..execution.strategies import AdaptiveMicro, ImplementationShortfall, PassivePeg
     from . import factory as F
 
+    if name == "passive_iceberg":   # exploratory replay: show at most the stock's own training-period median depth
+        return PassivePeg(max_display=max(1, int(round(pp["median_touch_depth"]))))
     if name == "is":
         sig = pp["sigma_daily_ticks"] / math.sqrt(23_400.0)
         return ImplementationShortfall(urgency=F.URGENCY, n_slices=F.N_SLICES, aim=F.AIM, sigma=sig)

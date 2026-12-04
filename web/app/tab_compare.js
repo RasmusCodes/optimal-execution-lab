@@ -1,6 +1,6 @@
 /* Compare: paired comparison of strategies over seeds (common random numbers), one compare() call per seed so the
    progress shows; mean +/- se table, paired differences against a baseline, per-seed strip/box plot. */
-import { h, esc, refs, uid, fmt, fmtInt, fmtPct, fmtDur, isNum, mean, sd, t975, seg, select, field, badge, toCSV, download, renderTable, engineErrorText } from './util.js';
+import { h, esc, refs, uid, fmt, fmtInt, fmtPct, fmtDur, fmtUsd, isNum, mean, sd, t975, seg, select, field, badge, toCSV, download, renderTable, engineErrorText } from './util.js';
 import { plot, theme, layout, axis, alpha, chartMessage } from './charts.js';
 import { STRATEGIES, stratLabel, PRESET_OPTIONS, HORIZONS, condControls, condText } from './meta.js';
 
@@ -112,7 +112,13 @@ export function mount(panel, app) {
     }
     const el = (performance.now() - t0) / 1000;
     const skipped = Object.entries(S.skipped).map(([k, m]) => `${stratLabel(k)} skipped: ${m}`).join(' ');
-    status(`${S.stop ? 'Stopped' : 'Finished'}: ${done} seed${done === 1 ? '' : 's'} × ${S.strategies.length} strategies on ${preset}, ${condText(cond)}, in ${fmt(el, 1)} s (${fmt(done ? el / done : 0, 2)} s per seed).${skipped ? ' ' + skipped : ''}`, !!skipped);
+    // E4: mean predator profit per strategy (marked to the mid at the end of the run), when predators are on
+    const predRows = S.rows.filter((x) => isNum(x.pred_pnl));
+    const predText = predRows.length ? ' Mean predator profit: ' + S.strategies.map((k) => {
+      const v = predRows.filter((x) => x.strategy === k).map((x) => x.pred_pnl);
+      return v.length ? `${stratLabel(k)} ${fmtUsd(v.reduce((a, b) => a + b, 0) / v.length, 0)}` : null;
+    }).filter(Boolean).join(', ') + '.' : '';
+    status(`${S.stop ? 'Stopped' : 'Finished'}: ${done} seed${done === 1 ? '' : 's'} × ${S.strategies.length} strategies on ${preset}, ${condText(cond)}, in ${fmt(el, 1)} s (${fmt(done ? el / done : 0, 2)} s per seed).${predText}${skipped ? ' ' + skipped : ''}`, !!skipped);
     S.running = false;
     r.run.disabled = false; r.stop.disabled = true;
   }

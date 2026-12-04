@@ -86,6 +86,30 @@ three times too often, and sign memory beyond lag 5 is about half the measured v
 ## 2.4 What the model leaves out
 
 One venue (no fragmentation, no hidden or midpoint liquidity), no auctions, no news jumps, stationary parameters
-within a day apart from the activity curve, background traders that never learn about our strategy. Conclusions
-from the simulator are therefore statements about *this* market, checked against the historical replay where
-possible (RQ5).
+within a day apart from the activity curve, background traders that never learn about our strategy (§2.5 relaxes
+the last point for one kind of trader). Conclusions from the simulator are therefore statements about *this* market,
+checked against the historical replay where possible (RQ5).
+
+## 2.5 Strategic counterparties (experiment E4)
+
+A passive order that shows its full size tells the market that a large buyer is waiting. Experiment E4 adds traders
+who use that, acting only on public information on a one-per-second decision clock, with sizes scaled to the
+preset's median touch depth $D$:
+
+- **Detection.** At least $3D$ shares displayed at the best bid for 5 seconds (their own orders excluded), or at
+  least $3D$ shares sold into one unchanged best bid within 60 seconds, which also catches an iceberg that refills.
+- **Penny-jumping.** Rest 100 shares one tick ahead of the large order while the spread is at least two ticks.
+  If sellers arrive, they trade with the penny-jumper first; if the price falls, the penny-jumper sells back to the
+  large order, whose bid is a floor under its position: the "quote matching" described by Harris (2003), who
+  likens the large order to a free option for the matcher.
+- **Front-running** (a second kind). Also buy $mD$ shares per decision with marketable orders, up to $4mD$, ahead of
+  the large order.
+- **Unwinding.** Offer the inventory at the better of the best ask and average cost plus a tick; cross out after
+  five minutes without a signal.
+
+A peg that keeps itself one tick ahead of *everyone else* reacts to a penny-jumper by moving up a tick, which the
+penny-jumper answers by jumping again: the two walk the bid up through the spread, and in a wide-spread stock the
+buyer ends up paying much of the spread it was trying to earn. An iceberg that shows at most $D$ shares is not
+detected by its display, only by its fills. E4 measures these effects (pre-registered hypotheses H7a-H7e in
+[docs/PREREGISTRATION.md](../PREREGISTRATION.md)); the predators' parameters are assumptions, not a calibrated model of
+any real trader, and the experiment also records whether they make money doing this.

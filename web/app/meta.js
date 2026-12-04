@@ -1,7 +1,7 @@
 /* Vocabulary shared by the tabs: strategies, presets, market-condition controls, metric labels. */
-import { h, slider, fmt, isNum } from './util.js';
+import { h, slider, select, field, fmt, isNum } from './util.js';
 
-/** Pre-registered strategies (docs/PREREGISTRATION.md). */
+/** Strategies of docs/PREREGISTRATION.md (the iceberg comes from the E4 addendum; the two-way peg is exploratory). */
 export const STRATEGIES = [
   { key: 'immediate', label: 'Immediate', kind: 'classical', desc: 'Market order for everything at arrival (re-sweeps each second if the book is too thin).' },
   { key: 'passive', label: 'Passive peg', kind: 'classical', desc: 'Rests everything at the near touch (one tick inside a spread of 2+ ticks), re-pegs when the price moves away, crosses the residual at the horizon.' },
@@ -15,6 +15,8 @@ export const STRATEGIES = [
   { key: 'rl_q', label: 'Q-learning', kind: 'learned', desc: 'Tabular Q-learning policy trained on training seeds.' },
   { key: 'rl_dqn', label: 'DQN', kind: 'learned', desc: 'Double DQN written in NumPy, trained on training seeds.' },
   { key: 'dp', label: 'Dynamic programme', kind: 'learned', desc: 'Certainty-equivalent dynamic programme fitted to the training transitions.' },
+  { key: 'passive_iceberg', label: 'Passive iceberg', kind: 'variant', desc: 'The passive peg showing at most one median touch depth; each fill is topped up by a new order at the back of the queue (E4).' },
+  { key: 'passive_2way', label: 'Two-way peg', kind: 'variant', desc: 'Exploratory, not pre-registered: the passive peg that also follows falling prices (re-pegs when its target moves a tick either way).' },
 ];
 export const STRAT = Object.fromEntries(STRATEGIES.map((s) => [s.key, s]));
 /** @param {string} k */
@@ -24,7 +26,11 @@ export const STRATEGY_OPTIONS = [
   ['Classical', STRATEGIES.filter((s) => s.kind === 'classical').map((s) => [s.key, s.label])],
   ['Tuned', STRATEGIES.filter((s) => s.kind === 'tuned').map((s) => [s.key, s.label])],
   ['Learned', STRATEGIES.filter((s) => s.kind === 'learned').map((s) => [s.key, s.label])],
+  ['Passive variants', STRATEGIES.filter((s) => s.kind === 'variant').map((s) => [s.key, s.label])],
 ];
+
+/** E4 strategic counterparties: select value -> cond entry ("key:m"). */
+export const PRED_OPTIONS = [['', 'None'], ['pj:1', 'Penny-jumpers'], ['pred:1', 'Front-runners (m = 1)'], ['pred:3', 'Front-runners (m = 3)']];
 
 export const PRESETS = [
   { key: 'tick', label: 'Tick', desc: 'tick-constrained stocks: spread about one tick, deep queues' },
@@ -61,6 +67,9 @@ export function condControls(o = {}) {
   const season = h('input', { type: 'checkbox' });
   season.addEventListener('change', ch);
   if (o.season !== false) el.append(h('label', { class: 'oel-check' }, season, 'No intraday seasonality'));
+  // E4: traders who react to a large displayed order (detection from public data only; sizes scale with touch depth)
+  const pred = o.pred === false ? null : select(PRED_OPTIONS, '', ch);
+  if (pred) el.append(field('Strategic counterparties', pred, 'react to a large visible order: penny-jump it, or also buy ahead of it'));
   return {
     el,
     /** @returns {Object} cond for webapi */
@@ -73,15 +82,17 @@ export function condControls(o = {}) {
         if (Math.abs(v - DEFAULTS[k]) > 1e-9 * Math.max(1, DEFAULTS[k])) c[k] = v;
       }
       if (season.checked) c.no_season = true;
+      if (pred && pred.value) { const [k, m] = pred.value.split(':'); c[k] = Number(m); }
       return c;
     },
-    reset() { for (const k of keys) sl[k].set(k === 'latency' ? 4 : 1); season.checked = false; },
+    reset() { for (const k of keys) sl[k].set(k === 'latency' ? 4 : 1); season.checked = false; if (pred) pred.value = ''; },
   };
 }
 
 /** Short text for a cond object. */
 export function condText(c) {
-  const parts = Object.entries(c || {}).map(([k, v]) => (k === 'latency' ? `latency ${fmt(1000 * v, 0)} ms` : k === 'no_season' ? 'no seasonality' : `${k} ${v}×`));
+  const parts = Object.entries(c || {}).map(([k, v]) => (k === 'latency' ? `latency ${fmt(1000 * v, 0)} ms`
+    : k === 'no_season' ? 'no seasonality' : k === 'pj' ? 'penny-jumpers' : k === 'pred' ? `front-runners m = ${v}` : `${k} ${v}×`));
   return parts.length ? parts.join(', ') : 'base conditions';
 }
 

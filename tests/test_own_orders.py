@@ -178,3 +178,12 @@ def test_simulated_passive_order_no_longer_churns():
     posts = [e for e in res.timeline if e["kind"] == "post"]
     assert len(posts) < 150
     assert sum(f["qty"] for f in res.fills) == res.parent.qty
+
+
+def test_replay_iceberg_shows_the_stocks_own_median_depth():
+    """Exploratory replay: the iceberg's display cap is the stock's training-period median touch depth."""
+    from optexec.experiments.replayrun import replay_strategy
+
+    assert replay_strategy("passive_iceberg", "wide", {"median_touch_depth": 281.2}, None).max_display == 281
+    assert replay_strategy("passive_iceberg", "tick", {"median_touch_depth": 0.3}, None).max_display == 1
+    assert replay_strategy("passive", "wide", {"median_touch_depth": 281.2}, None).max_display is None

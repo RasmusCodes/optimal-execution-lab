@@ -74,3 +74,23 @@ def test_penny_jumpers_are_the_front_runners_without_marketable_buying():
 
     # penny-jumpers cross the spread only to get out of inventory (after 300 s without a signal)
     assert taker_volume(m) < taker_volume(fm) and m.pred_volume < fm.pred_volume
+
+
+def test_web_api_uses_the_e4_predator_definition():
+    """The browser terminal and the CLI build predators in webapi._params; they must match E4's factory."""
+    import json
+
+    from optexec import webapi
+
+    keys = [k for k in vars(F.presets()["wide"]) if k.startswith("pred_")]
+    assert {"pred_rate", "pred_front_qty", "pred_max_inv", "pred_penny_qty", "pred_hold_secs"} <= set(keys)
+    for preset in ("tick", "wide"):
+        for cond in ({"pj": 1}, {"pred": 1}, {"pred": 3}):
+            pw, pf = webapi._params(preset, cond), F.conditioned(F.presets()[preset], cond)
+            assert {k: getattr(pw, k) for k in keys} == pytest.approx({k: getattr(pf, k) for k in keys}), (preset, cond)
+    r = json.loads(webapi.run_execution("wide", json.dumps({"pred": 1}), "passive", 7, None, 300.0, 5.0))
+    assert set(r["predators"]) == {"pnl", "volume", "inv_end", "signal_wakes"}
+    assert json.loads(webapi.run_execution("wide", "{}", "twap", 7, None, 300.0, 5.0))["predators"] is None
+    rows = json.loads(webapi.compare("wide", json.dumps({"pj": 1}), json.dumps(["passive_iceberg", "passive_2way"]),
+                                     "[7]", None, 300.0))["rows"]
+    assert [x["strategy"] for x in rows] == ["passive_iceberg", "passive_2way"] and all("pred_pnl" in x for x in rows)

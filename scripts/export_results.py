@@ -37,33 +37,42 @@ def main() -> None:
     qdir.mkdir(parents=True, exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
     presets = RES / "calibration" / "presets.json"
-    for exp in ("V1", "E1", "E2", "E3"):
+    for exp in ("V1", "E1", "E2", "E3", "E4", "X1"):
         df = rows(RES / "sim" / exp / "rows.parquet")
         if df is None:
             continue
         man = json.loads((RES / "sim" / exp / "manifest.json").read_text(encoding="utf-8"))
-        for (preset, strat), d in df.groupby(["preset", "strategy_key"]):
-            rec = {"experiment": exp, "scope": preset, "strategy": strat, "kind": "simulation", "n": int(len(d)),
+        by_cond = exp == "E4"                  # E4: one record per predator condition (they are the treatment)
+        tags = ["execution", "simulation", exp] + (["exploratory"] if exp == "X1" else [])
+        for key, d in df.groupby(["preset", "cond", "strategy_key"] if by_cond else ["preset", "strategy_key"]):
+            preset, strat = key[0], key[-1]
+            scope = f"{preset}/{key[1]}" if by_cond else preset
+            rec = {"experiment": exp, "scope": scope, "strategy": strat, "kind": "simulation", "n": int(len(d)),
                    "conditions": sorted(d.cond.unique().tolist()),
                    **{f"mean_{m}": float(d[m].mean()) for m in METRICS if m in d},
                    "sd_is_bps": float(d.is_bps.std()), "model_version": man.get("model_version"),
                    "git_commit": man.get("git_commit"), "generated_at": stamp}
+            if "pred_pnl" in d and d.pred_pnl.notna().any():
+                rec["mean_pred_pnl"] = float(d.pred_pnl.mean())
             out.append(rec)
-            m = RunManifest("optimal-execution-lab", f"{exp} {preset} {strat}", family=f"{exp}-{preset}",
+            m = RunManifest("optimal-execution-lab", f"{exp} {scope} {strat}", family=f"{exp}-{preset}",
                             params={"strategy": strat, "preset": preset, "conditions": rec["conditions"],
                                     "parent": "buy $50,000 over 30 min (base)"},
-                            tags=["execution", "simulation", exp], notes="shortfall in bps of arrival notional; "
-                            "positive = cost", code={"repo": "https://github.com/RasmusCodes/optimal-execution-lab",
-                                                     "entry_point": "scripts/run_experiments.py",
-                                                     "command": ["python", "scripts/run_experiments.py", exp]})
+                            tags=tags, notes="shortfall in bps of arrival notional; positive = cost"
+                            + ("; exploratory, not pre-registered" if exp == "X1" else ""),
+                            code={"repo": "https://github.com/RasmusCodes/optimal-execution-lab",
+                                  "entry_point": "scripts/run_experiments.py",
+                                  "command": ["python", "scripts/run_experiments.py", exp]})
             m.doc["experiment"]["model"] = strat
             m.doc["experiment"]["model_version"] = MODEL_VERSION
             m.add_data("calibration", "simulator-presets", presets, source="TAQ training-period aggregates")
             m.doc["data"][-1]["path"] = os.path.relpath(presets, qdir).replace("\\", "/")   # never an absolute path
             m.add_metrics(**{k: v for k, v in rec.items() if k.startswith("mean_") or k in ("sd_is_bps",)},
                           n_runs=len(d))
-            m.write(qdir / f"{exp}_{preset}_{strat}.json")
-    for name in ("test", "test_sensitivity"):
+            fn = f"{exp}_{preset}_{key[1].replace('=', '')}_{strat}" if by_cond else f"{exp}_{preset}_{strat}"
+            m.write(qdir / f"{fn}.json")
+    commands = {"test": "eval", "test_sensitivity": "sens", "x_passive_2way": "x2way"}
+    for name in ("test", "test_sensitivity", "x_passive_2way"):
         df = rows(RES / "replay" / name / "rows.parquet")
         if df is None:
             continue
@@ -78,9 +87,10 @@ def main() -> None:
             m = RunManifest("optimal-execution-lab", f"replay {name} {grp} {variant} {strat}", family=f"replay-{grp}",
                             params={"strategy": strat, "spread_group": grp, "impact_variant": variant},
                             train=("2025-04-01", "2025-12-31"), test=("2026-06-01", "2026-11-25"),
-                            tags=["execution", "backtest", "taq"],
+                            tags=["execution", "backtest", "taq"] + (["exploratory"] if name.startswith("x_") else []),
                             code={"repo": "https://github.com/RasmusCodes/optimal-execution-lab",
-                                  "entry_point": "scripts/run_replay.py", "command": ["python", "scripts/run_replay.py", "eval"]})
+                                  "entry_point": "scripts/run_replay.py",
+                                  "command": ["python", "scripts/run_replay.py", commands[name]]})
             m.doc["experiment"]["model"] = strat
             m.doc["experiment"]["model_version"] = MODEL_VERSION
             if taq.exists():

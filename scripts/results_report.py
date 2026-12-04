@@ -201,14 +201,41 @@ def e4_section(E4: pd.DataFrame, summary: dict) -> list[str]:
     return L
 
 
+def x_replay(X: pd.DataFrame, strat: str, RT: pd.DataFrame | None, label: str) -> tuple[list[str], dict]:
+    """One exploratory replay (`strat` vs the one-way, fully displayed peg), by group, fill rules and order size."""
+    L = [f"| Group | Fill rules | Orders | One-way, full display | {label} | {label} - one-way | TWAP (central) |",
+         "|---|---|---|---:|---:|---|---:|"]
+    out = {}
+    twap = RT[(RT.variant == "central") & (RT.strategy_key == "twap")] if RT is not None else None
+    for grp in PRESETS:
+        for var in ("central", "no_cross_fills"):
+            for lab, cap in (("<= 10% ADV", 0.10), ("all", 99.0)):
+                g = X[(X.group == grp) & (X.variant == var) & (X.adv_frac <= cap)].copy()
+                if g.empty:
+                    continue
+                g["key"] = g.sym + "|" + g.date.astype(str) + "|" + g.start.astype(str)
+                mm = g.groupby("strategy_key").is_bps.mean()
+                r = paired(g, strat, "passive", key="key", cluster="date", n_boot=4000)
+                tw = ""
+                if twap is not None and var == "central":
+                    tw = f1(twap[(twap.group == grp) & (twap.adv_frac <= cap)].is_bps.mean())
+                L.append(f"| {grp} | {var} | {lab} | {f1(mm.get('passive'))} | {f1(mm.get(strat))} | "
+                         f"{f1(r['mean_diff'])} [{f1(r['ci_lo'])}, {f1(r['ci_hi'])}] | {tw} |")
+                out[f"replay_{grp}_{var}_{'small' if cap < 1 else 'all'}"] = {"means": mm.round(2).to_dict(), "diff": r}
+    return L + [""], out
+
+
 def x_section(E1: pd.DataFrame | None, X1: pd.DataFrame | None, XR: pd.DataFrame | None, RT: pd.DataFrame | None,
-              summary: dict) -> list[str]:
-    """Exploratory, not pre-registered: the two-way peg."""
-    L = ["## Exploratory (not pre-registered): a two-way peg", "",
+              summary: dict, E4: pd.DataFrame | None = None, XI: pd.DataFrame | None = None) -> list[str]:
+    """Exploratory, not pre-registered: the two-way peg, and the iceberg on history."""
+    L = ["## Exploratory (not pre-registered): a two-way peg, and the iceberg on history", "",
+         "Two variants examined after results had been seen; treat them as hypotheses for future testing, not as "
+         "pre-registered results. The intervals are not corrected for multiple comparisons.", "",
+         "### Two-way peg", "",
          "The correction below showed that oel-1's simulated passive order had followed falling prices by accident. "
-         "The pre-registered `passive` re-pegs only when the market moves away (up, for a buyer). This section adds "
-         "`passive_2way`, which also follows the market down, as a variant designed *after* the correction: treat it as "
-         "a hypothesis for future testing, not as a pre-registered result.", ""]
+         "The pre-registered `passive` re-pegs only when the market moves away (up, for a buyer). `passive_2way` also "
+         "follows the market down; it was designed *after* the corrected results had been seen (and announced in the "
+         "E4 addendum before E4 ran).", ""]
     xs = {}
     if E1 is not None and X1 is not None:
         L += ["**Simulator, E1's 400 evaluation seeds** (paired differences with 95% bootstrap intervals, no "
@@ -229,30 +256,39 @@ def x_section(E1: pd.DataFrame | None, X1: pd.DataFrame | None, XR: pd.DataFrame
         L.append("")
     if XR is not None:
         L += ["**TAQ replay, test days** (all three starts; intervals resample days; orders up to 10% of daily volume "
-              "and all orders):", "",
-              "| Group | Fill rules | Orders | One-way (pre-registered) | Two-way | Two-way - one-way | TWAP (central) |",
-              "|---|---|---|---:|---:|---|---:|"]
-        twap = None
-        if RT is not None:
-            twap = RT[(RT.variant == "central") & (RT.strategy_key == "twap")]
-        for grp in PRESETS:
-            for var in ("central", "no_cross_fills"):
-                for lab, cap in (("<= 10% ADV", 0.10), ("all", 99.0)):
-                    g = XR[(XR.group == grp) & (XR.variant == var) & (XR.adv_frac <= cap)].copy()
-                    if g.empty:
-                        continue
-                    g["key"] = g.sym + "|" + g.date.astype(str) + "|" + g.start.astype(str)
-                    mm = g.groupby("strategy_key").is_bps.mean()
-                    r = paired(g, "passive_2way", "passive", key="key", cluster="date", n_boot=4000)
-                    tw = ""
-                    if twap is not None and var == "central":
-                        tt = twap[(twap.group == grp) & (twap.adv_frac <= cap)]
-                        tw = f1(tt.is_bps.mean())
-                    L.append(f"| {grp} | {var} | {lab} | {f1(mm.get('passive'))} | {f1(mm.get('passive_2way'))} | "
-                             f"{f1(r['mean_diff'])} [{f1(r['ci_lo'])}, {f1(r['ci_hi'])}] | {tw} |")
-                    xs[f"replay_{grp}_{var}_{'small' if cap < 1 else 'all'}"] = {"means": mm.round(2).to_dict(), "diff": r}
-        L.append("")
+              "and all orders):", ""]
+        rl, ro = x_replay(XR, "passive_2way", RT, "Two-way")
+        L += rl
+        xs.update(ro)
     summary["exploratory_two_way_peg"] = xs
+    xi = {}
+    if (E4 is not None and "passive_iceberg" in set(E4.strategy_key)) or XI is not None:
+        L += ["### The iceberg without predators, and on history", "",
+              "E4 found the iceberg (showing at most one median touch depth D, each fill topped up at the back of the "
+              "queue) cheaper than full display even *without* predators. Whether that holds on real quotes was "
+              "checked after E4 had been seen: the same strategy on the TAQ test days, showing at most the stock's own "
+              "training-period median touch depth (`run_replay.py xiceberg`). History cannot show anyone reacting to "
+              "the display, so the replay measures only what hiding size costs in fills and queue position.", ""]
+        if E4 is not None and "passive_iceberg" in set(E4.strategy_key):
+            L += ["**Simulator, no predators** (E4's 200 evaluation seeds, paired):", "",
+                  "| Preset | Full display | Iceberg | Iceberg - full display | Exact impact, full / iceberg | "
+                  "60 s markout of passive fills, full / iceberg |", "|---|---:|---:|---|---|---|"]
+            for pr in PRESETS:
+                d = E4[(E4.preset == pr) & (E4.cond == "base")]
+                r = paired(d, "passive_iceberg", "passive")
+                mm = d.groupby("strategy_key")[["is_bps", "impact_cost_bps", "markout_passive_60s_bps"]].mean()
+                L.append(f"| {pr} | {f1(mm.is_bps['passive'])} | {f1(mm.is_bps['passive_iceberg'])} | "
+                         f"{f1(r['mean_diff'])} [{f1(r['ci_lo'])}, {f1(r['ci_hi'])}] | "
+                         f"{f1(mm.impact_cost_bps['passive'])} / {f1(mm.impact_cost_bps['passive_iceberg'])} | "
+                         f"{f1(mm.markout_passive_60s_bps['passive'])} / {f1(mm.markout_passive_60s_bps['passive_iceberg'])} |")
+                xi[f"sim_{pr}"] = {"means": mm.is_bps.round(2).to_dict(), "vs_passive": r}
+            L.append("")
+        if XI is not None:
+            L += ["**TAQ replay, test days** (all three starts; intervals resample days):", ""]
+            rl, ro = x_replay(XI, "passive_iceberg", RT, "Iceberg")
+            L += rl
+            xi.update(ro)
+        summary["exploratory_iceberg"] = xi
     return L
 
 
@@ -341,6 +377,7 @@ def main() -> None:
     E4, X1 = load(RES / "sim/E4/rows.parquet"), load(RES / "sim/X1/rows.parquet")
     RT, RS = load(RES / "replay/test/rows.parquet"), load(RES / "replay/test_sensitivity/rows.parquet")
     XR = load(RES / "replay/x_passive_2way/rows.parquet")
+    XI = load(RES / "replay/x_passive_iceberg/rows.parquet")
     imb = pd.read_csv(RES / "empirical/imbalance_oos.csv")
     tdf_main = None
     out += ["# Results", "",
@@ -638,8 +675,8 @@ def main() -> None:
                                     for r in e1_tabs[pr].itertuples()} for pr in PRESETS}
     if E4 is not None:
         out += e4_section(E4, summary)
-    if X1 is not None or XR is not None:
-        out += x_section(E1, X1, XR, RT, summary)
+    if X1 is not None or XR is not None or XI is not None:
+        out += x_section(E1, X1, XR, RT, summary, E4=E4, XI=XI)
     notice, corr = correction_section(E1, RT, tdf_main, summary)
     out[notice_at:notice_at] = notice
     out += corr

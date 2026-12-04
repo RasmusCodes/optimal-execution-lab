@@ -39,6 +39,7 @@ not just results; the interactive terminal (`web/`) lets you move the parameters
 Almgren & Chriss (2001); Almgren, Thum, Hauptmann & Li (2005); Almgren & Lorenz (2007); Bertsimas & Lo (1998);
 Bouchaud, Gefen, Potters & Wyart (2004); Bouchaud, Bonart, Donier & Gould, *Trades, Quotes and Prices* (2018);
 Cartea, Jaimungal & Penalva, *Algorithmic and High-Frequency Trading* (2015); Cont, Stoikov & Talreja (2010);
-Gatheral (2010); Glosten & Milgrom (1985); Guéant, Lehalle & Fernandez-Tapia (2012); Kyle (1985); Lillo, Mike & Farmer
+Gatheral (2010); Glosten & Milgrom (1985); Guéant, Lehalle & Fernandez-Tapia (2012); Harris, *Trading and Exchanges*
+(2003); Kyle (1985); Lillo, Mike & Farmer
 (2005); Mnih et al. (2015); Nevmyvaka, Feng & Kearns (2006); Ning, Lin & Jaimungal (2018); Obizhaeva & Wang (2013);
 Perold (1988); Roll (1984); Tóth et al. (2011); van Hasselt, Guez & Silver (2016); Watkins & Dayan (1992).
