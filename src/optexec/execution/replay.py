@@ -60,6 +60,7 @@ class ReplayImpact:
 
 class ReplayVenue:
     kind = "replay"
+    view_includes_own = False     # the historical book never contains our virtual orders
 
     def __init__(self, nbbo, trades, impact: ReplayImpact, tick: float = 0.01, latency: float = 0.004,
                  jitter: float = 0.002, md_delay: float = 0.002, taker_fee: float = 0.003, maker_rebate: float = 0.002,

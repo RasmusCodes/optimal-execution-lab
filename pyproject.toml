@@ -1,13 +1,14 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "optexec"
-version = "0.1.0"
+version = "0.2.0"
 description = "Optimal execution laboratory: order-book simulator, execution algorithms, stochastic control, dynamic programming and reinforcement learning, calibrated to TAQ data for illiquid US stocks."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "scipy>=1.11"]
 

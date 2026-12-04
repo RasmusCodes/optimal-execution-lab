@@ -14,5 +14,9 @@ calibrate   volume curves, spreads, depth, impact, simulator presets from histor
 stats       paired tests, bootstrap, multiple-testing corrections
 """
 
-__version__ = "0.1.0"
-MODEL_VERSION = "oel-1"  # bump when simulator/strategy behaviour changes (results are stamped with it)
+__version__ = "0.2.0"
+# bump when simulator/strategy behaviour changes (results are stamped with it)
+#   oel-1  first published results
+#   oel-2  strategies read the book without their own resting orders (passive/adaptive self-chasing fixed);
+#          replay queue estimate no longer subtracts virtual shares; optional strategic "predator" traders (E4)
+MODEL_VERSION = "oel-2"

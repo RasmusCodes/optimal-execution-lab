@@ -36,6 +36,20 @@ def simulated_adv(preset: str) -> float:
     return float(sim["trade_rate"] * sim["mean_trade_size"] * 23_400)
 
 
+@lru_cache(maxsize=None)
+def touch_depth(preset: str) -> float:
+    """The preset's calibration target for displayed touch depth D (TAQ training median, shares)."""
+    doc = json.loads((RESULTS / "calibration" / "presets.json").read_text(encoding="utf-8"))
+    return float(doc["fit"][preset]["targets"]["depth"])
+
+
+def predator_params(D: float, m: float) -> dict:
+    """E4 predators at intensity m, scaled to touch depth D (docs/PREREGISTRATION.md, addendum)."""
+    return dict(pred_rate=1.0, pred_size_thresh=3.0 * D, pred_detect_secs=5.0, pred_vol_thresh=3.0 * D,
+                pred_window=60.0, pred_front_qty=int(round(m * D)), pred_max_inv=int(round(4.0 * m * D)),
+                pred_penny_qty=100, pred_markup=1, pred_hold_secs=300.0)
+
+
 def conditioned(p: MarketParams, cond: dict) -> MarketParams:
     q = p.scaled(liquidity=cond.get("liq", 1.0), volatility=cond.get("vol", 1.0), activity=cond.get("act", 1.0),
                  informed=cond.get("inf", 1.0))
@@ -43,6 +57,8 @@ def conditioned(p: MarketParams, cond: dict) -> MarketParams:
         q = q.with_(latency=float(cond["latency"]))
     if cond.get("no_season"):
         q = q.with_(seasonality=None)
+    if cond.get("pred"):
+        q = q.with_(**predator_params(touch_depth(p.name), float(cond["pred"])))
     return q
 
 
@@ -73,6 +89,8 @@ def build(name: str, preset: str, p: MarketParams):
         return ImmediateMarket()
     if name == "passive":
         return PassivePeg()
+    if name == "passive_iceberg":
+        return PassivePeg(max_display=int(round(touch_depth(preset))))
     if name == "twap":
         return TWAP(n_slices=N_SLICES)
     if name == "twap_aggr":

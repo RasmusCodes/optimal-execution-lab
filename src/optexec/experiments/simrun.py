@@ -36,10 +36,15 @@ def run_task(task: tuple) -> list[dict]:
     rows = []
     for name in strategies:
         t0 = time.perf_counter()
-        res = run_parent(SimVenue(p, seed), F.build(name, preset, p), parent)
+        venue = SimVenue(p, seed)
+        res = run_parent(venue, F.build(name, preset, p), parent)
         d = summarize(res, base)
         d.update({"preset": preset, "cond": F.cond_id(cond), "strategy_key": name, "seed": seed,
                   "run_seconds": time.perf_counter() - t0, **{f"c_{k}": v for k, v in cond.items()}})
+        if p.pred_rate > 0:   # strategic counterparties: their profit (marked to mid at the end) and activity
+            m = venue.m
+            d.update({"pred_pnl": m.pred_pnl(), "pred_volume": m.pred_volume, "pred_inv_end": m.pred_inv,
+                      "pred_signal_wakes": m.pred_signal_wakes})
         rows.append(d)
     return rows
 

@@ -47,8 +47,12 @@ class Strategy:
 
 
 def passive_price(ctx, improve_min_spread: int = 2) -> int | None:
-    """Near-touch price, one tick inside the spread when it is wide enough; never crosses."""
-    v = ctx.view(1)
+    """Near-touch price, one tick inside the spread when it is wide enough; never crosses.
+
+    Read from the book of everybody else (our own resting orders excluded): otherwise an order that already sits
+    one tick inside the spread is itself the best bid, the target moves one tick further, and a pegging strategy
+    cancels and re-posts every check (corrected in model version oel-2, see reports/RESULTS.md)."""
+    v = ctx.view(1, exclude_own=True)
     s = ctx.side
     near, far = v.near(s), v.far(s)
     if near is None and far is None:
@@ -81,19 +85,32 @@ class ImmediateMarket(Strategy):
 
 class PassivePeg(Strategy):
     """Rest the whole order at the near touch (one tick inside a wide spread) and re-peg when the price moves away.
-    Never crosses before the horizon; the engine's cleanup crosses for the residual at the end."""
+    Never crosses before the horizon; the engine's cleanup crosses for the residual at the end. Prices come from
+    the book of everybody else, so an order alone at the best bid stays put (and keeps its place in the queue).
+
+    With ``max_display`` it becomes an iceberg: at most that many shares rest at a time, and each fill is topped
+    up with a new order (which joins the back of the queue, as refreshed reserve orders do on most exchanges)."""
     name = "passive"
 
-    def __init__(self, check_dt: float = 2.0, repeg_ticks: int = 1, improve_min_spread: int = 2):
+    def __init__(self, check_dt: float = 2.0, repeg_ticks: int = 1, improve_min_spread: int = 2,
+                 max_display: int | None = None):
         self.check_dt = check_dt
         self.repeg_ticks = repeg_ticks
         self.improve_min_spread = improve_min_spread
+        self.max_display = max_display
+        if max_display is not None:
+            self.name = "passive_iceberg"
 
     def _target(self, ctx):
         return passive_price(ctx, self.improve_min_spread)
 
+    def _want(self, ctx) -> int:
+        if self.max_display is None:
+            return ctx.available()
+        return max(0, min(ctx.available(), self.max_display - ctx.working()))
+
     def start(self, ctx):
-        ctx.post(self._target(ctx), ctx.available(), "initial")
+        ctx.post(self._target(ctx), self._want(ctx), "initial")
         ctx.wake_in(self.check_dt)
 
     def on_wake(self, ctx, tag):
@@ -101,13 +118,19 @@ class PassivePeg(Strategy):
         for o in ctx.open_orders():
             if not o.cancel_pending and px is not None and (px - o.price) * ctx.side >= self.repeg_ticks:
                 ctx.cancel(o)  # price moved away: re-peg after the cancel is confirmed
-        if ctx.available() > 0 and px is not None:
-            ctx.post(px, ctx.available(), "top up")
+        if self._want(ctx) > 0 and px is not None:
+            ctx.post(px, self._want(ctx), "top up")
         ctx.wake_in(self.check_dt)
 
     def on_update(self, ctx, order):
-        if order.known_status == "cancelled" and ctx.available() > 0:
-            ctx.post(self._target(ctx), ctx.available(), "re-peg")
+        if order.known_status == "cancelled" and self._want(ctx) > 0:
+            ctx.post(self._target(ctx), self._want(ctx), "re-peg")
+
+    def on_fill(self, ctx, order, fill):
+        if self.max_display is not None and self._want(ctx) > 0:
+            px = self._target(ctx)
+            if px is not None:
+                ctx.post(px, self._want(ctx), "iceberg refill")
 
 
 # ---------------------------------------------------------------------------------------------------- schedules
@@ -270,7 +293,7 @@ class ImplementationShortfall(AlmgrenChriss):
         else:
             frac_done_next = 1.0 - math.sinh(kappa * (ctx.t_end - t_next)) / math.sinh(kappa * T_left)
         if self.aim:
-            v = ctx.view(1)
+            v = ctx.view(1, exclude_own=True)
             sig = self.sigma * math.sqrt(max(ctx.elapsed, tau))
             z = ctx.side * (ctx.arrival.mid - v.mid) / max(sig, 1e-9)   # > 0: price moved in our favour
             frac_done_next = min(1.0, max(0.0, frac_done_next * (1.0 + self.aim * max(-1.0, min(1.0, z)))))
@@ -299,7 +322,8 @@ class AdaptiveMicro(Strategy):
         ask, so the price is more likely to tick up) -> take the far side now, up to what is due;
       * otherwise rest at the near touch, one tick inside a wide spread; if the estimated queue ahead of our order
         exceeds ``max_queue`` shares while we are behind, cancel and cross.
-    The thresholds are tuned on training seeds only (experiments/tune_adaptive.py).
+    The book is read without our own resting orders (their size is not market pressure). The thresholds are tuned
+    on training seeds only (scripts/train_policies.py adaptive).
     """
     name = "adaptive"
 
@@ -326,7 +350,7 @@ class AdaptiveMicro(Strategy):
     def _decide(self, ctx):
         if ctx.remaining <= 0:
             return
-        v = ctx.view(1)
+        v = ctx.view(1, exclude_own=True)
         s = ctx.side
         due = self._target(ctx, ctx.t + self.dt) - ctx.filled
         behind = self._target(ctx, ctx.t) - ctx.filled

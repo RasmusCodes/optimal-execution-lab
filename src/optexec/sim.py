@@ -59,9 +59,10 @@ import numpy as np
 from .lob import BACKGROUND, BUY, SELL, Fill, OrderBook
 
 AGENT = 1
+PRED = 2   # strategic counterparties ("predators"): order anticipation and penny-jumping, off by default
 
 # event kinds (the first five are exogenous Poisson clocks)
-LO_BID, LO_ASK, MO, INF, REQ, CANCEL, AG_ARRIVE, AG_WAKE, AG_NOTIFY, RECORD, HOUSEKEEP, SNAP = range(12)
+LO_BID, LO_ASK, MO, INF, REQ, CANCEL, AG_ARRIVE, AG_WAKE, AG_NOTIFY, RECORD, HOUSEKEEP, SNAP, PREDK = range(13)
 
 
 # ---------------------------------------------------------------------------------------------------- parameters
@@ -105,6 +106,17 @@ class MarketParams:
     season_bucket: float = 300.0
     session_offset: float = 0.0        # seconds after the open at t = 0
     burn_in: float = 300.0
+    # strategic counterparties (E4 stress test; pred_rate = 0 switches them off and changes nothing else)
+    pred_rate: float = 0.0             # decision clock, per second
+    pred_size_thresh: float = 0.0      # displayed shares at the best price that look like a large resting order
+    pred_detect_secs: float = 5.0      # ... persisting this long
+    pred_vol_thresh: float = 0.0       # or shares absorbed at one best price within pred_window (iceberg detection)
+    pred_window: float = 60.0
+    pred_front_qty: int = 0            # shares bought ahead of a detected large buyer per decision
+    pred_max_inv: int = 0
+    pred_penny_qty: int = 100          # shares rested one tick ahead of the large order
+    pred_markup: int = 1               # ticks above average cost at which inventory is offered back
+    pred_hold_secs: float = 300.0      # cross out of inventory held this long after the signal ends
 
     def with_(self, **kw) -> "MarketParams":
         return replace(self, **kw)
@@ -292,9 +304,19 @@ class Market:
         self.agent = agent if agent is not None else NullAgent()
         self.book = OrderBook()
         ss = np.random.SeedSequence(self.seed)
-        kids = ss.spawn(9)
+        kids = ss.spawn(10)     # child i is the same whatever the count, so adding streams never changes old ones
         (self.s_lob, self.s_loa, self.s_mob, self.s_mos, self.s_inf, self.s_v, self.s_init, self.s_agent,
-         self.s_req) = (Stream(k) for k in kids)
+         self.s_req, self.s_pred) = (Stream(k) for k in kids)
+        # predator state
+        self.pred_inv = 0
+        self.pred_cash = 0.0        # ticks x shares
+        self.pred_fees = 0.0        # dollars (taker fees paid minus maker rebates received)
+        self.pred_volume = 0
+        self.pred_signal_wakes = 0
+        self._pred_avg = 0.0
+        self._pred_dir = 0
+        self._pred_last_sig = -math.inf
+        self._pd: dict = {BUY: None, SELL: None}
         self.season = Seasonality(params.seasonality, params.season_bucket, params.session_offset)
         self.t = -params.burn_in if warm else 0.0
         self._t0 = self.t
@@ -348,6 +370,8 @@ class Market:
             self._push(0.0, RECORD, None)
         if book_dt:
             self._push(0.0, SNAP, None)
+        if params.pred_rate > 0:
+            self._push(self.t + self.s_pred.exp() / params.pred_rate, PREDK, None)
         self._seed_book()
 
     # ------------------------------------------------------------------ helpers
@@ -451,6 +475,10 @@ class Market:
                 self._agent_fill(f, True, pre_mid)
             if f.taker_owner == AGENT:
                 self._agent_fill(f, False, pre_mid)
+            if f.maker_owner == PRED:
+                self._pred_fill(-f.aggressor, f.price, f.qty, maker=True)
+            if f.taker_owner == PRED:
+                self._pred_fill(f.aggressor, f.price, f.qty, maker=False)
         if uninformed_taker and signed:
             self.U += signed
         if fills:
@@ -607,6 +635,136 @@ class Market:
             bk.cancel(oid)
         self.counts["requote_cancels"] = self.counts.get("requote_cancels", 0) + len(stale)
 
+    # ------------------------------------------------------------------ predators (E4 stress test)
+    def _pred_fill(self, d: int, price: int, qty: int, maker: bool) -> None:
+        """Position accounting for a predator fill: d = +1 bought, -1 sold."""
+        inv = self.pred_inv
+        if inv == 0 or (inv > 0) == (d > 0):
+            self._pred_avg = (abs(inv) * self._pred_avg + qty * price) / (abs(inv) + qty)
+        elif qty > abs(inv):
+            self._pred_avg = float(price)          # position flips: the remainder opened at this price
+        self.pred_inv = inv + d * qty
+        if self.pred_inv == 0:
+            self._pred_avg = 0.0
+        self.pred_cash -= d * price * qty
+        self.pred_fees += qty * (-self.p.maker_rebate if maker else self.p.taker_fee)
+        self.pred_volume += qty
+
+    def pred_pnl(self) -> float:
+        """Predator profit in dollars, inventory marked to the current mid (after fees)."""
+        mid = self.book.mid()
+        if mid is None:
+            mid = self.book.best_bid if self.book.best_bid is not None else (self.book.best_ask or 0)
+        return (self.pred_cash + self.pred_inv * mid) * self.p.tick - self.pred_fees
+
+    def _pred_orders(self, side: int | None = None) -> list:
+        return [o for o in self.book.orders.values() if o.owner == PRED and (side is None or o.side == side)]
+
+    def _pred_cancel(self, side: int | None = None) -> None:
+        for o in self._pred_orders(side):
+            self.book.cancel(o.oid)
+
+    def _pred_take(self, d: int, qty: int) -> None:
+        bk = self.book
+        if qty <= 0:
+            return
+        self._pred_cancel(-d)                      # never trade against its own resting orders
+        ref = bk.best_ask if d == BUY else bk.best_bid
+        if ref is None:
+            return
+        lim = ref + self.p.mo_collar if d == BUY else max(1, ref - self.p.mo_collar)
+        pre_mid = bk.mid()
+        _, fills = bk.limit(d, lim, int(qty), PRED, self.t, ioc=True)
+        self._record_fills(fills, True, pre_mid)  # predators are uninformed flow for the market's impact
+
+    def _pred_size_at(self, side: int, price: int) -> int:
+        lvl = (self.book.bids if side == BUY else self.book.asks).get(price)
+        if lvl is None:
+            return 0
+        return lvl.qty - sum(o.qty for o in lvl.orders if o.owner == PRED)
+
+    def _pred_absorbed(self, side: int, price: int, since: float) -> int:
+        """Shares that hit resting orders on ``side`` at ``price`` since ``since`` (not counting the predator)."""
+        n = 0
+        for tr in reversed(self.trades):
+            if tr[0] < since:
+                break
+            if tr[1] == price and tr[3] == -side and tr[5] != PRED:
+                n += tr[2]
+        return n
+
+    def _pred_best(self, side: int) -> int | None:
+        """Best price on ``side`` among orders that are not the predator's own."""
+        bk = self.book
+        prices = reversed(bk._bid_px) if side == BUY else (-x for x in reversed(bk._ask_neg))
+        for px in prices:
+            if self._pred_size_at(side, px) > 0:
+                return px
+        return None
+
+    def _pred_wake(self) -> None:
+        """Detect a large resting order from public data and trade ahead of it (docs/PREREGISTRATION.md, E4).
+        Prices are read excluding the predator's own orders, so stepping ahead of the large order does not hide it."""
+        p, bk, t = self.p, self.book, self.t
+        self.s_pred.u()                            # reserved draw: constant stream consumption per decision
+        sig = 0
+        for side in (BUY, SELL):
+            price = self._pred_best(side)
+            if price is None:
+                self._pd[side] = None
+                continue
+            if self._pred_size_at(side, price) >= p.pred_size_thresh > 0:
+                st = self._pd[side]
+                if st is None or st[0] != price:
+                    st = self._pd[side] = [price, t]
+                if t - st[1] >= p.pred_detect_secs:
+                    sig = side
+            else:
+                self._pd[side] = None
+            if not sig and p.pred_vol_thresh > 0 and \
+                    self._pred_absorbed(side, price, t - p.pred_window) >= p.pred_vol_thresh:
+                sig = side
+            if sig:
+                break
+        if sig:
+            self.pred_signal_wakes += 1
+            if self._pred_dir and self._pred_dir != sig:
+                self._pred_cancel()
+            self._pred_dir, self._pred_last_sig = sig, t
+            room = p.pred_max_inv - sig * self.pred_inv
+            q = min(p.pred_front_qty, room)
+            if q > 0:
+                self._pred_take(sig, q)            # order anticipation: trade ahead of the large order
+            same, opp = self._pred_best(sig), self._pred_best(-sig)
+            room = p.pred_max_inv - sig * self.pred_inv
+            if same is not None and opp is not None and abs(opp - same) >= 2 and p.pred_penny_qty > 0 \
+                    and room >= p.pred_penny_qty:
+                target = same + sig                # one tick ahead of the large order
+                if not any(o.price == target for o in self._pred_orders(sig)):
+                    self._pred_cancel(sig)
+                    bk.limit(sig, target, int(p.pred_penny_qty), PRED, t)
+        else:
+            if self._pred_dir:
+                self._pred_cancel(self._pred_dir)  # no large order any more: pull the penny-jumping orders
+        inv = self.pred_inv
+        if inv:
+            d = 1 if inv > 0 else -1               # long: offer the inventory back
+            if not sig and t - self._pred_last_sig > p.pred_hold_secs:
+                self._pred_cancel(-d)
+                self._pred_take(-d, abs(inv))      # held too long without a reason: cross out
+            else:
+                if d > 0:
+                    best = bk.best_ask
+                    px = max(best if best is not None else 0, math.ceil(self._pred_avg) + p.pred_markup)
+                else:
+                    best = bk.best_bid
+                    px = min(best if best is not None else 10**9, math.floor(self._pred_avg) - p.pred_markup)
+                    px = max(px, 1)
+                offers = self._pred_orders(-d)
+                if not (len(offers) == 1 and offers[0].price == px and offers[0].qty == abs(inv)):
+                    self._pred_cancel(-d)
+                    bk.limit(-d, int(px), abs(inv), PRED, t)
+
     def _housekeep(self) -> None:
         bk, m = self.book, self.p.max_depth_ticks
         b, a = bk.best_bid, bk.best_ask
@@ -689,6 +847,9 @@ class Market:
             elif kind == SNAP:
                 self.snapshots.append(self.snapshot())
                 self._push(t + self.book_dt, SNAP, None)
+            elif kind == PREDK:
+                self._pred_wake()
+                self._push(t + self.s_pred.exp() / self.p.pred_rate, PREDK, None)
             if self.count_quotes and t >= 0:
                 bk = self.book
                 b, a = bk.best_bid, bk.best_ask

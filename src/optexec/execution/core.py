@@ -3,7 +3,9 @@
 A *parent* order (buy 2,500 shares within 30 minutes) is worked by a *strategy* through child orders. The strategy
 only sees what a real trader would see:
 
-* the public book at its decision times (``View``), including its own displayed orders;
+* the public book at its decision times (``View``), including its own displayed orders, or the book of everybody
+  else (``ctx.view(levels, exclude_own=True)``: our resting orders, as we last know them, taken out), which is what
+  strategies peg to and read signals from;
 * its own orders' state as reported by the venue, md_delay after the fact (``AgentOrder.known_*``);
 * a conservative estimate of its queue position from public data (``ExecContext.queue_estimate``).
 
@@ -111,6 +113,7 @@ class _Adapter:
 class SimVenue:
     """The event-driven simulator as an execution venue."""
     kind = "sim"
+    view_includes_own = True      # our orders rest in the simulated book, so the public view contains them
 
     def __init__(self, params: MarketParams, seed: int, record_dt: float = 0.5, book_dt: float | None = None,
                  book_levels: int = 10):
@@ -242,8 +245,29 @@ class ExecContext:
     def time_left(self) -> float:
         return max(0.0, self.t_end - self.t)
 
-    def view(self, levels: int = 5) -> View:
-        return self.venue.view(levels)
+    def view(self, levels: int = 5, exclude_own: bool = False) -> View:
+        """The public book. With ``exclude_own`` our own resting orders (as we last know them) are taken out: the
+        book of everybody else. Strategies must peg to and read signals from that book. Read with our order in it, a
+        lone order one tick inside the spread looks like the market's best bid (so "one tick inside" chases itself)
+        and its size looks like buying pressure. (The replay's view never contains our virtual orders.)"""
+        own = self.own_resting() if (exclude_own and getattr(self.venue, "view_includes_own", True)) else {}
+        if not own:
+            return self.venue.view(levels)
+        v = self.venue.view(levels + len(own))
+        mine = v.bids if self.side == BUY else v.asks
+        near = [(px, q - own.get(px, 0)) for px, q in mine if q - own.get(px, 0) > 0][:levels]
+        far = list((v.asks if self.side == BUY else v.bids)[:levels])
+        bids, asks = (near, far) if self.side == BUY else (far, near)
+        return View(v.t, bids[0][0] if bids else None, asks[0][0] if asks else None, bids[0][1] if bids else 0,
+                    asks[0][1] if asks else 0, bids, asks, v.volume)
+
+    def own_resting(self) -> dict[int, int]:
+        """Shares in our open limit orders by price (ticks), as we last know them."""
+        own: dict[int, int] = {}
+        for o in self.orders:
+            if o.kind == "limit" and o.price is not None and not o.known_done and o.known_remaining > 0:
+                own[o.price] = own.get(o.price, 0) + o.known_remaining
+        return own
 
     # ------------------------------------------------------------------ inventory
     @property
@@ -315,15 +339,17 @@ class ExecContext:
         """Conservative public-data estimate of the shares ahead of a resting order.
 
         Start from the displayed size at our price when the order was sent; trades at our price eat the queue
-        from the front; the estimate can never exceed the displayed level minus our own shares. Cancellations
-        ahead of us are therefore only recognised when the level shrinks below the estimate (pessimistic).
+        from the front; the estimate can never exceed the displayed level minus our own shares (in the replay the
+        displayed level never contains our virtual shares, so nothing is subtracted there). Cancellations ahead of
+        us are therefore only recognised when the level shrinks below the estimate (pessimistic).
         """
         if o.known_done or o.cid not in self._est:
             return None
         ahead, since = self._est[o.cid]
         traded = self.venue.traded_at(o.price, self.side, since)
         lvl = self.venue.level_qty(self.side, o.price)
-        est = max(0, min(ahead - traded, lvl - o.known_remaining))
+        mine = o.known_remaining if getattr(self.venue, "view_includes_own", True) else 0
+        est = max(0, min(ahead - traded, lvl - mine))
         self._est[o.cid] = (est, self.t)
         return est
 

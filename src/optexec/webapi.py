@@ -74,6 +74,12 @@ def _params(preset: str, cond: dict) -> MarketParams:
         p = p.with_(latency=float(cond["latency"]))
     if cond.get("no_season"):
         p = p.with_(seasonality=None)
+    if cond.get("pred"):                       # E4 strategic counterparties at intensity m
+        D = float(_doc()["fit"][preset]["targets"]["depth"])
+        m = float(cond["pred"])
+        p = p.with_(pred_rate=1.0, pred_size_thresh=3.0 * D, pred_detect_secs=5.0, pred_vol_thresh=3.0 * D,
+                    pred_window=60.0, pred_front_qty=int(round(m * D)), pred_max_inv=int(round(4.0 * m * D)),
+                    pred_penny_qty=100, pred_markup=1, pred_hold_secs=300.0)
     return p
 
 
@@ -102,6 +108,8 @@ def build(name: str, preset: str, p: MarketParams):
         return ImmediateMarket()
     if name == "passive":
         return PassivePeg()
+    if name == "passive_iceberg":
+        return PassivePeg(max_display=int(round(float(_doc()["fit"][preset]["targets"]["depth"]))))
     if name == "twap":
         return TWAP(n_slices=10)
     if name == "twap_aggr":
