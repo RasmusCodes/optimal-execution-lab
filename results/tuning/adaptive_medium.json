@@ -29,9 +29,18 @@
     "catchup": 2.0,
     "dt": 15.0,
     "imb_take": Infinity,
+    "max_queue": Infinity
+   },
+   "mean_is_bps": 86.90675531667529
+  },
+  {
+   "config": {
+    "catchup": 2.0,
+    "dt": 15.0,
+    "imb_take": Infinity,
     "max_queue": 2000
    },
-   "mean_is_bps": 89.65117963111348
+   "mean_is_bps": 86.9067553166753
   },
   {
    "config": {
@@ -40,34 +49,7 @@
     "imb_take": Infinity,
     "max_queue": 500
    },
-   "mean_is_bps": 89.65117963111348
-  },
-  {
-   "config": {
-    "catchup": 2.0,
-    "dt": 15.0,
-    "imb_take": Infinity,
-    "max_queue": Infinity
-   },
-   "mean_is_bps": 89.65117963111348
-  },
-  {
-   "config": {
-    "catchup": 2.0,
-    "dt": 15.0,
-    "imb_take": 0.8,
-    "max_queue": Infinity
-   },
-   "mean_is_bps": 90.03010540214295
-  },
-  {
-   "config": {
-    "catchup": 2.0,
-    "dt": 15.0,
-    "imb_take": 0.8,
-    "max_queue": 2000
-   },
-   "mean_is_bps": 90.03010540214296
+   "mean_is_bps": 86.9067553166753
   },
   {
    "config": {
@@ -76,16 +58,25 @@
     "imb_take": 0.8,
     "max_queue": 500
    },
-   "mean_is_bps": 90.03010540214296
+   "mean_is_bps": 87.22852147622768
   },
   {
    "config": {
     "catchup": 2.0,
     "dt": 15.0,
-    "imb_take": 0.6,
+    "imb_take": 0.8,
+    "max_queue": Infinity
+   },
+   "mean_is_bps": 87.22852147622768
+  },
+  {
+   "config": {
+    "catchup": 2.0,
+    "dt": 15.0,
+    "imb_take": 0.8,
     "max_queue": 2000
    },
-   "mean_is_bps": 91.23543593421701
+   "mean_is_bps": 87.22852147622771
   },
   {
    "config": {
@@ -94,7 +85,7 @@
     "imb_take": 0.6,
     "max_queue": 500
    },
-   "mean_is_bps": 91.23543593421701
+   "mean_is_bps": 88.6059738531596
   },
   {
    "config": {
@@ -103,25 +94,16 @@
     "imb_take": 0.6,
     "max_queue": Infinity
    },
-   "mean_is_bps": 91.23543593421701
+   "mean_is_bps": 88.6059738531596
   },
   {
    "config": {
     "catchup": 2.0,
     "dt": 15.0,
-    "imb_take": 0.4,
-    "max_queue": Infinity
-   },
-   "mean_is_bps": 92.97757783997325
-  },
-  {
-   "config": {
-    "catchup": 2.0,
-    "dt": 15.0,
-    "imb_take": 0.4,
+    "imb_take": 0.6,
     "max_queue": 2000
    },
-   "mean_is_bps": 92.97757783997328
+   "mean_is_bps": 88.60597385315963
   },
   {
    "config": {
@@ -130,7 +112,25 @@
     "imb_take": 0.4,
     "max_queue": 500
    },
-   "mean_is_bps": 93.0110593764476
+   "mean_is_bps": 90.3290107885709
+  },
+  {
+   "config": {
+    "catchup": 2.0,
+    "dt": 15.0,
+    "imb_take": 0.4,
+    "max_queue": 2000
+   },
+   "mean_is_bps": 90.32901078857093
+  },
+  {
+   "config": {
+    "catchup": 2.0,
+    "dt": 15.0,
+    "imb_take": 0.4,
+    "max_queue": Infinity
+   },
+   "mean_is_bps": 90.32901078857093
   },
   {
    "config": {
@@ -139,7 +139,7 @@
     "imb_take": Infinity,
     "max_queue": 2000
    },
-   "mean_is_bps": 97.73709773818022
+   "mean_is_bps": 96.71792338719438
   },
   {
    "config": {
@@ -148,7 +148,7 @@
     "imb_take": Infinity,
     "max_queue": 500
    },
-   "mean_is_bps": 97.73709773818024
+   "mean_is_bps": 96.7179233871944
   },
   {
    "config": {
@@ -157,16 +157,7 @@
     "imb_take": Infinity,
     "max_queue": Infinity
    },
-   "mean_is_bps": 97.73709773818025
-  },
-  {
-   "config": {
-    "catchup": 2.0,
-    "dt": 5.0,
-    "imb_take": 0.8,
-    "max_queue": 2000
-   },
-   "mean_is_bps": 98.48873669674022
+   "mean_is_bps": 96.71792338719442
   },
   {
    "config": {
@@ -175,7 +166,16 @@
     "imb_take": 0.8,
     "max_queue": 500
    },
-   "mean_is_bps": 98.48873669674022
+   "mean_is_bps": 97.07668720518592
+  },
+  {
+   "config": {
+    "catchup": 2.0,
+    "dt": 5.0,
+    "imb_take": 0.8,
+    "max_queue": 2000
+   },
+   "mean_is_bps": 97.07668720518593
   },
   {
    "config": {
@@ -184,7 +184,7 @@
     "imb_take": 0.8,
     "max_queue": Infinity
    },
-   "mean_is_bps": 98.48873669674025
+   "mean_is_bps": 97.07668720518593
   },
   {
    "config": {
@@ -193,7 +193,7 @@
     "imb_take": 0.6,
     "max_queue": 2000
    },
-   "mean_is_bps": 99.61146394513806
+   "mean_is_bps": 98.12220968062296
   },
   {
    "config": {
@@ -202,7 +202,7 @@
     "imb_take": 0.6,
     "max_queue": Infinity
    },
-   "mean_is_bps": 99.61146394513807
+   "mean_is_bps": 98.12220968062299
   },
   {
    "config": {
@@ -211,25 +211,7 @@
     "imb_take": 0.6,
     "max_queue": 500
    },
-   "mean_is_bps": 99.61185189922342
-  },
-  {
-   "config": {
-    "catchup": 2.0,
-    "dt": 5.0,
-    "imb_take": 0.4,
-    "max_queue": 2000
-   },
-   "mean_is_bps": 100.91852273924016
-  },
-  {
-   "config": {
-    "catchup": 2.0,
-    "dt": 5.0,
-    "imb_take": 0.4,
-    "max_queue": Infinity
-   },
-   "mean_is_bps": 100.91852273924016
+   "mean_is_bps": 98.12590021820398
   },
   {
    "config": {
@@ -238,25 +220,25 @@
     "imb_take": 0.4,
     "max_queue": 500
    },
-   "mean_is_bps": 100.91852273924017
+   "mean_is_bps": 99.54167778568709
   },
   {
    "config": {
-    "catchup": 1.0,
-    "dt": 15.0,
-    "imb_take": Infinity,
+    "catchup": 2.0,
+    "dt": 5.0,
+    "imb_take": 0.4,
     "max_queue": 2000
    },
-   "mean_is_bps": 106.2749740137641
+   "mean_is_bps": 99.5416777856871
   },
   {
    "config": {
-    "catchup": 1.0,
-    "dt": 15.0,
-    "imb_take": Infinity,
+    "catchup": 2.0,
+    "dt": 5.0,
+    "imb_take": 0.4,
     "max_queue": Infinity
    },
-   "mean_is_bps": 106.2749740137641
+   "mean_is_bps": 99.5416777856871
   },
   {
    "config": {
@@ -265,16 +247,25 @@
     "imb_take": Infinity,
     "max_queue": 500
    },
-   "mean_is_bps": 106.27497401376414
+   "mean_is_bps": 106.00747630554639
   },
   {
    "config": {
     "catchup": 1.0,
     "dt": 15.0,
-    "imb_take": 0.8,
+    "imb_take": Infinity,
     "max_queue": 2000
    },
-   "mean_is_bps": 106.35673286513936
+   "mean_is_bps": 106.0074763055464
+  },
+  {
+   "config": {
+    "catchup": 1.0,
+    "dt": 15.0,
+    "imb_take": Infinity,
+    "max_queue": Infinity
+   },
+   "mean_is_bps": 106.0074763055464
   },
   {
    "config": {
@@ -283,7 +274,16 @@
     "imb_take": 0.8,
     "max_queue": 500
    },
-   "mean_is_bps": 106.35673286513936
+   "mean_is_bps": 106.10739865611058
+  },
+  {
+   "config": {
+    "catchup": 1.0,
+    "dt": 15.0,
+    "imb_take": 0.8,
+    "max_queue": 2000
+   },
+   "mean_is_bps": 106.1073986561106
   },
   {
    "config": {
@@ -292,25 +292,7 @@
     "imb_take": 0.8,
     "max_queue": Infinity
    },
-   "mean_is_bps": 106.35673286513936
-  },
-  {
-   "config": {
-    "catchup": 1.0,
-    "dt": 15.0,
-    "imb_take": 0.6,
-    "max_queue": 2000
-   },
-   "mean_is_bps": 106.57528276936826
-  },
-  {
-   "config": {
-    "catchup": 1.0,
-    "dt": 15.0,
-    "imb_take": 0.6,
-    "max_queue": 500
-   },
-   "mean_is_bps": 106.57528276936826
+   "mean_is_bps": 106.1073986561106
   },
   {
    "config": {
@@ -319,25 +301,25 @@
     "imb_take": 0.6,
     "max_queue": Infinity
    },
-   "mean_is_bps": 106.57528276936826
+   "mean_is_bps": 106.33972871797563
   },
   {
    "config": {
     "catchup": 1.0,
     "dt": 15.0,
-    "imb_take": 0.4,
-    "max_queue": Infinity
-   },
-   "mean_is_bps": 106.76969684497882
-  },
-  {
-   "config": {
-    "catchup": 1.0,
-    "dt": 15.0,
-    "imb_take": 0.4,
+    "imb_take": 0.6,
     "max_queue": 2000
    },
-   "mean_is_bps": 106.76969684497884
+   "mean_is_bps": 106.33972871797567
+  },
+  {
+   "config": {
+    "catchup": 1.0,
+    "dt": 15.0,
+    "imb_take": 0.6,
+    "max_queue": 500
+   },
+   "mean_is_bps": 106.33972871797567
   },
   {
    "config": {
@@ -346,7 +328,43 @@
     "imb_take": 0.4,
     "max_queue": 500
    },
-   "mean_is_bps": 106.76969684497884
+   "mean_is_bps": 106.51462046965631
+  },
+  {
+   "config": {
+    "catchup": 1.0,
+    "dt": 15.0,
+    "imb_take": 0.4,
+    "max_queue": 2000
+   },
+   "mean_is_bps": 106.51462046965634
+  },
+  {
+   "config": {
+    "catchup": 1.0,
+    "dt": 15.0,
+    "imb_take": 0.4,
+    "max_queue": Infinity
+   },
+   "mean_is_bps": 106.51462046965635
+  },
+  {
+   "config": {
+    "catchup": 1.0,
+    "dt": 5.0,
+    "imb_take": Infinity,
+    "max_queue": 2000
+   },
+   "mean_is_bps": 108.37439403421446
+  },
+  {
+   "config": {
+    "catchup": 1.0,
+    "dt": 5.0,
+    "imb_take": Infinity,
+    "max_queue": Infinity
+   },
+   "mean_is_bps": 108.37439403421446
   },
   {
    "config": {
@@ -355,43 +373,7 @@
     "imb_take": Infinity,
     "max_queue": 500
    },
-   "mean_is_bps": 108.4413057260389
-  },
-  {
-   "config": {
-    "catchup": 1.0,
-    "dt": 5.0,
-    "imb_take": Infinity,
-    "max_queue": Infinity
-   },
-   "mean_is_bps": 108.4413057260389
-  },
-  {
-   "config": {
-    "catchup": 1.0,
-    "dt": 5.0,
-    "imb_take": Infinity,
-    "max_queue": 2000
-   },
-   "mean_is_bps": 108.44130572603892
-  },
-  {
-   "config": {
-    "catchup": 1.0,
-    "dt": 5.0,
-    "imb_take": 0.8,
-    "max_queue": 500
-   },
-   "mean_is_bps": 108.49496623421122
-  },
-  {
-   "config": {
-    "catchup": 1.0,
-    "dt": 5.0,
-    "imb_take": 0.8,
-    "max_queue": Infinity
-   },
-   "mean_is_bps": 108.49496623421122
+   "mean_is_bps": 108.37439403421448
   },
   {
    "config": {
@@ -400,25 +382,25 @@
     "imb_take": 0.8,
     "max_queue": 2000
    },
-   "mean_is_bps": 108.49496623421125
+   "mean_is_bps": 108.43650647129255
   },
   {
    "config": {
     "catchup": 1.0,
     "dt": 5.0,
-    "imb_take": 0.6,
+    "imb_take": 0.8,
     "max_queue": 500
    },
-   "mean_is_bps": 108.53285761958035
+   "mean_is_bps": 108.43650647129255
   },
   {
    "config": {
     "catchup": 1.0,
     "dt": 5.0,
-    "imb_take": 0.6,
+    "imb_take": 0.8,
     "max_queue": Infinity
    },
-   "mean_is_bps": 108.53285761958035
+   "mean_is_bps": 108.43650647129255
   },
   {
    "config": {
@@ -427,25 +409,25 @@
     "imb_take": 0.6,
     "max_queue": 2000
    },
-   "mean_is_bps": 108.53285761958037
+   "mean_is_bps": 108.49774329808179
   },
   {
    "config": {
     "catchup": 1.0,
     "dt": 5.0,
-    "imb_take": 0.4,
+    "imb_take": 0.6,
     "max_queue": 500
    },
-   "mean_is_bps": 108.55998288126875
+   "mean_is_bps": 108.49774329808179
   },
   {
    "config": {
     "catchup": 1.0,
     "dt": 5.0,
-    "imb_take": 0.4,
+    "imb_take": 0.6,
     "max_queue": Infinity
    },
-   "mean_is_bps": 108.55998288126875
+   "mean_is_bps": 108.4977432980818
   },
   {
    "config": {
@@ -454,7 +436,25 @@
     "imb_take": 0.4,
     "max_queue": 2000
    },
-   "mean_is_bps": 108.55998288126881
+   "mean_is_bps": 108.53259218538
+  },
+  {
+   "config": {
+    "catchup": 1.0,
+    "dt": 5.0,
+    "imb_take": 0.4,
+    "max_queue": 500
+   },
+   "mean_is_bps": 108.53259218538
+  },
+  {
+   "config": {
+    "catchup": 1.0,
+    "dt": 5.0,
+    "imb_take": 0.4,
+    "max_queue": Infinity
+   },
+   "mean_is_bps": 108.53259218538
   }
  ],
  "validation": [
@@ -463,10 +463,20 @@
     "catchup": 2.0,
     "dt": 15.0,
     "imb_take": Infinity,
+    "max_queue": Infinity
+   },
+   "mean_is_bps": 98.61063475547857,
+   "se": 4.181222058517322
+  },
+  {
+   "config": {
+    "catchup": 2.0,
+    "dt": 15.0,
+    "imb_take": Infinity,
     "max_queue": 2000
    },
-   "mean_is_bps": 100.76867546708912,
-   "se": 4.12586535863262
+   "mean_is_bps": 98.61063475547857,
+   "se": 4.181222058517322
   },
   {
    "config": {
@@ -475,18 +485,18 @@
     "imb_take": Infinity,
     "max_queue": 500
    },
-   "mean_is_bps": 100.76867546708914,
-   "se": 4.12586535863262
+   "mean_is_bps": 98.61063475547857,
+   "se": 4.181222058517322
   },
   {
    "config": {
     "catchup": 2.0,
     "dt": 15.0,
-    "imb_take": Infinity,
-    "max_queue": Infinity
+    "imb_take": 0.8,
+    "max_queue": 500
    },
-   "mean_is_bps": 100.76867546708912,
-   "se": 4.12586535863262
+   "mean_is_bps": 99.01600970946794,
+   "se": 4.170394827830205
   },
   {
    "config": {
@@ -495,24 +505,14 @@
     "imb_take": 0.8,
     "max_queue": Infinity
    },
-   "mean_is_bps": 101.09350352829091,
-   "se": 4.131392384957256
-  },
-  {
-   "config": {
-    "catchup": 2.0,
-    "dt": 15.0,
-    "imb_take": 0.8,
-    "max_queue": 2000
-   },
-   "mean_is_bps": 101.09350352829092,
-   "se": 4.131392384957256
+   "mean_is_bps": 99.01600970946794,
+   "se": 4.170394827830205
   }
  ],
  "selected": {
   "catchup": 2.0,
   "dt": 15.0,
   "imb_take": Infinity,
-  "max_queue": 2000
+  "max_queue": Infinity
  }
 }
