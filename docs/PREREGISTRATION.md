@@ -152,6 +152,90 @@ together; material = at least 2 bps and significant (H7e: significant):
 
 Predators are a stress test with assumed parameters, not a calibrated model of any real trader.
 
+## Addendum (2026-12-05, committed before E5 touches the test days): do traders step ahead of large displayed quotes?
+
+E4 assumed penny-jumpers who step ahead of every large displayed order, and the replay cannot show anyone reacting
+to our own display. The market's own quotes can show how often *other* large displayed quotes are stepped ahead of.
+E5 measures that in the TAQ NBBO and compares it with what E4's penny-jumpers produce in the simulator.
+
+**History.** Designed after E4 and the exploratory iceberg replay had been seen. The detector and the tests below
+were developed on the training days only (2025-04-01 .. 2025-12-31); the validation days are not used, and E5 has
+not touched the test days (2026-06-01 .. 2026-11-25). What the training days showed is in the table at the end of
+this addendum.
+
+**Events** (code committed with this addendum: `src/optexec/data/stepahead.py`, `scripts/step_ahead.py`; run with
+`python scripts/step_ahead.py taq --split test`, then `report --split test`). NBBO updates of every test day, cleaned as in docs/DATA.md (market hours; locked or crossed quotes skipped). Each side
+separately. D is the stock's training-period median touch depth (`results/calibration/replay_params.json`); size
+classes S [0, 0.5D), N [0.5D, 1.5D), M [1.5D, 3D), L [3D and more). The displayed size is the one the consolidated feed
+reports with the best price (one venue's size, not the total across venues), the field D was estimated from.
+- A *level run* is a stretch of updates with an unchanged best price on one side. It ends *up* (a better price
+  appears on that side: the quote has been stepped ahead of), *down* (the level is filled or cancelled away) or at
+  the close.
+- *Detection* (E4's trigger): the first time in a run at which the displayed size has been in a class continuously
+  for more than 5 seconds. Kept if the spread is at least 2 ticks at that moment.
+- *Onset*: an update at which the displayed size enters a class while the spread is at least 2 ticks, either at a
+  new best price formed by an improvement, or by a size change at an unchanged best price (new best prices revealed
+  by a depletion are reported only descriptively).
+
+**Comparison.** Large (L) against normal-size (N) events, matched exactly on stock, side, spread (2, 3, 4, 5-6, 7-10,
+11-20, 21-50, 51+ ticks), opposite-side size class (S, N, M, L) and half-hour of the session. Excess = the
+treated-weighted mean of within-cell differences in the share stepped ahead of (events in cells without a control
+are dropped; the share kept is reported). 95% intervals and two-sided p-values from 10,000 bootstrap resamples of
+test days (seed 20261205), as in the rest of the lab.
+
+**Hypotheses**, each for the groups tick, medium and wide: 9 tests, Holm-corrected together. Supported = positive
+and Holm p < 0.05; material = also at least 2 percentage points.
+
+| ID | Statement |
+|---|---|
+| H8a | After E4's trigger, a large quote is stepped ahead of within 5 s more often than a matched normal-size quote |
+| H8b | A new best price posted with large size (an improvement) is stepped ahead of within 1 s more often than a matched normal-size one |
+| H8c | After the size at an unchanged best price grows to L, the price is improved within 1 s more often than after it grows to N |
+
+**Positive control.** The H8a statistic on E4's markets with a quote log: `passive` and `passive_iceberg`, no
+predators and penny-jumpers (m = 1), presets tick, medium and wide, E4's evaluation seeds 1-200, during the parent's
+30 minutes; matched on side, spread and opposite size; resampling seeds (`python scripts/step_ahead.py sim --seeds
+eval`). The quote log only observes: a test checks identical trades and fills with and without it. The detector is
+valid for a preset if the penny-jumper market with `passive` shows an excess of at least 50 percentage points;
+otherwise E5 is not used to judge E4's assumption for that preset.
+
+**From the measurement to the iceberg decision** (descriptive, fixed now):
+- encounter rate x = (TAQ H8a excess) / (H8a excess in E4's penny-jumper market with `passive`), with bounds from
+  the TAQ interval: the share of large displays that meet an E4-type penny-jumper, if every step-ahead beyond the
+  normal rate came from such traders;
+- break-even x* = (iceberg - full display on the TAQ test days, central fill rules, orders up to 10% of daily
+  volume, already reported) / B, where B = (iceberg - full display without predators) - (iceberg - full display
+  with penny-jumpers) in E4: the saving from hiding that the penny-jumpers create. Also reported with the replay
+  without crossing-quote fills;
+- per group: full display is favoured if the upper bound of x is below x*, the iceberg if the lower bound of x is
+  above x*; otherwise (or if B is not positive) undecided. Where B is small, x* can exceed 1 (hiding never pays) or
+  be negative (hiding pays even without predators). Assumptions: meeting a penny-jumper costs what it cost in E4, and costs mix linearly
+  (expected cost = (1 - x) * cost without predators + x * cost with penny-jumpers).
+
+**Robustness** (descriptive): H8a at 1 s and 30 s; one-tick step-aheads only; step-aheads with the opposite quote
+unchanged; bids and offers separately; S, M and L each against N (dose-response).
+
+**Limits, stated in advance.** A step-ahead in the NBBO can come from any trader for any reason, including the
+information in displayed size itself (imbalance predicts the next move, H3a). The excess measures how much more
+often large quotes are stepped ahead of than comparable normal ones, whatever the reason; it cannot separate
+penny-jumping from other reasons, and E4's penny-jumpers would add to it. Hidden orders and E4's second trigger
+(size absorbed at one price, the iceberg detector) are not measured.
+
+**What the training days showed** (exploration, not a test; `report --split train`, simulator on training seeds
+1,000,000-1,000,099):
+
+| Training days, excess in percentage points [95% interval] | tick | medium | wide |
+|---|---|---|---|
+| H8a: 5 s after E4's trigger | -4.2 [-16.3, 5.6] | 0.2 [-0.9, 1.3] | -0.8 [-2.3, 1.2] |
+| H8b: 1 s after a large improvement | 19.8 [-12.8, 31.8] | -1.0 [-4.3, 3.5] | 0.7 [-0.9, 2.1] |
+| H8c: 1 s after a size build-up | 22.3 [15.2, 30.9] | 12.1 [10.1, 13.7] | 7.1 [5.3, 9.1] |
+| Positive control, H8a statistic with `passive`: penny-jumpers / no predators | 72.1 / -1.3 | 92.1 / 2.1 | 90.2 / 0.2 |
+| Encounter rate x, upper bound | 7.8% | 1.4% | 1.3% |
+| Break-even x*, central fills / no crossing-quote fills | 425% / -246% | 40% / -17% | 2.6% / 0.1% |
+
+Matched shares of the large events: H8a 56% / 90% / 92%, H8b 22% / 54% / 79%, H8c 97% / 100% / 100% (tick /
+medium / wide; tick-constrained stocks rarely have a spread of 2 ticks).
+
 ## Replay assumptions (fixed)
 
 Central case: square-root permanent impact with Y = 0.5 on executed quantity, passive fills included; transient

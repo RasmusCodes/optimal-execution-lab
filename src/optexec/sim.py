@@ -298,12 +298,15 @@ class Market:
     """One simulated instrument. ``run_until`` advances the clock; the agent interacts through ``submit_*``."""
 
     def __init__(self, params: MarketParams, seed: int, agent=None, record_dt: float = 1.0,
-                 book_dt: float | None = None, book_levels: int = 10, warm: bool = True, count_quotes: bool = False):
+                 book_dt: float | None = None, book_levels: int = 10, warm: bool = True, count_quotes: bool = False,
+                 log_quotes: bool = False):
         self.p = params
         self.seed = int(seed)
-        self.count_quotes = count_quotes
+        self.count_quotes = count_quotes or log_quotes
         self.quote_changes = 0
         self._last_top = None
+        # every change of the top of book (t, bid, ask, bid size, ask size) for t >= 0; observation only
+        self.quote_log: list | None = [] if log_quotes else None
         self.agent = agent if agent is not None else NullAgent()
         self.book = OrderBook()
         ss = np.random.SeedSequence(self.seed)
@@ -876,6 +879,8 @@ class Market:
                 if top != self._last_top:
                     self.quote_changes += 1
                     self._last_top = top
+                    if self.quote_log is not None:
+                        self.quote_log.append((t,) + top)
         self.t = max(self.t, t_end)
 
     # ------------------------------------------------------------------ outputs

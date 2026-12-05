@@ -1,0 +1,28 @@
+id,test,group,statement,excess,ci_lo,ci_hi,p,p_treat,p_ctrl,n_treat,n_treat_matched,n_ctrl,coverage,clusters,n_boot_valid
+H8a at 1 s-tick,H8a at 1 s,tick,H8a at 1 s,-0.0169036,-0.0347428,0.0320321,0.4121,0.0331429,0.0500464,9440,5250,18452,0.556144,190,10000
+H8a at 30 s-tick,H8a at 30 s,tick,H8a at 30 s,-0.0764901,-0.228353,0.105374,0.3696,0.382286,0.458776,9440,5250,18452,0.556144,190,10000
+"H8a, one-tick steps only-tick","H8a, one-tick steps only",tick,"H8a, one-tick steps only",-0.00671088,-0.149729,0.0793083,0.9053,0.125333,0.132044,9440,5250,18452,0.556144,190,10000
+"H8a, opposite quote unchanged-tick","H8a, opposite quote unchanged",tick,"H8a, opposite quote unchanged",-0.045448,-0.16326,0.0534209,0.4109,0.111619,0.157067,9440,5250,18452,0.556144,190,10000
+"H8a, bids only-tick","H8a, bids only",tick,"H8a, bids only",-0.0926029,-0.261621,0.0795433,0.2914,0.128168,0.220771,4804,2762,9143,0.574938,190,10000
+"H8a, asks only-tick","H8a, asks only",tick,"H8a, asks only",0.013406,-0.178489,0.11295,0.8482,0.135048,0.121642,4636,2488,9309,0.53667,190,10000
+class S vs N (5 s)-tick,class S vs N (5 s),tick,"class S vs N, 5 s after detection",-0.0406371,,,,0.107382,0.148019,32563,32240,18452,0.990081,149,
+class M vs N (5 s)-tick,class M vs N (5 s),tick,"class M vs N, 5 s after detection",0.0228433,,,,0.164737,0.141894,1131,1123,18452,0.992927,149,
+class L vs N (5 s)-tick,class L vs N (5 s),tick,"class L vs N, 5 s after detection",-0.0423648,,,,0.131429,0.173793,9440,5250,18452,0.556144,190,
+H8a at 1 s-medium,H8a at 1 s,medium,H8a at 1 s,0.00784206,0.00232654,0.0115502,0.0024,0.0229717,0.0151297,100747,91112,238349,0.904364,190,10000
+H8a at 30 s-medium,H8a at 30 s,medium,H8a at 30 s,0.00290739,-0.0111826,0.022845,0.7488,0.283497,0.28059,100747,91112,238349,0.904364,190,10000
+"H8a, one-tick steps only-medium","H8a, one-tick steps only",medium,"H8a, one-tick steps only",0.00734723,-0.00303241,0.0165317,0.134,0.0793529,0.0720057,100747,91112,238349,0.904364,190,10000
+"H8a, opposite quote unchanged-medium","H8a, opposite quote unchanged",medium,"H8a, opposite quote unchanged",0.00339644,-0.00661276,0.0142271,0.5117,0.0864321,0.0830356,100747,91112,238349,0.904364,190,10000
+"H8a, bids only-medium","H8a, bids only",medium,"H8a, bids only",0.00694294,-0.00865823,0.0200812,0.3509,0.0968769,0.0899339,51958,46492,119554,0.8948,190,10000
+"H8a, asks only-medium","H8a, asks only",medium,"H8a, asks only",-0.00238671,-0.0176101,0.0135882,0.7647,0.0984536,0.10084,48789,44620,118795,0.91455,190,10000
+class S vs N (5 s)-medium,class S vs N (5 s),medium,"class S vs N, 5 s after detection",-0.00899694,,,,0.103697,0.112694,224605,223497,238349,0.995067,149,
+class M vs N (5 s)-medium,class M vs N (5 s),medium,"class M vs N, 5 s after detection",0.016654,,,,0.122717,0.106063,48899,48738,238349,0.996707,149,
+class L vs N (5 s)-medium,class L vs N (5 s),medium,"class L vs N, 5 s after detection",0.00237396,,,,0.097649,0.0952751,100747,91112,238349,0.904364,190,
+H8a at 1 s-wide,H8a at 1 s,wide,H8a at 1 s,0.00768484,0.00106497,0.013409,0.0147,0.0377232,0.0300384,272248,249475,614330,0.916352,190,10000
+H8a at 30 s-wide,H8a at 30 s,wide,H8a at 30 s,-0.00353444,-0.01857,0.0246208,0.7729,0.371833,0.375367,272248,249475,614330,0.916352,190,10000
+"H8a, one-tick steps only-wide","H8a, one-tick steps only",wide,"H8a, one-tick steps only",0.00681358,-0.00382134,0.0190956,0.2399,0.0851388,0.0783252,272248,249475,614330,0.916352,190,10000
+"H8a, opposite quote unchanged-wide","H8a, opposite quote unchanged",wide,"H8a, opposite quote unchanged",-0.00969819,-0.0218363,0.00912626,0.2508,0.131428,0.141126,272248,249475,614330,0.916352,190,10000
+"H8a, bids only-wide","H8a, bids only",wide,"H8a, bids only",0.0016209,-0.0158275,0.0224547,0.8731,0.148008,0.146387,139232,126824,296305,0.910883,190,10000
+"H8a, asks only-wide","H8a, asks only",wide,"H8a, asks only",-0.0187108,-0.0396502,0.00987663,0.1563,0.152579,0.17129,133016,122651,318025,0.922077,190,10000
+class S vs N (5 s)-wide,class S vs N (5 s),wide,"class S vs N, 5 s after detection",-0.00179937,,,,0.156279,0.158078,386992,385157,614330,0.995258,149,
+class M vs N (5 s)-wide,class M vs N (5 s),wide,"class M vs N, 5 s after detection",0.00432658,,,,0.153539,0.149213,117291,117071,614330,0.998124,149,
+class L vs N (5 s)-wide,class L vs N (5 s),wide,"class L vs N, 5 s after detection",-0.00837489,,,,0.150256,0.15863,272248,249475,614330,0.916352,190,

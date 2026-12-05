@@ -116,11 +116,11 @@ class SimVenue:
     view_includes_own = True      # our orders rest in the simulated book, so the public view contains them
 
     def __init__(self, params: MarketParams, seed: int, record_dt: float = 0.5, book_dt: float | None = None,
-                 book_levels: int = 10):
+                 book_levels: int = 10, log_quotes: bool = False):
         self.params = params
         self.adapter = _Adapter()
         self.m = Market(params, seed, agent=self.adapter, record_dt=record_dt, book_dt=book_dt,
-                        book_levels=book_levels)
+                        book_levels=book_levels, log_quotes=log_quotes)
         self.tick = params.tick
         self._vol_idx = 0
         self._vol = 0
