@@ -135,7 +135,7 @@ def data() -> None:
     rep = {}
     from optexec.experiments.io import read_rows
 
-    for name in ("test", "test_sensitivity", "x_passive_2way"):     # x_passive_2way: exploratory
+    for name in ("test", "test_sensitivity", "x_passive_2way", "x_passive_iceberg"):     # x_*: exploratory
         df = read_rows(RES / "replay" / name)
         if df is not None:
             g = df.groupby(["variant", "group", "strategy_key"])
@@ -148,7 +148,8 @@ def data() -> None:
     if summ.exists():
         s = json.loads(summ.read_text(encoding="utf-8"))
         rep["headline"] = {k: s[k] for k in ("replay_up_to_10pct_adv", "sim_base", "validation_choice", "H2b_power_law",
-                                             "H5b", "exploratory_two_way_peg", "correction_oel2") if k in s}
+                                             "H5b", "exploratory_two_way_peg", "exploratory_iceberg", "correction_oel2",
+                                             "E4_reading") if k in s}
         write("hypotheses.json", {"rows": s.get("hypotheses", []), "e4": s.get("hypotheses_e4", []),
                                   "kind": "pre-registered tests (docs/PREREGISTRATION.md; E4 from its addendum)"})
     rep["kind"] = "historical replay backtest on TAQ test days (own impact modelled; not live trading)"

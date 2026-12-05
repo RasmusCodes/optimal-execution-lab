@@ -1,0 +1,63 @@
+{
+  "schema": "qros.run-manifest/1",
+  "project": "optimal-execution-lab",
+  "experiment": {
+    "name": "E4 wide/base passive_iceberg",
+    "family": "E4-wide",
+    "tags": [
+      "execution",
+      "simulation",
+      "E4"
+    ],
+    "notes": "shortfall in bps of arrival notional; positive = cost",
+    "model": "passive_iceberg",
+    "model_version": "oel-2"
+  },
+  "code": {
+    "language": "python",
+    "commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
+    "dirty": true,
+    "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
+    "entry_point": "scripts/run_experiments.py",
+    "command": [
+      "python",
+      "scripts/run_experiments.py",
+      "E4"
+    ]
+  },
+  "params": {
+    "strategy": "passive_iceberg",
+    "preset": "wide",
+    "conditions": [
+      "base"
+    ],
+    "parent": "buy $50,000 over 30 min (base)"
+  },
+  "data": [
+    {
+      "role": "calibration",
+      "dataset": "simulator-presets",
+      "path": "../calibration/presets.json",
+      "sha256": "88ec9adedf8fdc1800b90517ba0eb51ebb4834a6665df6fee6cd2df51c1c727a",
+      "source": "TAQ training-period aggregates"
+    }
+  ],
+  "results": {
+    "metrics": {
+      "mean_is_bps": -1.8814002153129719,
+      "mean_spread_bps": -16.953869826165363,
+      "mean_drift_bps": 15.511632867571443,
+      "mean_fees_bps": -0.43916325671904777,
+      "mean_impact_cost_bps": 12.461118082879521,
+      "mean_timing_cost_bps": 3.0505147846919205,
+      "mean_maker_share": 0.8578143360752057,
+      "mean_passive_fill_rate": 0.23184926636322054,
+      "mean_completion_before_cleanup": 0.8578143360752057,
+      "mean_markout_passive_60s_bps": 21.91925350747795,
+      "sd_is_bps": 58.92287668858844,
+      "n_runs": 200.0
+    }
+  },
+  "started_at": "2026-12-05T14:00:27Z",
+  "finished_at": "2026-12-05T14:00:28Z"
+}

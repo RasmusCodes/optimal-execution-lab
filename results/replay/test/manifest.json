@@ -1,11 +1,11 @@
 {
  "experiment": "replay_test",
- "package_version": "0.1.0",
- "model_version": "oel-1",
- "git_commit": "b8f639d7f303235ad593b0e0a19c07429e4ce223-dirty",
- "started_at": "2026-12-02T01:35:24+00:00",
- "finished_at": "2026-12-02T02:19:51+00:00",
- "seconds": 2666.3,
+ "package_version": "0.2.0",
+ "model_version": "oel-2",
+ "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
+ "started_at": "2026-12-04T06:08:53+00:00",
+ "finished_at": "2026-12-04T06:33:14+00:00",
+ "seconds": 1460.7,
  "days": [
   "20260601",
   "20261125"

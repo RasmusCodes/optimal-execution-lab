@@ -1,0 +1,27 @@
+{
+ "experiment": "X1",
+ "package_version": "0.2.0",
+ "model_version": "oel-2",
+ "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
+ "started_at": "2026-12-04T06:24:54+00:00",
+ "finished_at": "2026-12-04T06:25:25+00:00",
+ "seconds": 31.8,
+ "presets": [
+  "tick",
+  "medium",
+  "wide"
+ ],
+ "conditions": [
+  {}
+ ],
+ "strategies": [
+  "passive_2way"
+ ],
+ "seeds": [
+  1,
+  400
+ ],
+ "n_rows": 1200,
+ "data": "simulator presets calibrated to TAQ training-period moments (results/calibration/presets.json)",
+ "kind": "simulation"
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "qros.run-manifest/1",
+  "project": "optimal-execution-lab",
+  "experiment": {
+    "name": "E4 wide/base twap",
+    "family": "E4-wide",
+    "tags": [
+      "execution",
+      "simulation",
+      "E4"
+    ],
+    "notes": "shortfall in bps of arrival notional; positive = cost",
+    "model": "twap",
+    "model_version": "oel-2"
+  },
+  "code": {
+    "language": "python",
+    "commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
+    "dirty": true,
+    "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
+    "entry_point": "scripts/run_experiments.py",
+    "command": [
+      "python",
+      "scripts/run_experiments.py",
+      "E4"
+    ]
+  },
+  "params": {
+    "strategy": "twap",
+    "preset": "wide",
+    "conditions": [
+      "base"
+    ],
+    "parent": "buy $50,000 over 30 min (base)"
+  },
+  "data": [
+    {
+      "role": "calibration",
+      "dataset": "simulator-presets",
+      "path": "../calibration/presets.json",
+      "sha256": "88ec9adedf8fdc1800b90517ba0eb51ebb4834a6665df6fee6cd2df51c1c727a",
+      "source": "TAQ training-period aggregates"
+    }
+  ],
+  "results": {
+    "metrics": {
+      "mean_is_bps": 27.965221926602098,
+      "mean_spread_bps": 6.474683895958048,
+      "mean_drift_bps": 21.246702820142062,
+      "mean_fees_bps": 0.24383521050198737,
+      "mean_impact_cost_bps": 22.028972458635465,
+      "mean_timing_cost_bps": -0.7822696384934039,
+      "mean_maker_share": 0.4569359576968273,
+      "mean_passive_fill_rate": 0.34958451711015387,
+      "mean_completion_before_cleanup": 0.9401204465334899,
+      "mean_markout_passive_60s_bps": 28.07805430415127,
+      "sd_is_bps": 62.101284866648776,
+      "n_runs": 200.0
+    }
+  },
+  "started_at": "2026-12-05T14:00:29Z",
+  "finished_at": "2026-12-05T14:00:30Z"
+}

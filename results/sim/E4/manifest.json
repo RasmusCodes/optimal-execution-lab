@@ -1,0 +1,43 @@
+{
+ "experiment": "E4",
+ "package_version": "0.2.0",
+ "model_version": "oel-2",
+ "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
+ "started_at": "2026-12-04T06:08:50+00:00",
+ "finished_at": "2026-12-04T06:24:52+00:00",
+ "seconds": 962.3,
+ "presets": [
+  "tick",
+  "medium",
+  "wide"
+ ],
+ "conditions": [
+  {},
+  {
+   "pj": 1
+  },
+  {
+   "pred": 1
+  },
+  {
+   "pred": 3
+  }
+ ],
+ "strategies": [
+  "passive",
+  "passive_iceberg",
+  "twap",
+  "twap_aggr",
+  "immediate",
+  "is",
+  "rl_dqn",
+  "passive_2way"
+ ],
+ "seeds": [
+  1,
+  200
+ ],
+ "n_rows": 19200,
+ "data": "simulator presets calibrated to TAQ training-period moments (results/calibration/presets.json)",
+ "kind": "simulation"
+}

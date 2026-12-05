@@ -37,7 +37,7 @@ export async function mount(panel, app) {
     </div>
     <section class="oel-card">${head('E4 · strategic counterparties: does passive pegging survive traders who react to it?', 'sim', `<span data-r="e4seg"></span>${dlBtn('e4csv')}`, 'pre-registered addendum; evaluation seeds 1–200')}
       <div data-r="e4"></div></section>
-    <section class="oel-card">${head('Exploratory · a two-way peg', 'sim', dlBtn('x2csv'), 'not pre-registered: designed after the correction')}
+    <section class="oel-card">${head('Exploratory · two-way peg and iceberg', 'sim', dlBtn('x2csv'), 'not pre-registered: designed after results were seen')}
       <div data-r="x2"></div></section>
     <section class="oel-card">${head('Historical replay on TAQ (test period)', 'backtest', `<span data-r="repctl" class="oel-btnrow"></span>${dlBtn('repcsv')}`, 'own impact modelled; not live trading')}
       <div data-r="rep"></div></section>
@@ -259,35 +259,39 @@ export async function mount(panel, app) {
   }
   charts.push(drawE4);
 
-  // ---------------------------------------------------------------------------------------------- exploratory two-way peg
-  const X2 = (rep.headline && rep.headline.exploratory_two_way_peg) || {};
+  // ---------------------------------------------------------------------------------------------- exploratory variants
+  const hd = rep.headline || {};
   const x2rows = [];
-  for (const p of PRESETS) {
-    const s = X2[`sim_${p.key}`];
-    if (s) x2rows.push({ where: 'simulator, E1 seeds', group: p.key, orders: 'all', one: s.means.passive, two: s.means.passive_2way, diff: s.vs_passive.mean_diff, lo: s.vs_passive.ci_lo, hi: s.vs_passive.ci_hi });
-  }
-  for (const p of PRESETS) {
-    for (const v of ['central', 'no_cross_fills']) {
-      for (const [sz, lab] of [['small', '≤ 10% ADV'], ['all', 'all']]) {
-        const s = X2[`replay_${p.key}_${v}_${sz}`];
-        if (s) x2rows.push({ where: `TAQ replay, ${v === 'central' ? 'central' : 'no crossing-quote fills'}`, group: p.key, orders: lab, one: s.means.passive, two: s.means.passive_2way, diff: s.diff.mean_diff, lo: s.diff.ci_lo, hi: s.diff.ci_hi });
+  for (const [vkey, X, strat, simWhere] of [['Two-way peg', hd.exploratory_two_way_peg, 'passive_2way', 'simulator, E1 seeds'],
+    ['Iceberg', hd.exploratory_iceberg, 'passive_iceberg', 'simulator, E4 seeds, no predators']]) {
+    if (!X) continue;
+    for (const p of PRESETS) {
+      const s = X[`sim_${p.key}`];
+      if (s) x2rows.push({ variant: vkey, where: simWhere, group: p.key, orders: 'all', one: s.means.passive, two: s.means[strat], diff: s.vs_passive.mean_diff, lo: s.vs_passive.ci_lo, hi: s.vs_passive.ci_hi });
+    }
+    for (const p of PRESETS) {
+      for (const v of ['central', 'no_cross_fills']) {
+        for (const [sz, lab] of [['small', '≤ 10% ADV'], ['all', 'all']]) {
+          const s = X[`replay_${p.key}_${v}_${sz}`];
+          if (s) x2rows.push({ variant: vkey, where: `TAQ replay, ${v === 'central' ? 'central' : 'no crossing-quote fills'}`, group: p.key, orders: lab, one: s.means.passive, two: s.means[strat], diff: s.diff.mean_diff, lo: s.diff.ci_lo, hi: s.diff.ci_hi });
+        }
       }
     }
   }
   r.x2csv.disabled = !x2rows.length;
-  r.x2csv.addEventListener('click', () => download('exploratory_two_way_peg.csv', toCSV(x2rows)));
+  r.x2csv.addEventListener('click', () => download('exploratory_variants.csv', toCSV(x2rows)));
   if (x2rows.length) {
-    r.x2.innerHTML = '<p class="oel-text">The pre-registered passive peg re-pegs only when the market moves away (up, for a buyer). The two-way peg also follows it down. It was designed after the corrected results had been seen, so these numbers are a hypothesis for future testing, not a pre-registered result. Intervals: paired bootstrap, no multiple-testing correction (replay: resampling days).</p><div data-r="x2t"></div>';
+    r.x2.innerHTML = '<p class="oel-text">Two variants of the pre-registered peg (which shows its full size and re-pegs only when the market moves away, up for a buyer), examined after results had been seen, so these numbers are hypotheses for future testing, not pre-registered results. The <b>two-way peg</b> also follows the market down. The <b>iceberg</b> shows at most one median touch depth and tops up each fill at the back of the queue; on history it cannot be detected by anyone, so the replay measures only what hiding size costs in fills. Intervals: paired bootstrap, no multiple-testing correction (replay: resampling days).</p><div data-r="x2t"></div>';
     renderTable(refs(r.x2).x2t, {
       sortable: false,
       columns: [
-        { key: 'where', label: 'Where', cls: 'l' }, { key: 'group', label: 'Preset / group', cls: 'l' }, { key: 'orders', label: 'Orders', cls: 'l' },
-        { key: 'one', label: 'one-way (bps)', fmt: (v) => fmt(v, 1) }, { key: 'two', label: 'two-way (bps)', fmt: (v) => fmt(v, 1) },
-        { key: 'diff', label: 'two-way − one-way', fmt: (v) => fmt(v, 1) }, { key: 'ci', label: '95% CI', fmt: (_, x) => `${fmt(x.lo, 1)} to ${fmt(x.hi, 1)}` },
+        { key: 'variant', label: 'Variant', cls: 'l' }, { key: 'where', label: 'Where', cls: 'l' }, { key: 'group', label: 'Preset / group', cls: 'l' }, { key: 'orders', label: 'Orders', cls: 'l' },
+        { key: 'one', label: 'pre-registered peg (bps)', fmt: (v) => fmt(v, 1) }, { key: 'two', label: 'variant (bps)', fmt: (v) => fmt(v, 1) },
+        { key: 'diff', label: 'variant − peg', fmt: (v) => fmt(v, 1) }, { key: 'ci', label: '95% CI', fmt: (_, x) => `${fmt(x.lo, 1)} to ${fmt(x.hi, 1)}` },
       ],
       rows: x2rows,
     });
-  } else r.x2.innerHTML = pendingHTML('Pending', 'The exploratory two-way-peg runs have not been summarised yet.');
+  } else r.x2.innerHTML = pendingHTML('Pending', 'The exploratory runs have not been summarised yet.');
 
   // ---------------------------------------------------------------------------------------------- replay
   r.repcsv.disabled = !repSets.length;

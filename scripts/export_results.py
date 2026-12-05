@@ -71,8 +71,8 @@ def main() -> None:
                           n_runs=len(d))
             fn = f"{exp}_{preset}_{key[1].replace('=', '')}_{strat}" if by_cond else f"{exp}_{preset}_{strat}"
             m.write(qdir / f"{fn}.json")
-    commands = {"test": "eval", "test_sensitivity": "sens", "x_passive_2way": "x2way"}
-    for name in ("test", "test_sensitivity", "x_passive_2way"):
+    commands = {"test": "eval", "test_sensitivity": "sens", "x_passive_2way": "x2way", "x_passive_iceberg": "xiceberg"}
+    for name in commands:
         df = rows(RES / "replay" / name / "rows.parquet")
         if df is None:
             continue

@@ -11,11 +11,11 @@
     ],
     "notes": "shortfall in bps of arrival notional; positive = cost",
     "model": "passive",
-    "model_version": "oel-1"
+    "model_version": "oel-2"
   },
   "code": {
     "language": "python",
-    "commit": "b8f639d7f303235ad593b0e0a19c07429e4ce223",
+    "commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
     "dirty": true,
     "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
     "entry_point": "scripts/run_experiments.py",
@@ -53,20 +53,20 @@
   ],
   "results": {
     "metrics": {
-      "mean_is_bps": 55.081307313482284,
-      "mean_spread_bps": 15.107465655486543,
-      "mean_drift_bps": 39.09784251496021,
-      "mean_fees_bps": 0.7736539806582475,
-      "mean_impact_cost_bps": 33.823420313305164,
-      "mean_timing_cost_bps": 5.27442220165505,
-      "mean_maker_share": 0.4839332656258907,
-      "mean_passive_fill_rate": 0.007210212945630912,
-      "mean_completion_before_cleanup": 0.4836291143028127,
-      "mean_markout_passive_60s_bps": 9.65612176460753,
-      "sd_is_bps": 83.55811634144264,
+      "mean_is_bps": 76.76442424689903,
+      "mean_spread_bps": 19.442332318693772,
+      "mean_drift_bps": 56.669187434670846,
+      "mean_fees_bps": 0.5664522958231256,
+      "mean_impact_cost_bps": 51.84661323009356,
+      "mean_timing_cost_bps": 4.822574204577284,
+      "mean_maker_share": 0.5149967716563977,
+      "mean_passive_fill_rate": 0.2036344415105969,
+      "mean_completion_before_cleanup": 0.5148086475164572,
+      "mean_markout_passive_60s_bps": 7.931668085037825,
+      "sd_is_bps": 67.17997738578926,
       "n_runs": 2000.0
     }
   },
-  "started_at": "2026-12-03T00:56:21Z",
-  "finished_at": "2026-12-03T00:56:23Z"
+  "started_at": "2026-12-05T13:58:58Z",
+  "finished_at": "2026-12-05T13:58:58Z"
 }

@@ -58,9 +58,10 @@ def f1(x, d=1):
     return "n/a" if x is None or (isinstance(x, float) and not math.isfinite(x)) else f"{x:,.{d}f}"
 
 
-def savefig(fig, name):
+def savefig(fig, name, rect=None):
+    """rect: the tight_layout box, leaving room for a figure-level legend outside the axes."""
     FIG.mkdir(parents=True, exist_ok=True)
-    fig.tight_layout()
+    fig.tight_layout(rect=rect)
     fig.savefig(FIG / f"{name}.png")
     fig.savefig(FIG / f"{name}.svg")
     plt.close(fig)
@@ -190,21 +191,63 @@ def e4_section(E4: pd.DataFrame, summary: dict) -> list[str]:
         axs[i].invert_yaxis()
         axs[i].axvline(0, color="k", lw=0.6)
         axs[i].set(title=f"{pr}: mean shortfall (bps)", xlabel="bps")
-        if i == 0:
-            axs[i].legend(fontsize=7, loc="lower right")
-    savefig(fig, "e4_predators")
+    h, lab = axs[0].get_legend_handles_labels()
+    fig.legend(h, ["no predators" if x == "none" else x for x in lab], loc="lower center", ncol=len(lab), fontsize=8)
+    savefig(fig, "e4_predators", rect=(0, 0.07, 1, 1))
     summary["E4_means"] = e4sum
     L += ["![E4](figures/e4_predators.png)", "",
           "**Hypotheses H7a-H7e** (30 tests, Holm-corrected together; two-sided bootstrap p-values; *material* = at "
           "least 2 bps and significant, for H7e significant):", ""]
     L += hyp_table(tdf) + [""]
+    # reading, by the pre-registered H7e rule: a kind that does not make money is not an economically meaningful stress
+    T = tdf.set_index("id")
+
+    def and_join(xs):
+        xs = list(xs)
+        return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+    def usd(v):
+        return ("-" if v < 0 else "") + f"${abs(v):,.2f}"
+
+    lines = []
+    for short, kname in E4_KINDS.values():
+        pos = [pr for pr in PRESETS if T.loc[f"H7e-{short}-{pr}", "verdict"] == "supported"]
+        neg = [pr for pr in PRESETS if T.loc[f"H7e-{short}-{pr}", "verdict"] == "contradicted"]
+        prof = ", ".join(f"{usd(T.loc[f'H7e-{short}-{pr}', 'mean_diff'])} ({pr})" for pr in PRESETS)
+        if pos:
+            did = f"made money in {and_join(pos)}" + (f" and lost money in {and_join(neg)}" if neg else "")
+        else:
+            did = "lost money in every preset" if len(neg) == len(PRESETS) else "made money in no preset"
+        lines.append(f"{kname.capitalize()} {did}; mean profit per run {prof}.")
+    meaningful = [(short, kname, pr) for short, kname in E4_KINDS.values() for pr in PRESETS
+                  if T.loc[f"H7e-{short}-{pr}", "verdict"] == "supported"]
+    L += ["**Reading.** " + " ".join(lines) + " By the pre-registered rule, a kind that does not make money is not an "
+          "economically meaningful stress (no profit-seeking trader would keep doing it), so those cells are reported "
+          "with that caveat."]
+    if meaningful:
+        cells = and_join([f"{k} in {pr}" for _, k, pr in meaningful])
+        L[-1] += (f" Where the stress is economically meaningful ({cells}), the fully displayed peg cost "
+                  + and_join([f"{f1(T.loc[f'H7a-{s}-{pr}', 'mean_diff'])} bps ({pr})" for s, _, pr in meaningful])
+                  + " more than without them, and "
+                  + and_join([f"{f1(T.loc[f'H7c-{s}-{pr}', 'mean_diff'])} bps ({pr}, {T.loc[f'H7c-{s}-{pr}', 'verdict']})"
+                              for s, _, pr in meaningful])
+                  + " more than TWAP; the iceberg cost "
+                  + and_join([f"{f1(-T.loc[f'H7d-{s}-{pr}', 'mean_diff'])} bps ({pr})" for s, _, pr in meaningful])
+                  + " less than full display.")
+    pjv = E4[(E4.cond == "pj=1") & (E4.strategy_key == "passive")].groupby("preset").pred_volume.mean()
+    L += ["", "The predators' profit is small next to the harm they do. Penny-jumpers traded on average "
+          + and_join([f"{pjv.get(pr, np.nan):,.0f} ({pr})" for pr in PRESETS])
+          + " shares per run; but each time one steps ahead, a peg that keeps one tick ahead of everyone else moves up "
+          "a tick, and the two walk the bid up through the spread. An iceberg showing at most D shares is detected "
+          "only through its fills.", ""]
+    summary["E4_reading"] = {"meaningful": [f"{s}-{pr}" for s, _, pr in meaningful]}
     return L
 
 
 def x_replay(X: pd.DataFrame, strat: str, RT: pd.DataFrame | None, label: str) -> tuple[list[str], dict]:
     """One exploratory replay (`strat` vs the one-way, fully displayed peg), by group, fill rules and order size."""
-    L = [f"| Group | Fill rules | Orders | One-way, full display | {label} | {label} - one-way | TWAP (central) |",
-         "|---|---|---|---:|---:|---|---:|"]
+    L = [f"| Group | Fill rules | Orders | One-way, full display | {label} | {label} - one-way | TWAP (central) | "
+         f"Done before cleanup, one-way / {label.lower()} |", "|---|---|---|---:|---:|---|---:|---|"]
     out = {}
     twap = RT[(RT.variant == "central") & (RT.strategy_key == "twap")] if RT is not None else None
     for grp in PRESETS:
@@ -215,13 +258,16 @@ def x_replay(X: pd.DataFrame, strat: str, RT: pd.DataFrame | None, label: str) -
                     continue
                 g["key"] = g.sym + "|" + g.date.astype(str) + "|" + g.start.astype(str)
                 mm = g.groupby("strategy_key").is_bps.mean()
+                done = g.groupby("strategy_key").completion_before_cleanup.mean()
                 r = paired(g, strat, "passive", key="key", cluster="date", n_boot=4000)
                 tw = ""
                 if twap is not None and var == "central":
                     tw = f1(twap[(twap.group == grp) & (twap.adv_frac <= cap)].is_bps.mean())
                 L.append(f"| {grp} | {var} | {lab} | {f1(mm.get('passive'))} | {f1(mm.get(strat))} | "
-                         f"{f1(r['mean_diff'])} [{f1(r['ci_lo'])}, {f1(r['ci_hi'])}] | {tw} |")
-                out[f"replay_{grp}_{var}_{'small' if cap < 1 else 'all'}"] = {"means": mm.round(2).to_dict(), "diff": r}
+                         f"{f1(r['mean_diff'])} [{f1(r['ci_lo'])}, {f1(r['ci_hi'])}] | {tw} | "
+                         f"{done.get('passive', float('nan')):.0%} / {done.get(strat, float('nan')):.0%} |")
+                out[f"replay_{grp}_{var}_{'small' if cap < 1 else 'all'}"] = {
+                    "means": mm.round(4).to_dict(), "diff": r, "done_before_cleanup": done.round(4).to_dict()}
     return L + [""], out
 
 
@@ -252,7 +298,7 @@ def x_section(E1: pd.DataFrame | None, X1: pd.DataFrame | None, XR: pd.DataFrame
             L.append(f"| {pr} | {f1(mm['passive_2way'])} | {f1(mm['passive'])} | {f1(mm['twap'])} | {f1(mm['is'])} | "
                      f"{f1(mm['rl_dqn'])} | {f1(r1['mean_diff'])} [{f1(r1['ci_lo'])}, {f1(r1['ci_hi'])}] | "
                      f"{f1(r2['mean_diff'])} vs {NAMES.get(best, best)} [{f1(r2['ci_lo'])}, {f1(r2['ci_hi'])}] |")
-            xs[f"sim_{pr}"] = {"means": mm.round(2).to_dict(), "vs_passive": r1, "best_other": best, "vs_best_other": r2}
+            xs[f"sim_{pr}"] = {"means": mm.round(4).to_dict(), "vs_passive": r1, "best_other": best, "vs_best_other": r2}
         L.append("")
     if XR is not None:
         L += ["**TAQ replay, test days** (all three starts; intervals resample days; orders up to 10% of daily volume "
@@ -281,13 +327,28 @@ def x_section(E1: pd.DataFrame | None, X1: pd.DataFrame | None, XR: pd.DataFrame
                          f"{f1(r['mean_diff'])} [{f1(r['ci_lo'])}, {f1(r['ci_hi'])}] | "
                          f"{f1(mm.impact_cost_bps['passive'])} / {f1(mm.impact_cost_bps['passive_iceberg'])} | "
                          f"{f1(mm.markout_passive_60s_bps['passive'])} / {f1(mm.markout_passive_60s_bps['passive_iceberg'])} |")
-                xi[f"sim_{pr}"] = {"means": mm.is_bps.round(2).to_dict(), "vs_passive": r}
+                xi[f"sim_{pr}"] = {"means": mm.is_bps.round(4).to_dict(), "vs_passive": r}
             L.append("")
         if XI is not None:
             L += ["**TAQ replay, test days** (all three starts; intervals resample days):", ""]
             rl, ro = x_replay(XI, "passive_iceberg", RT, "Iceberg")
             L += rl
             xi.update(ro)
+            rows = {v: [(g, ro.get(f"replay_{g}_{v}_small")) for g in PRESETS] for v in ("central", "no_cross_fills")}
+            if all(r for v in rows.values() for _, r in v):
+                def says(v):
+                    xs = [f"{f1(abs(r['diff']['mean_diff']))} bps {'more' if r['diff']['mean_diff'] > 0 else 'less'} "
+                          f"({g})" for g, r in rows[v]]
+                    return ", ".join(xs[:-1]) + " and " + xs[-1]
+                fewer = all(r["done_before_cleanup"]["passive_iceberg"] < r["done_before_cleanup"]["passive"]
+                            for _, r in rows["central"])
+                L += [f"**Reading.** For orders up to 10% of daily volume the iceberg "
+                      + ("finished less of the order before the cleanup in every group and " if fewer else "")
+                      + f"cost {says('central')} than full display under the central fill rules; without "
+                      f"crossing-quote fills it cost {says('no_cross_fills')}. In the simulator its advantage without "
+                      "predators came with lower exact impact (showing size raised the simulated prices paid), a "
+                      "channel the replay does not have: replayed quotes cannot react to our display, and our impact "
+                      "there comes from executed volume only.", ""]
         summary["exploratory_iceberg"] = xi
     return L
 
@@ -310,8 +371,8 @@ def correction_section(E1: pd.DataFrame | None, RT: pd.DataFrame | None, tdf: pd
          "strategies read the book of everybody else (`ExecContext.view(levels, exclude_own=True)`); the adaptive "
          "thresholds were re-tuned on training seeds; V1, E1, E2 and E3 were re-run on the same seeds. The TAQ replay's "
          "view never contained our virtual orders, so it was unaffected, except that its queue estimate had subtracted "
-         "our virtual shares from the displayed level (it affects only the adaptive strategy with a finite queue "
-         "limit; its replay thresholds were re-tuned and the replay re-run).", "",
+         "our virtual shares from the displayed level (it could affect only the adaptive strategy with a finite queue "
+         "limit; its replay thresholds were re-tuned, the same ones were selected, and the replay was re-run).", "",
          "**Why the passive results moved.** Each oel-1 re-post was priced from the book *without* the cancelled order, "
          "so the churn let the order follow falling prices as well as rising ones: an unintended two-way peg. The "
          "pre-registered rule re-pegs only when the market moves away (up, for a buyer), and that is how the strategy "
@@ -348,16 +409,21 @@ def correction_section(E1: pd.DataFrame | None, RT: pd.DataFrame | None, tdf: pd
     if RT is not None:
         ro = old[old.experiment == "replay_test"].set_index(["preset", "cond", "strategy_key"])["mean"]
         rn = RT.groupby(["group", "variant", "strategy_key"]).is_bps.mean()
-        L += ["**TAQ replay means before and after** (central model, bps; only the adaptive strategy can change):", "",
+        L += ["**TAQ replay means before and after** (central model, bps; only the adaptive strategy could change):", "",
               "| Group | Adaptive oel-1 | Adaptive oel-2 | Without imbalance oel-1 | Without imbalance oel-2 | "
               "Largest change, other strategies |", "|---|---:|---:|---:|---:|---:|"]
+        allchg = []
         for grp in PRESETS:
             others = [abs(rn.get((grp, "central", s), np.nan) - ro.get((grp, "central", s), np.nan))
                       for s in rn.loc[(grp, "central")].index if s not in ("adaptive", "adaptive_noimb")]
+            allchg += others + [abs(rn.get((grp, "central", s), np.nan) - ro.get((grp, "central", s), np.nan))
+                                for s in ("adaptive", "adaptive_noimb")]
             L.append(f"| {grp} | {f1(ro.get((grp, 'central', 'adaptive')))} | {f1(rn.get((grp, 'central', 'adaptive')))} | "
                      f"{f1(ro.get((grp, 'central', 'adaptive_noimb')))} | {f1(rn.get((grp, 'central', 'adaptive_noimb')))} | "
                      f"{f1(np.nanmax(others) if others else np.nan, 3)} |")
         L.append("")
+        if allchg and np.nanmax(allchg) < 1e-3:     # oel-1 means are stored to 6 significant digits
+            L += ["No replay mean changed (by more than 0.001 bps), so every replay result of oel-1 stands.", ""]
     summary["correction_oel2"] = {"E1": chg}
     pa = {pr: (o1.get((pr, "passive"), np.nan), n1.get((pr, "passive"), np.nan)) for pr in PRESETS}
     notice = ["> **Correction (2026-12-03, model oel-2).** The first published simulator results contained a bug: the "
@@ -642,7 +708,7 @@ def main() -> None:
             brl = mm.reindex(LEARNED).idxmin()
             out.append(f"| {grp} | {NAMES[best]} {mm[best]:.1f} (median {md[best]:.1f}) | {mm['twap']:.1f} | "
                        f"{mm['passive']:.1f} | {mm['immediate']:.1f} | {mm['is']:.1f} | {NAMES[brl]} {mm[brl]:.1f} |")
-            headline_rep[grp] = {"n_orders": int(len(g) / g.strategy_key.nunique()), "means": mm.round(2).to_dict(),
+            headline_rep[grp] = {"n_orders": int(len(g) / g.strategy_key.nunique()), "means": mm.round(4).to_dict(),
                                  "medians": md.round(2).to_dict(), "best": best}
         out.append("")
         summary["replay_up_to_10pct_adv"] = headline_rep
@@ -687,12 +753,17 @@ def main() -> None:
             off.append(pr)
     out += ["## Deviations from the pre-registration", "",
             "- **H2a** did not name a strategy; it was tested on TWAP (the default schedule) and every strategy is shown in E2.",
-            *([f"- **Adaptive tuning** selected `imb_take = inf` (imbalance rule switched off) for the {', '.join(off)} "
-               "preset(s) on training seeds, so H3b compares a strategy with itself there; this is reported as found, "
+            *([f"- **Adaptive tuning** selected `imb_take = inf` (imbalance rule switched off) for "
+               f"{'all three presets' if len(off) == len(PRESETS) else 'the ' + ', '.join(off) + ' preset(s)'} on "
+               "training seeds, so H3b compares a strategy with itself there; this is reported as found, "
                "not re-tuned."] if off else []),
             "- **Re-run after a correction:** V1, E1, E2, E3 and the replay were run a second time on the same "
             "evaluation seeds and days after the bug described under *Correction* was fixed (model oel-2); the first "
-            "results are superseded and kept in the git history (commit d92d2cb).",
+            "results are superseded and kept in the git history (commit d92d2cb). The manifests of that re-run (V1, "
+            "E1, E2, E3) record the commit as d6c309b-dirty; the check then also counted the run's own rewritten "
+            "files under results/ (it now excludes them), so the flag alone does not say whether code differed. E4, "
+            "run later from the clean commit db89554, reproduces E1 exactly for every strategy the two share "
+            "(seeds 1-200, all three presets).",
             "- **Replay tuning** of the adaptive thresholds used 20 randomly drawn training days and 20 validation days "
             "(11:30 start) rather than every day, to keep the grid search tractable.",
             "- **Learned policies in the replay** come from the simulator preset of each stock's spread group (no "

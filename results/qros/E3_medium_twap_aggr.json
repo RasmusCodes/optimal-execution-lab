@@ -11,11 +11,11 @@
     ],
     "notes": "shortfall in bps of arrival notional; positive = cost",
     "model": "twap_aggr",
-    "model_version": "oel-1"
+    "model_version": "oel-2"
   },
   "code": {
     "language": "python",
-    "commit": "b8f639d7f303235ad593b0e0a19c07429e4ce223",
+    "commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
     "dirty": true,
     "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
     "entry_point": "scripts/run_experiments.py",
@@ -67,6 +67,6 @@
       "n_runs": 2000.0
     }
   },
-  "started_at": "2026-12-03T00:56:25Z",
-  "finished_at": "2026-12-03T00:56:26Z"
+  "started_at": "2026-12-05T13:58:59Z",
+  "finished_at": "2026-12-05T13:59:00Z"
 }
