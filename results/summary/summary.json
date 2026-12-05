@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T13:57:05+00:00",
+ "generated_at": "2026-12-05T14:17:46+00:00",
  "package_version": "0.2.0",
  "model_version": "oel-2",
  "validation_choice": {
@@ -2358,12 +2358,12 @@
     "oel1": 18.5454,
     "oel2": 18.545394504239365
    },
-   "tick/adaptive_noimb": {
-    "oel1": 38.017,
-    "oel2": 37.83517079574857
-   },
    "tick/adaptive": {
     "oel1": 38.0829,
+    "oel2": 37.83517079574857
+   },
+   "tick/adaptive_noimb": {
+    "oel1": 38.017,
     "oel2": 37.83517079574857
    },
    "tick/twap_aggr": {
@@ -2406,11 +2406,11 @@
     "oel1": 88.5577,
     "oel2": 88.55765494771704
    },
-   "medium/adaptive_noimb": {
+   "medium/adaptive": {
     "oel1": 99.1616,
     "oel2": 96.90618592953675
    },
-   "medium/adaptive": {
+   "medium/adaptive_noimb": {
     "oel1": 99.1616,
     "oel2": 96.90618592953675
    },
@@ -2454,11 +2454,11 @@
     "oel1": 55.7159,
     "oel2": 55.715870762271244
    },
-   "wide/adaptive_noimb": {
+   "wide/adaptive": {
     "oel1": 58.3411,
     "oel2": 57.082060196849596
    },
-   "wide/adaptive": {
+   "wide/adaptive_noimb": {
     "oel1": 58.3411,
     "oel2": 57.082060196849596
    },

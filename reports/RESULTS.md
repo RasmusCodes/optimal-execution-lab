@@ -603,8 +603,8 @@ The first published results (model oel-1) contained a bug in the execution strat
 | tick | TWAP | 16.4 | 16.4 | 0.00 |
 | tick | VWAP | 16.9 | 16.9 | 0.00 |
 | tick | Almgren-Chriss | 18.5 | 18.5 | -0.00 |
-| tick | Adaptive without imbalance | 38.0 | 37.8 | -0.18 |
 | tick | Adaptive | 38.1 | 37.8 | -0.25 |
+| tick | Adaptive without imbalance | 38.0 | 37.8 | -0.18 |
 | tick | TWAP, aggressive | 52.9 | 52.9 | 0.00 |
 | tick | Immediate | 57.9 | 57.9 | 0.00 |
 | medium | Double DQN | 66.3 | 66.3 | -0.00 |
@@ -615,8 +615,8 @@ The first published results (model oel-1) contained a bug in the execution strat
 | medium | Q-learning | 85.0 | 85.0 | 0.00 |
 | medium | Almgren-Chriss | 87.8 | 87.8 | 0.00 |
 | medium | Dynamic programme | 88.6 | 88.6 | -0.00 |
-| medium | Adaptive without imbalance | 99.2 | 96.9 | -2.26 |
 | medium | Adaptive | 99.2 | 96.9 | -2.26 |
+| medium | Adaptive without imbalance | 99.2 | 96.9 | -2.26 |
 | medium | TWAP, aggressive | 119.7 | 119.7 | 0.00 |
 | medium | Immediate | 123.0 | 123.0 | -0.00 |
 | wide | Passive (pegged) | -10.6 | 24.5 | 35.05 |
@@ -627,8 +627,8 @@ The first published results (model oel-1) contained a bug in the execution strat
 | wide | VWAP | 35.3 | 35.3 | -0.00 |
 | wide | Almgren-Chriss | 39.7 | 39.7 | 0.00 |
 | wide | Dynamic programme | 55.7 | 55.7 | -0.00 |
-| wide | Adaptive without imbalance | 58.3 | 57.1 | -1.26 |
 | wide | Adaptive | 58.3 | 57.1 | -1.26 |
+| wide | Adaptive without imbalance | 58.3 | 57.1 | -1.26 |
 | wide | Immediate | 77.9 | 77.9 | 0.00 |
 | wide | TWAP, aggressive | 80.1 | 80.1 | -0.00 |
 
@@ -670,7 +670,7 @@ No replay mean changed (by more than 0.001 bps), so every replay result of oel-1
 
 - **H2a** did not name a strategy; it was tested on TWAP (the default schedule) and every strategy is shown in E2.
 - **Adaptive tuning** selected `imb_take = inf` (imbalance rule switched off) for all three presets on training seeds, so H3b compares a strategy with itself there; this is reported as found, not re-tuned.
-- **Re-run after a correction:** V1, E1, E2, E3 and the replay were run a second time on the same evaluation seeds and days after the bug described under *Correction* was fixed (model oel-2); the first results are superseded and kept in the git history (commit d92d2cb). The manifests of that re-run (V1, E1, E2, E3) record the commit as d6c309b-dirty; the check then also counted the run's own rewritten files under results/ (it now excludes them), so the flag alone does not say whether code differed. E4, run later from the clean commit db89554, reproduces E1 exactly for every strategy the two share (seeds 1-200, all three presets).
+- **Re-run after a correction:** V1, E1, E2, E3 and the replay were run a second time on the same evaluation seeds and days after the bug described under *Correction* was fixed (model oel-2); the first results are superseded and kept in the git history (commit d92d2cb). The manifests of that re-run (V1, E1, E2, E3) record the commit as d6c309b-dirty because the check then also counted the run's own rewritten files under results/ (it now excludes them). The runs were made in a separate git worktree at d6c309b whose only changes afterwards were these outputs, byte-identical to the committed files (checked before the worktree was deleted); and E4, run later from the clean commit db89554, reproduces E1 exactly for every strategy the two share (seeds 1-200, all three presets).
 - **Replay tuning** of the adaptive thresholds used 20 randomly drawn training days and 20 validation days (11:30 start) rather than every day, to keep the grid search tractable.
 - **Learned policies in the replay** come from the simulator preset of each stock's spread group (no training on TAQ days); the replay therefore tests transfer from simulation to history.
 - **Completion:** for the largest orders (E2, 10-20% of daily volume) the cleanup could not always finish within the 15-minute observation window; the residual is then charged at the end mid (opportunity cost).

@@ -391,7 +391,7 @@ def correction_section(E1: pd.DataFrame | None, RT: pd.DataFrame | None, tdf: pd
           "| Preset | Strategy | oel-1 | oel-2 | Change |", "|---|---|---:|---:|---:|"]
     chg = {}
     for pr in PRESETS:
-        for s in sorted(set(n1.loc[pr].index) | set(o1.loc[pr].index), key=lambda k: n1.get((pr, k), np.inf)):
+        for s in sorted(set(n1.loc[pr].index) | set(o1.loc[pr].index), key=lambda k: (n1.get((pr, k), np.inf), k)):
             a, b = o1.get((pr, s), np.nan), n1.get((pr, s), np.nan)
             chg[f"{pr}/{s}"] = {"oel1": a, "oel2": b}
             L.append(f"| {pr} | {NAMES.get(s, s)} | {f1(a)} | {f1(b)} | {f1(b - a, 2)} |")
@@ -760,10 +760,11 @@ def main() -> None:
             "- **Re-run after a correction:** V1, E1, E2, E3 and the replay were run a second time on the same "
             "evaluation seeds and days after the bug described under *Correction* was fixed (model oel-2); the first "
             "results are superseded and kept in the git history (commit d92d2cb). The manifests of that re-run (V1, "
-            "E1, E2, E3) record the commit as d6c309b-dirty; the check then also counted the run's own rewritten "
-            "files under results/ (it now excludes them), so the flag alone does not say whether code differed. E4, "
-            "run later from the clean commit db89554, reproduces E1 exactly for every strategy the two share "
-            "(seeds 1-200, all three presets).",
+            "E1, E2, E3) record the commit as d6c309b-dirty because the check then also counted the run's own "
+            "rewritten files under results/ (it now excludes them). The runs were made in a separate git worktree "
+            "at d6c309b whose only changes afterwards were these outputs, byte-identical to the committed files "
+            "(checked before the worktree was deleted); and E4, run later from the clean commit db89554, "
+            "reproduces E1 exactly for every strategy the two share (seeds 1-200, all three presets).",
             "- **Replay tuning** of the adaptive thresholds used 20 randomly drawn training days and 20 validation days "
             "(11:30 start) rather than every day, to keep the grid search tractable.",
             "- **Learned policies in the replay** come from the simulator preset of each stock's spread group (no "
