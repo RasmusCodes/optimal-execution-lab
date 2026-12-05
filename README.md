@@ -58,7 +58,7 @@ Two strategy variants were examined after results had been seen; they are marked
    as fills was it cheaper (by 6.6 and 4.3 bps for tick-constrained and medium stocks). Hiding size is insurance with
    a price: up to 11.5 bps in lost fills on history, against the 27 to 57 bps that penny-jumpers cost a displayed peg
    in two simulated markets. Which matters more depends on how often real traders react to displayed size, which
-   history cannot show and the simulator only assumes.
+   the replay cannot show and the simulator only assumes.
 3. **When impact dominates.** In the simulator, exact impact (the same market with and without the order) exceeds
    the spread paid once an order is more than about 2% (tick-constrained, medium) to 5% (wide-spread) of daily volume;
    for orders of 5% or more, impact exceeded spread cost by 81 bps on average in the medium market (H2a). Above
