@@ -1,0 +1,181 @@
+source,group,series,t,share
+taq,tick,large,0.01,0.00396825
+taq,tick,normal (matched),0.01,0.000161949
+taq,tick,large,0.1,0.00793651
+taq,tick,normal (matched),0.1,0.00302482
+taq,tick,large,0.25,0.0119048
+taq,tick,normal (matched),0.25,0.00795925
+taq,tick,large,0.5,0.0198413
+taq,tick,normal (matched),0.5,0.014989
+taq,tick,large,1,0.0396825
+taq,tick,normal (matched),1,0.0276744
+taq,tick,large,2,0.0674603
+taq,tick,normal (matched),2,0.049881
+taq,tick,large,3,0.0912698
+taq,tick,normal (matched),3,0.0664655
+taq,tick,large,5,0.150794
+taq,tick,normal (matched),5,0.10303
+taq,tick,large,7.5,0.194444
+taq,tick,normal (matched),7.5,0.141063
+taq,tick,large,10,0.25
+taq,tick,normal (matched),10,0.177905
+taq,tick,large,15,0.293651
+taq,tick,normal (matched),15,0.228297
+taq,tick,large,20,0.329365
+taq,tick,normal (matched),20,0.281002
+taq,tick,large,30,0.384921
+taq,tick,normal (matched),30,0.353504
+taq,tick,large,45,0.448413
+taq,tick,normal (matched),45,0.408382
+taq,tick,large,60,0.47619
+taq,tick,normal (matched),60,0.453912
+taq,medium,large,0.01,0.000528123
+taq,medium,normal (matched),0.01,0.000621903
+taq,medium,large,0.1,0.00466508
+taq,medium,normal (matched),0.1,0.00318754
+taq,medium,large,0.25,0.0116187
+taq,medium,normal (matched),0.25,0.007606
+taq,medium,large,0.5,0.021653
+taq,medium,normal (matched),0.5,0.0143454
+taq,medium,large,1,0.0405774
+taq,medium,normal (matched),1,0.0263517
+taq,medium,large,2,0.0742892
+taq,medium,normal (matched),2,0.0482742
+taq,medium,large,3,0.101312
+taq,medium,normal (matched),3,0.068542
+taq,medium,large,5,0.149195
+taq,medium,normal (matched),5,0.104262
+taq,medium,large,7.5,0.200158
+taq,medium,normal (matched),7.5,0.143465
+taq,medium,large,10,0.242584
+taq,medium,normal (matched),10,0.174214
+taq,medium,large,15,0.306663
+taq,medium,normal (matched),15,0.22346
+taq,medium,large,20,0.355514
+taq,medium,normal (matched),20,0.261827
+taq,medium,large,30,0.426107
+taq,medium,normal (matched),30,0.322995
+taq,medium,large,45,0.495379
+taq,medium,normal (matched),45,0.387453
+taq,medium,large,60,0.54203
+taq,medium,normal (matched),60,0.430009
+taq,wide,large,0.01,0.000799327
+taq,wide,normal (matched),0.01,0.00071907
+taq,wide,large,0.1,0.00525873
+taq,wide,normal (matched),0.1,0.00512993
+taq,wide,large,0.25,0.0123054
+taq,wide,normal (matched),0.25,0.0109122
+taq,wide,large,0.5,0.0230963
+taq,wide,normal (matched),0.5,0.0192783
+taq,wide,large,1,0.0438999
+taq,wide,normal (matched),1,0.0354853
+taq,wide,large,2,0.0866849
+taq,wide,normal (matched),2,0.0655978
+taq,wide,large,3,0.118006
+taq,wide,normal (matched),3,0.0914397
+taq,wide,large,5,0.174337
+taq,wide,normal (matched),5,0.139622
+taq,wide,large,7.5,0.228376
+taq,wide,normal (matched),7.5,0.185037
+taq,wide,large,10,0.269584
+taq,wide,normal (matched),10,0.218242
+taq,wide,large,15,0.330774
+taq,wide,normal (matched),15,0.269188
+taq,wide,large,20,0.375452
+taq,wide,normal (matched),20,0.308574
+taq,wide,large,30,0.444215
+taq,wide,normal (matched),30,0.368276
+taq,wide,large,45,0.509697
+taq,wide,normal (matched),45,0.430281
+taq,wide,large,60,0.55509
+taq,wide,normal (matched),60,0.473312
+sim,medium,"large, base",0.01,0.00132626
+sim,medium,"large, base",0.1,0.00132626
+sim,medium,"large, base",0.25,0.00132626
+sim,medium,"large, base",0.5,0.00265252
+sim,medium,"large, base",1,0.00928382
+sim,medium,"large, base",2,0.0185676
+sim,medium,"large, base",3,0.0251989
+sim,medium,"large, base",5,0.0397878
+sim,medium,"large, base",7.5,0.0596817
+sim,medium,"large, base",10,0.0689655
+sim,medium,"large, base",15,0.108753
+sim,medium,"large, base",20,0.151194
+sim,medium,"large, base",30,0.229443
+sim,medium,"large, base",45,0.314324
+sim,medium,"large, base",60,0.3687
+sim,medium,"large, pj=1.0",0.01,0
+sim,medium,"large, pj=1.0",0.1,0.0122324
+sim,medium,"large, pj=1.0",0.25,0.0397554
+sim,medium,"large, pj=1.0",0.5,0.0856269
+sim,medium,"large, pj=1.0",1,0.287462
+sim,medium,"large, pj=1.0",2,0.58104
+sim,medium,"large, pj=1.0",3,0.795107
+sim,medium,"large, pj=1.0",5,0.908257
+sim,medium,"large, pj=1.0",7.5,0.941896
+sim,medium,"large, pj=1.0",10,0.941896
+sim,medium,"large, pj=1.0",15,0.941896
+sim,medium,"large, pj=1.0",20,0.944954
+sim,medium,"large, pj=1.0",30,0.948012
+sim,medium,"large, pj=1.0",45,0.957187
+sim,medium,"large, pj=1.0",60,0.966361
+sim,tick,"large, base",0.01,0
+sim,tick,"large, base",0.1,0
+sim,tick,"large, base",0.25,0
+sim,tick,"large, base",0.5,0
+sim,tick,"large, base",1,0.00740741
+sim,tick,"large, base",2,0.0148148
+sim,tick,"large, base",3,0.0222222
+sim,tick,"large, base",5,0.0518519
+sim,tick,"large, base",7.5,0.0666667
+sim,tick,"large, base",10,0.0888889
+sim,tick,"large, base",15,0.140741
+sim,tick,"large, base",20,0.177778
+sim,tick,"large, base",30,0.237037
+sim,tick,"large, base",45,0.288889
+sim,tick,"large, base",60,0.311111
+sim,tick,"large, pj=1.0",0.01,0
+sim,tick,"large, pj=1.0",0.1,0.0134228
+sim,tick,"large, pj=1.0",0.25,0.0268456
+sim,tick,"large, pj=1.0",0.5,0.0738255
+sim,tick,"large, pj=1.0",1,0.288591
+sim,tick,"large, pj=1.0",2,0.563758
+sim,tick,"large, pj=1.0",3,0.711409
+sim,tick,"large, pj=1.0",5,0.852349
+sim,tick,"large, pj=1.0",7.5,0.865772
+sim,tick,"large, pj=1.0",10,0.872483
+sim,tick,"large, pj=1.0",15,0.879195
+sim,tick,"large, pj=1.0",20,0.879195
+sim,tick,"large, pj=1.0",30,0.899329
+sim,tick,"large, pj=1.0",45,0.90604
+sim,tick,"large, pj=1.0",60,0.912752
+sim,wide,"large, base",0.01,0
+sim,wide,"large, base",0.1,0.000671592
+sim,wide,"large, base",0.25,0.00470114
+sim,wide,"large, base",0.5,0.00671592
+sim,wide,"large, base",1,0.0174614
+sim,wide,"large, base",2,0.0389523
+sim,wide,"large, base",3,0.0617864
+sim,wide,"large, base",5,0.104768
+sim,wide,"large, base",7.5,0.151108
+sim,wide,"large, base",10,0.19812
+sim,wide,"large, base",15,0.251175
+sim,wide,"large, base",20,0.308261
+sim,wide,"large, base",30,0.411686
+sim,wide,"large, base",45,0.511753
+sim,wide,"large, base",60,0.570853
+sim,wide,"large, pj=1.0",0.01,0
+sim,wide,"large, pj=1.0",0.1,0.00609319
+sim,wide,"large, pj=1.0",0.25,0.0286738
+sim,wide,"large, pj=1.0",0.5,0.0899642
+sim,wide,"large, pj=1.0",1,0.260215
+sim,wide,"large, pj=1.0",2,0.581004
+sim,wide,"large, pj=1.0",3,0.800358
+sim,wide,"large, pj=1.0",5,0.942652
+sim,wide,"large, pj=1.0",7.5,0.979928
+sim,wide,"large, pj=1.0",10,0.983871
+sim,wide,"large, pj=1.0",15,0.987814
+sim,wide,"large, pj=1.0",20,0.988889
+sim,wide,"large, pj=1.0",30,0.989247
+sim,wide,"large, pj=1.0",45,0.989964
+sim,wide,"large, pj=1.0",60,0.989964

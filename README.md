@@ -12,13 +12,21 @@ runs the same Python code in the browser.
 [API](docs/API.md)
 
 > Research software. It never connects to a broker and never places an order. Simulation results describe a
-> calibrated model market; replay results are backtests with modelled impact of our own orders.
+> calibrated model market; replay results are backtests with modelled impact of the strategy's own orders.
+
+> **Correction (2026-12-05).** From 2025-11-03 the TAQ quote sizes used here were 100 times too large: that day the
+> consolidated feeds switched from round lots to shares, and the pulled WRDS size columns were scaled up a second
+> time. The replay therefore saw far more displayed size than there was, which made sweeps and passive fills look
+> cheap. Re-run with corrected sizes, the passive peg's mean cost for orders up to 10% of daily volume is 141.0, 119.7
+> and 77.1 bps in the three groups of stocks (was 9.2, 24.0 and 28.1): it is still the cheapest strategy by median,
+> but no longer by mean. The simulator results are unchanged. Found when E5 (finding 2) first ran on the test days.
+> Details: [Correction](reports/RESULTS.md#correction-2026-12-05-nbbo-size-units).
 
 > **Correction (2026-12-03).** The first published simulator results (model oel-1) contained a bug: the strategies
 > read their own resting orders as part of the market, so the simulated passive peg kept cancelling and re-posting
 > itself, which let it follow falling prices. Corrected (model oel-2), the simulated passive peg costs 12.4, 79.1 and
-> 24.5 bps in the tick-constrained, medium and wide markets (was 12.0, 58.3 and -10.6); the TAQ replay results are
-> unchanged. Details: [Correction](reports/RESULTS.md#correction-2026-12-03-model-version-oel-2).
+> 24.5 bps in the tick-constrained, medium and wide markets (was 12.0, 58.3 and -10.6); that correction did not
+> change the TAQ replay. Details: [Correction](reports/RESULTS.md#correction-2026-12-03-model-version-oel-2).
 
 ## What I found
 
@@ -27,20 +35,25 @@ after everything was tuned and trained on separate data. Costs are implementatio
 arrival value, positive = cost. Full tables, intervals and the hypothesis tests: [reports/RESULTS.md](reports/RESULTS.md).
 Two strategy variants were examined after results had been seen; they are marked *exploratory*.
 
-1. **On history, patience paid, and crossing the spread at once was among the most expensive choices.** Resting the
-   order at the near touch (one tick inside a spread of two ticks or more), re-pegging when the price moves away and
-   crossing only what is left at the end had the lowest mean cost in the TAQ replay for orders up to 10% of daily
-   volume in all three groups of stocks: **9.2 bps** for tick-constrained stocks (TWAP 36.0, immediate sweep 21.7),
-   **24.0** for medium spreads (TWAP 46.7, immediate 38.5) and **28.1** for wide spreads (TWAP 48.5, immediate 55.1).
-   The price is variance and incomplete fills: the passive strategy left on average 8% (tick-constrained) to 44%
-   (wide-spread) of the order to the final sweep. The replay's fill rules matter: if an opposite quote at or through
-   our price is *not* counted as a fill (only prints are), the passive strategy's cost for orders up to 10% of daily
-   volume rises from 20.9 to 29.2 bps (11:30 starts), still below implementation shortfall (31.0) and TWAP (41.0) but
-   with a thin margin. The corrected simulator agrees only in part (E1, 400 seeds each): passive pegging was
-   statistically tied for the lowest mean cost in the tick-constrained and wide-spread markets (12.4 and 24.5 bps) but
-   cost 12 to 13 bps more than implementation shortfall and the DQN in the medium market (79.1 vs 67.1 and 66.3).
-2. **A visible resting order invites traders who react to it; hiding its size protected it, at a price** (E4,
-   pre-registered, simulator; the predators' parameters are assumed, not estimated). Penny-jumpers that spot a large
+1. **On history, patience was cheapest for the typical order and a steady schedule for the average one; crossing
+   the spread at once was the most expensive choice by both measures.** Resting the order at the near touch (one
+   tick inside a spread of two ticks or more), re-pegging when the price moves away and crossing only what is left
+   at the end had the lowest *median* cost in the TAQ replay for orders up to 10% of daily volume in all three
+   groups of stocks: **11.2 bps** for tick-constrained stocks (TWAP 19.9), **43.9** for medium spreads (TWAP 50.3)
+   and **39.6** for wide spreads (TWAP 47.6). But it left 18%, 35% and 41% of the shares to the final sweep, and a
+   sweep larger than the quoted size walks through the depth the replay *models* beyond the touch: by *mean* it cost
+   141.0, 119.7 and 77.1 bps, against 48.8, 61.7 and 52.7 for TWAP and 45.6, 58.9 and 55.8 for the adaptive
+   strategy (the cheapest by mean for tick-constrained and medium stocks; TWAP for wide ones). An immediate sweep
+   cost 237.3, 221.5 and 144.1 bps on average. On the last 15 training days before the size error began, the same
+   replay ranks these three by mean as the corrected test days do in every group (TWAP, then the passive peg, then
+   the immediate sweep); the first published replay did so in none. Because the means
+   hinge on modelled depth that TAQ cannot show, which strategy is cheapest on average is partly a statement about
+   the replay's assumptions. The corrected simulator agrees only in part (E1, 400 seeds each): passive pegging was
+   statistically tied for the lowest mean cost in the tick-constrained and wide-spread markets (12.4 and 24.5 bps)
+   but cost 12 to 13 bps more than implementation shortfall and the DQN in the medium market (79.1 vs 67.1 and 66.3).
+2. **Hiding a large order's size protected it from simulated traders who react to it, but on real quotes such
+   traders look too rare for hiding to pay.** In E4 (pre-registered, simulator; the predators' parameters are
+   assumed, not estimated), penny-jumpers that spot a large
    displayed bid in the public book and tape and post 100 shares one tick ahead of it made a little money in the
    medium and wide markets ($0.80 and $2.75 per parent order) and raised the fully displayed peg's cost there by 26.6
    and 57.1 bps, to
@@ -52,43 +65,53 @@ Two strategy variants were examined after results had been seen; they are marked
    DQN. It was cheaper than full display even without predators (by 3.3, 12.3 and 19.6 bps), with lower exact impact
    in the medium and wide markets: in the simulator, showing size itself raised the prices paid. On the TAQ test days
    (exploratory, designed after E4 had been seen; nobody can react to a replayed order, so this isolates what hiding
-   size costs in fills), the iceberg finished less of the order before the final sweep (73% vs 92% for
-   tick-constrained stocks, 52% vs 79% for medium and 48% vs 62% for wide, orders up to 10% of daily volume) and cost
-   11.5, 10.2 and 1.5 bps more than full display under the central fill rules; only when crossing quotes do not count
-   as fills was it cheaper (by 6.6 and 4.3 bps for tick-constrained and medium stocks). Hiding size is insurance with
-   a price: up to 11.5 bps in lost fills on history, against the 27 to 57 bps that penny-jumpers cost a displayed peg
-   in two simulated markets. Which matters more depends on how often real traders react to displayed size, which
-   the replay cannot show and the simulator only assumes.
+   size costs in fills), the iceberg finished less of the order before the final sweep (73% vs 82% for
+   tick-constrained stocks, 49% vs 65% for medium and 47% vs 59% for wide, orders up to 10% of daily volume) and cost
+   47.6, 32.6 and 8.3 bps more than full display (25.9, 22.4 and 7.6 bps more when crossing quotes do not count as
+   fills). **How often do real traders react to displayed size?** E5 (pre-registered) measured it on the test days
+   from other traders' quotes: within 5 seconds of being detected, a quote three or more times the stock's usual
+   touch size was stepped ahead of (a better price on the same side) 15.1%, 14.9% and 17.4% of the time, 4.8, 4.5 and
+   3.5 percentage points more often than comparable normal-size quotes (significant after Holm for medium and wide
+   spreads). The same detector, run in E4's markets, finds the penny-jumpers easily (75 to 91 points of excess with
+   them, -6 to 3 without). Hiding would pay only if a large share of displays met such a trader: at least 14% for
+   wide-spread stocks and 87% or more in the other groups, depending on the fill rules. Even counting every extra
+   step-ahead as a penny-jumper's, the measurement puts that share at no more than 13%, 6% and 5% (upper 95% bounds),
+   so by the pre-registered decision rule full display is favoured in every group under both fill rules. Size
+   building up at the best price was also followed by a better price more often than normal size (8.6 to 17.3
+   points, all three groups): large displayed size goes with prices that move, whoever moves them.
 3. **When impact dominates.** In the simulator, exact impact (the same market with and without the order) exceeds
    the spread paid once an order is more than about 2% (tick-constrained, medium) to 5% (wide-spread) of daily volume;
    for orders of 5% or more, impact exceeded spread cost by 81 bps on average in the medium market (H2a). Above
    10% of daily volume every strategy is expensive and the passive approach no longer completes.
-4. **Order-book imbalance predicts the next price move but was not worth trading on.** Out of sample, the sign of
+4. **Order-book imbalance predicts the next price move, and trading on it saved little.** Out of sample, the sign of
    the next mid move within 10 seconds is predicted from NBBO size imbalance 57% of the time (63% for tick-constrained
-   stocks; 11 million test moves). Rules that cross the spread when the book leans against you changed replay costs
-   by less than 0.2 bps, and tuning on simulated training seeds switched them off in all three markets.
+   stocks; 11 million test moves). In the replay, the rule that crosses the spread when the book leans against you
+   lowered the adaptive strategy's cost by 1.3, 2.3 and 0.8 bps (significant after Holm in every group; only the
+   medium-spread saving clears the 2 bp materiality line). In the simulator, tuning on training seeds switched the
+   rule off in all three markets.
 5. **Reinforcement learning beat TWAP and matched, but did not clearly beat, the best classical strategy.** A Double
    DQN written in NumPy cut costs vs TWAP by 4.9, 12.9 and 9.2 bps in the three simulated markets (significant after
    Holm). Tabular Q-learning did not (it was significantly worse than TWAP in the medium market), and the model-based
    dynamic programme was worse than TWAP in two of three markets. Against the best classical strategy chosen on
    validation seeds, the DQN was 2.1 bps cheaper than implementation shortfall in the tick-constrained market
    (significant, just above the 2 bp materiality line) and statistically tied with implementation shortfall (medium)
-   and passive pegging (wide). On TAQ test days, policies trained only in the simulator cost 9–17 bps less than TWAP
-   for wide-spread stocks, were mixed for tick-constrained stocks (the DQN slightly worse than TWAP, Q-learning and the
-   DP better), and none beat passive pegging.
+   and passive pegging (wide). On TAQ test days, policies trained only in the simulator cost more than TWAP in every
+   group, by mean and by median: the DQN 122.9, 121.1 and 91.9 bps on average against 48.8, 61.7 and 52.7 (orders up
+   to 10% of daily volume). Like the passive peg, they leave much of the order to the final sweep (the DQN finished
+   82%, 71% and 43% of it before the sweep), and the replay prices those sweeps through its modelled depth.
 6. **Robustness, and where the simulator misleads.** Rankings were stable when volatility, liquidity, informed flow,
    latency or the horizon changed (mean Kendall tau 0.83–0.88 against the base ranking). The simulator's ranking of
-   the classical strategies carried over to the TAQ replay for wide-spread stocks (tau 0.71) but much less for
-   tick-constrained (0.36) and medium (0.07) stocks, which is the main reason to test on history as well. An
-   exploratory two-way peg (one that also follows the price down) shows why: in the simulator it was 2.8, 27.9 and
-   35.9 bps cheaper than the pre-registered peg, on the test days it was within about 1 bp of it (orders up to 10% of
-   daily volume, central fill rules), and it was cheaper on history only under the strict fill rule (by 10.3 and
-   5.3 bps for tick-constrained and medium stocks).
+   the classical strategies did not carry over to the TAQ replay (Kendall tau 0.07, 0.00 and 0.00 for the
+   tick-constrained, medium and wide groups), which is the main reason to test on history as well. An exploratory
+   two-way peg (one that also follows the price down) shows the gap: in the simulator it was 2.8, 27.9 and 35.9 bps
+   cheaper than the pre-registered peg, on the test days it cost 16.0, 14.4 and 10.3 bps more (orders up to 10% of
+   daily volume, central fill rules; 31.5, 12.4 and 9.8 bps more when crossing quotes do not count as fills).
 7. **Negative results.** The simulator's impact grows roughly linearly with order size for two of three markets
    (fitted exponent 1.0) instead of the square-root law found in metaorder studies. The hand-built adaptive strategy
-   lost to plain TWAP everywhere. The first version's surprise, that doubling volatility *widened* the passive
-   strategy's advantage, came from the bug described in the correction above; corrected, the advantage shrinks by
-   22 bps, as pre-registered (H1c).
+   lost to plain TWAP in every simulated market (by 18 to 22 bps); on history its mean was a little below TWAP's for
+   tick-constrained and medium stocks (45.6 vs 48.8 and 58.9 vs 61.7 bps) and above it for wide ones (55.8 vs 52.7).
+   The first version's surprise, that doubling volatility *widened* the passive strategy's advantage, came from the
+   bug described in the correction above; corrected, the advantage shrinks by 22 bps, as pre-registered (H1c).
 
 ## What is inside
 
@@ -143,20 +166,25 @@ python scripts/run_experiments.py V1 && python scripts/run_experiments.py E1   #
 python scripts/run_replay.py eval && python scripts/run_replay.py sens
 python scripts/run_replay.py x2way && python scripts/run_replay.py xiceberg   # exploratory
 python scripts/erratum_oel2.py                                             # the oel-1 -> oel-2 correction record
+python scripts/erratum_sizes.py                                            # the NBBO size-unit correction record
+python scripts/erratum_sizes.py prebreak                                   # its check on days the error never touched
+python scripts/results_report.py                                           # replay summaries that E5's decision rule reads
+python scripts/step_ahead.py taq --split test && python scripts/step_ahead.py sim --seeds eval   # E5 events
+python scripts/step_ahead.py report --split test                           # E5 tests, positive control, decision
 python scripts/results_report.py && python scripts/make_reports.py calibration
 python scripts/export_results.py && python scripts/build_web.py && python scripts/make_figures.py all
 ```
 
 Runs are deterministic for a given seed (separate PCG64 streams per random process). On an 8-core laptop, the
 pre-registered simulator experiments (V1, E1, E2, E3, E4: 133,800 parent orders) took 55 minutes and the replay
-(120,420 parent orders plus 60,192 sensitivity runs) 33 minutes; the times are in each run's `manifest.json`.
+(120,420 parent orders plus 60,192 sensitivity runs) 40 minutes; the times are in each run's `manifest.json`.
 
 ## Repository layout
 
 ```
 src/optexec/        package (lob, sim, execution, theory, mdp, rl, data, calibrate, experiments, webapi, integrations)
-tests/              68 tests: differential order book, known-answer theory checks, MDP/RL, simulator and engine
-                    invariants, own-order handling, predators
+tests/              79 tests: differential order book, known-answer theory checks, MDP/RL, simulator and engine
+                    invariants, own-order handling, predators, TAQ size units, the E5 step-ahead detector
 scripts/            data pull, calibration, training, experiments, reports, exports, web build
 docs/tutorial/      nine chapters of derivations; docs/figures/ their figures
 docs/               PREREGISTRATION.md, DATA.md, API.md
@@ -174,7 +202,9 @@ repository publishes only aggregates (per stock-day statistics summarised by sto
 response functions, intraday volume shares) and strategy results in relative terms (basis points); absolute price
 levels from the replay are kept local. Without WRDS access, every simulator experiment, all tests and the terminal
 still run. The universe was fixed before the sample and never refreshed: NVEE and USM stopped trading in August 2025
-and UDMY in May 2026, so 27 of the 30 stocks appear in the test period.
+and UDMY in May 2026, so 27 of the 30 stocks appear in the test period. From 2025-11-03 the consolidated feeds report
+quote sizes in shares instead of round lots, and the pulled WRDS size columns are 100 times too large from that day;
+they are corrected where the data are loaded ([docs/DATA.md](docs/DATA.md)).
 
 ## Integration with the wider research platform
 
@@ -188,16 +218,20 @@ strategy. Nothing here requires the central platform to run.
 
 * **Strategic counterparties are stylised.** E4's penny-jumpers and front-runners follow fixed rules with assumed
   parameters; real traders who detect large orders are more varied and adapt. Outside E4, background traders never
-  react to our order beyond its mechanical effect on the book, and history cannot show anyone reacting to the
-  replay's virtual orders, so the replay still flatters strategies that display their size.
+  react to the order beyond its mechanical effect on the book, and history cannot show anyone reacting to the
+  replay's virtual orders, so the replay still flatters strategies that display their size. E5 measures how often
+  real large quotes are stepped ahead of, but cannot tell penny-jumping from other reasons for a better price.
 * **One venue, displayed liquidity only.** No fragmentation, midpoint or hidden liquidity, auctions or retail
   internalisation in the simulator; in the replay, only lit prints can fill a resting order.
 * **Calibration misses** (reported in [CALIBRATION.md](reports/CALIBRATION.md)): the immediate price response is too
   small in two presets, one-tick spreads are rarer than in TAQ, the wide market revises quotes too often, sign memory
-  beyond lag 5 is about half the measured value, and impact is close to linear in size.
-* **Replay assumptions.** The depth beyond the NBBO is modelled; our own impact follows the square-root law with
-  Y = 0.5 (sensitivity: Kyle lambda, no impact, no crossing-quote fills). Results for orders above 10% of daily volume
-  mostly reflect those assumptions.
+  beyond lag 5 is about half the measured value, and impact is close to linear in size. The touch-depth targets
+  came from size data later found to be partly 100 times too large and were 2% to 13% too high; the simulator was not
+  recalibrated.
+* **Replay assumptions.** The depth beyond the NBBO is modelled; the order's own impact follows the square-root law with
+  Y = 0.5 (sensitivity: Kyle lambda, no impact, no crossing-quote fills). Every sweep larger than the displayed touch
+  is priced through the modelled depth, so mean costs, and which strategy is cheapest by mean, depend on it even for
+  orders below 10% of daily volume; above 10% they mostly reflect it.
 * **One sample period** (April 2025 – November 2026) and 30 stocks; no claim is made that these costs persist.
 
 ## Related projects

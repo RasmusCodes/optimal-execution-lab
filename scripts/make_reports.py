@@ -65,6 +65,20 @@ def calibration() -> None:
           "- The wide group revises its best quotes about three times as often as TAQ shows.",
           "- Trade-sign memory beyond lag 5 is about half the measured value (Pareto runs capture lag 1 exactly, "
           "the tail only partly).", ""]
+    tf = ROOT / "results" / "erratum" / "sizes_targets.csv"
+    if tf.exists():
+        t = pd.read_csv(tf).set_index("group")
+        L += ["## Touch-depth targets after the size correction (2026-12-05)", "",
+              "From 2025-11-03 the TAQ quote sizes used for the targets above were 100 times too large (the "
+              "consolidated feeds switched from round lots to shares that day; see docs/DATA.md and the correction "
+              "in reports/RESULTS.md), which affected the last 41 of the 190 training days. Corrected, the depth "
+              "targets are lower; the presets were not recalibrated (the gap is well inside the liquidity range E3 "
+              "tests), so the tables above show the targets as fitted.", "",
+              "| Group | Target as fitted (shares) | Corrected target | Simulated | Simulated / corrected |",
+              "|---|---:|---:|---:|---:|"]
+        L += [f"| {g} | {fmt(r.target_published)} | {fmt(r.target_corrected)} | {fmt(r.simulated_fresh_seeds)} | "
+              f"{fmt(r.simulated_fresh_seeds / r.target_corrected)} |" for g, r in t.iterrows()]
+        L.append("")
     REP.mkdir(parents=True, exist_ok=True)
     (REP / "CALIBRATION.md").write_text("\n".join(L), encoding="utf-8")
     print("wrote reports/CALIBRATION.md")

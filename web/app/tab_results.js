@@ -37,6 +37,8 @@ export async function mount(panel, app) {
     </div>
     <section class="oel-card">${head('E4 · strategic counterparties: does passive pegging survive traders who react to it?', 'sim', `<span data-r="e4seg"></span>${dlBtn('e4csv')}`, 'pre-registered addendum; evaluation seeds 1–200')}
       <div data-r="e4"></div></section>
+    <section class="oel-card">${head('E5 · do traders step ahead of large displayed quotes?', 'hist', dlBtn('e5csv'), 'pre-registered addendum; TAQ test days, E4’s markets as a positive control')}
+      <div data-r="e5"></div></section>
     <section class="oel-card">${head('Exploratory · two-way peg and iceberg', 'sim', dlBtn('x2csv'), 'not pre-registered: designed after results were seen')}
       <div data-r="x2"></div></section>
     <section class="oel-card">${head('Historical replay on TAQ (test period)', 'backtest', `<span data-r="repctl" class="oel-btnrow"></span>${dlBtn('repcsv')}`, 'own impact modelled; not live trading')}
@@ -176,13 +178,26 @@ export async function mount(panel, app) {
   charts.push(drawE3);
 
   // ---------------------------------------------------------------------------------------------- correction notice
+  const notes = [];
+  const cs = rep.headline && rep.headline.correction_sizes && rep.headline.correction_sizes.replay_means_small_central;
+  if (cs && PRESETS.every((p) => isNum(cs.before[`${p.key}/passive`]) && isNum(cs.after[`${p.key}/passive`]))) {
+    const r10 = rep.headline.replay_up_to_10pct_adv || {};
+    const medOK = PRESETS.every((p) => r10[p.key] && r10[p.key].medians && isNum(r10[p.key].medians.passive));
+    const medTxt = medOK && PRESETS.every((p) => r10[p.key].best_median === 'passive')
+      ? ` By median it is still the cheapest strategy in every group (${PRESETS.map((p) => fmt(r10[p.key].medians.passive, 1)).join(' / ')} bps), but no longer by mean.`
+      : '';
+    notes.push(`<b>Correction (2026-12-05): NBBO size units.</b> From 2025-11-03 the TAQ quote sizes used here were 100 times too large (the consolidated feeds switched from round lots to shares that day). The replay was re-run with corrected sizes: for orders up to 10% of daily volume the passive peg costs ${PRESETS.map((p) => `${fmt(cs.after[`${p.key}/passive`], 1)} bps in ${esc(p.key)} (was ${fmt(cs.before[`${p.key}/passive`], 1)})`).join(', ')} on average.${medTxt} The simulator results are unchanged.`);
+  }
   const corr = rep.headline && rep.headline.correction_oel2 && rep.headline.correction_oel2.E1;
   if (corr) {
     const pp = PRESETS.map((p) => corr[`${p.key}/passive`]).filter(Boolean);
     if (pp.length === PRESETS.length) {
-      r.corr.hidden = false;
-      r.corr.innerHTML = `<b>Correction (2026-12-03, model oel-2).</b> The first published simulator results contained a bug: the strategies read their own resting orders as part of the market, so the passive peg cancelled and re-posted itself every few seconds. Corrected, the simulated passive peg costs ${PRESETS.map((p, i) => `${fmt(pp[i].oel2, 1)} bps in ${esc(p.key)} (was ${fmt(pp[i].oel1, 1)})`).join(', ')}. The TAQ replay never contained the bug for the passive peg. Details in reports/RESULTS.md.`;
+      notes.push(`<b>Correction (2026-12-03, model oel-2).</b> The first published simulator results contained a bug: the strategies read their own resting orders as part of the market, so the passive peg cancelled and re-posted itself every few seconds. Corrected, the simulated passive peg costs ${PRESETS.map((p, i) => `${fmt(pp[i].oel2, 1)} bps in ${esc(p.key)} (was ${fmt(pp[i].oel1, 1)})`).join(', ')}. The TAQ replay never contained that bug for the passive peg.`);
     }
+  }
+  if (notes.length) {
+    r.corr.hidden = false;
+    r.corr.innerHTML = `${notes.join('<br>')} Details in reports/RESULTS.md.`;
   }
 
   // ---------------------------------------------------------------------------------------------- E4
@@ -258,6 +273,56 @@ export async function mount(panel, app) {
     })).catch(console.error);
   }
   charts.push(drawE4);
+
+  // ---------------------------------------------------------------------------------------------- E5
+  const E5 = (rep.headline && rep.headline.E5) || {};
+  const e5t = Array.isArray(E5.tests) ? E5.tests : [];
+  r.e5csv.disabled = !e5t.length;
+  r.e5csv.addEventListener('click', () => download('E5_step_ahead.csv', toCSV(e5t)));
+  if (e5t.length) {
+    const pp = (v) => (isNum(v) ? fmt(100 * v, 1) : '—');
+    const WHEN = { H8a: '5 s after E4’s trigger (3D shown for 5 s)', H8b: '1 s after a large improvement', H8c: '1 s after size builds up to 3D' };
+    r.e5.innerHTML = `<p class="oel-text">How often is a large displayed quote (at least 3 times the stock’s median touch depth D) stepped ahead of, that is, a better price appears on the same side while it stands? Compared with normal-size quotes (0.5–1.5 D) matched on stock, side, spread, the size on the other side and half-hour; spreads of at least 2 ticks. Excess in percentage points, intervals resample test days, 9 tests Holm-corrected together. The same statistic in E4’s simulated markets checks that the detector finds penny-jumpers when they are there. A step-ahead can have any cause (displayed size also predicts the next move), so the excess cannot separate penny-jumping from other reasons.</p>
+      <div data-r="t"></div>
+      <div class="oel-sec-title" style="margin:14px 0 6px">Positive control: the H8a statistic for the strategy’s own displayed order in E4’s markets (200 seeds)</div><div data-r="s"></div>
+      <div class="oel-sec-title" style="margin:14px 0 6px">From the measurement to the iceberg decision (descriptive; rule fixed in the addendum)</div><div data-r="d"></div>
+      <p class="oel-caption">x: the share of large displays that meet an E4-type penny-jumper if every extra step-ahead came from one. x*: the share above which hiding pays, the iceberg’s extra cost in the replay divided by the saving from hiding that penny-jumpers create in E4.</p>`;
+    const q = refs(r.e5);
+    renderTable(q.t, {
+      sortable: false,
+      columns: [
+        { key: 'id', label: 'ID', cls: 'l' }, { key: 'when', label: 'stepped ahead of within', cls: 'l' },
+        { key: 'p_treat', label: 'large', fmt: (v) => `${pp(v)}%` }, { key: 'p_ctrl', label: 'normal, matched', fmt: (v) => `${pp(v)}%` },
+        { key: 'excess', label: 'excess (pp)', fmt: (v) => pp(v) }, { key: 'ci', label: '95% CI', fmt: (_, x) => `${pp(x.ci_lo)} to ${pp(x.ci_hi)}` },
+        { key: 'p_holm', label: 'p (Holm)', fmt: (v) => fmt(v, 4) }, { key: 'coverage', label: 'matched', fmt: (v) => fmtPct(v, 0) },
+        { key: 'verdict', label: 'verdict', cls: 'l' }, { key: 'material', label: 'material', fmt: (v) => (v ? 'yes' : 'no') },
+      ],
+      rows: e5t.map((x) => ({ ...x, when: WHEN[x.test] || x.test })),
+    });
+    const S = Array.isArray(E5.sim) ? E5.sim : [];
+    const srow = (p, st, c) => S.find((x) => x.preset === p && x.strategy === st && (c === 'base' ? x.cond === 'base' : x.cond !== 'base'));
+    renderTable(q.s, {
+      sortable: false,
+      columns: [
+        { key: 'preset', label: 'Preset', cls: 'l' }, { key: 'strategy', label: 'Strategy', cls: 'l', fmt: (v) => stratLabel(v) },
+        { key: 'b', label: 'excess without predators (pp)', fmt: (_, x) => (x.b ? `${pp(x.b.excess)} (${pp(x.b.ci_lo)} to ${pp(x.b.ci_hi)})` : '—') },
+        { key: 'j', label: 'with penny-jumpers (pp)', fmt: (_, x) => (x.j ? `${pp(x.j.excess)} (${pp(x.j.ci_lo)} to ${pp(x.j.ci_hi)})` : '—') },
+      ],
+      rows: PRESETS.flatMap((p) => ['passive', 'passive_iceberg'].map((st) => ({ preset: p.key, strategy: st, b: srow(p.key, st, 'base'), j: srow(p.key, st, 'pj') }))),
+    });
+    const D = Array.isArray(E5.decision) ? E5.decision : [];
+    renderTable(q.d, {
+      sortable: false,
+      columns: [
+        { key: 'group', label: 'Group', cls: 'l' }, { key: 'fills', label: 'replay fill rules', cls: 'l', fmt: (v) => (v === 'central' ? 'central' : 'no crossing-quote fills') },
+        { key: 'x', label: 'x (95% bounds)', fmt: (v, x) => `${pp(v)}% (${pp(x.x_lo)} to ${pp(x.x_hi)})` },
+        { key: 'replay_iceberg_minus_full_bps', label: 'iceberg − full, replay (bps)', fmt: (v) => fmt(v, 1) },
+        { key: 'B_bps', label: 'saving from hiding, E4 (bps)', fmt: (v) => fmt(v, 1) },
+        { key: 'x_star', label: 'x*', fmt: (v) => (isNum(v) ? `${pp(v)}%` : '—') }, { key: 'favoured', label: 'favoured', cls: 'l' },
+      ],
+      rows: D,
+    });
+  } else r.e5.innerHTML = pendingHTML('E5 pending', 'The step-ahead study has not been run on the test days yet.');
 
   // ---------------------------------------------------------------------------------------------- exploratory variants
   const hd = rep.headline || {};

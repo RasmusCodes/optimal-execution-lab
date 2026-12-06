@@ -216,23 +216,26 @@ def simulator() -> None:
 
 
 def cover() -> None:
-    """Website card: replay test-period mean shortfall for orders up to 10% of daily volume, by spread group."""
+    """Website card: replay test-period mean and median shortfall for orders up to 10% of daily volume, by group."""
     s = json.loads((ROOT / "results" / "summary" / "summary.json").read_text(encoding="utf-8"))["replay_up_to_10pct_adv"]
     strats = [("passive", "Passive, pegged"), ("is", "Impl. shortfall"), ("immediate", "Immediate sweep"),
               ("twap", "TWAP")]
     groups = [("tick", "Tick-constrained"), ("medium", "Medium spread"), ("wide", "Wide spread")]
-    fig, ax = plt.subplots(figsize=(8, 4.2))
+    fig, axs = plt.subplots(1, 2, figsize=(8, 4.2), sharey=True)
     w = 0.2
-    for j, (k, lab) in enumerate(strats):
-        vals = [s[g]["means"][k] for g, _ in groups]
-        ax.bar(np.arange(3) + (j - 1.5) * w, vals, w * 0.92, color=[C[2], C[0], C[1], C[6]][j], label=lab)
-    ax.set_xticks(range(3), [g for _, g in groups])
-    ax.set_ylabel("mean implementation shortfall (bps)")
-    ax.set_title("Buying $50,000 in 30 minutes: 27 illiquid US stocks, 124 out-of-sample days\n"
-                 "(TAQ replay, orders up to 10% of daily volume)")
-    ax.legend(ncol=4, loc="upper left", fontsize=8)
+    for ax, stat, name in ((axs[0], "means", "Mean"), (axs[1], "medians", "Median")):
+        for j, (k, lab) in enumerate(strats):
+            vals = [s[g][stat][k] for g, _ in groups]
+            ax.bar(np.arange(3) + (j - 1.5) * w, vals, w * 0.92, color=[C[2], C[0], C[1], C[4]][j], label=lab)
+        ax.set_xticks(range(3), [g.split()[0].replace("-constrained", "") for _, g in groups])
+        ax.set_title(name, fontsize=10)
+    axs[0].set_ylabel("implementation shortfall (bps)")
+    fig.suptitle("Buying $50,000 in 30 minutes: 27 illiquid US stocks, 124 out-of-sample days\n"
+                 "(TAQ replay, orders up to 10% of daily volume)", fontsize=10)
+    h, lab = axs[0].get_legend_handles_labels()
+    fig.legend(h, lab, ncol=4, loc="lower center", fontsize=8, frameon=False)
     FIG.mkdir(parents=True, exist_ok=True)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(FIG / "cover.png", dpi=150)
     plt.close(fig)
     print("wrote cover")

@@ -70,3 +70,13 @@ Fitted parameters: price $29.37, provider band 13.64 ticks, limit orders 0.230/s
 - One-tick spreads are rarer than in TAQ (medium group: almost never vs 13% of the time).
 - The wide group revises its best quotes about three times as often as TAQ shows.
 - Trade-sign memory beyond lag 5 is about half the measured value (Pareto runs capture lag 1 exactly, the tail only partly).
+
+## Touch-depth targets after the size correction (2026-12-05)
+
+From 2025-11-03 the TAQ quote sizes used for the targets above were 100 times too large (the consolidated feeds switched from round lots to shares that day; see docs/DATA.md and the correction in reports/RESULTS.md), which affected the last 41 of the 190 training days. Corrected, the depth targets are lower; the presets were not recalibrated (the gap is well inside the liquidity range E3 tests), so the tables above show the targets as fitted.
+
+| Group | Target as fitted (shares) | Corrected target | Simulated | Simulated / corrected |
+|---|---:|---:|---:|---:|
+| tick | 1,297 | 1,275 | 1,330 | 1.04 |
+| medium | 386 | 343 | 386 | 1.12 |
+| wide | 202 | 188 | 195 | 1.04 |

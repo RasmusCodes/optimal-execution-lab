@@ -244,6 +244,170 @@ def e4_section(E4: pd.DataFrame, summary: dict) -> list[str]:
     return L
 
 
+def _pp(x, d=1):
+    return f1(100 * x, d) if x is not None and math.isfinite(x) else "n/a"
+
+
+def _and(xs: list[str]) -> str:
+    xs = list(xs)
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def e5_section(summary: dict) -> list[str]:
+    """E5: do traders step ahead of large displayed quotes? (pre-registration addendum of 2026-12-05)."""
+    f = RES / "empirical" / "step_ahead_test.json"
+    if not f.exists():
+        return []
+    doc = json.loads(f.read_text(encoding="utf-8"))
+    T = pd.DataFrame(doc["tests"]).set_index("id")
+    SIM, E, DEC, R = (pd.DataFrame(doc[k]) for k in ("sim", "encounter", "decision", "robustness"))
+    cur = pd.read_csv(RES / "empirical" / "step_ahead_curves_test.csv")
+    short = {"H8a": "5 s after E4's trigger (3D shown > 5 s)", "H8b": "1 s after a large improvement",
+             "H8c": "1 s after a size build-up to 3D"}
+    L = ["## E5. Do traders step ahead of large displayed quotes? (TAQ test days; E4's markets as a positive control)",
+         "",
+         f"Pre-registered in the addendum of 2026-12-05 in [docs/PREREGISTRATION.md](../docs/PREREGISTRATION.md) "
+         f"before E5 used the test days. The replay cannot show anyone reacting to the strategy's *own* display, but the NBBO shows "
+         f"how often *other* large displayed quotes are stepped ahead of: a better price appearing on the same side "
+         f"while the large quote stands. {doc['taq_stocks']} stocks, {doc['taq_days']} test days; a quote is *large* "
+         f"at 3 or more times the stock's training-period median touch depth D, *normal* at 0.5-1.5 D, and large "
+         f"quotes are compared with normal ones matched on stock, side, spread, the size on the other side and "
+         f"half-hour (excess in percentage points; intervals resample days). Spreads of at least 2 ticks only: "
+         f"nobody can step ahead of a quote one tick from the other side.", "",
+         "| ID | Stepped ahead of within | Group | Large | Normal (matched) | Excess (pp) | 95% CI | p (Holm) | "
+         "Large events matched | Verdict | Material |", "|---|---|---|---:|---:|---:|---|---:|---|---|---|"]
+    for hid, r in T.iterrows():
+        L.append(f"| {hid} | {short[r.test]} | {r.group} | {_pp(r.p_treat)}% | {_pp(r.p_ctrl)}% | "
+                 f"{_pp(r.excess)} | [{_pp(r.ci_lo)}, {_pp(r.ci_hi)}] | {r.p_holm:.4f} | "
+                 f"{r.n_treat_matched:,} ({r.coverage:.0%}) | {r.verdict} | {'yes' if r.material else 'no'} |")
+    L += ["", "*Supported* = positive and Holm p < 0.05 (9 tests); *material* = also at least 2 percentage points.",
+          ""]
+    # positive control
+    if len(SIM):
+        L += ["**Positive control: the same measurement (H8a) in E4's simulated markets** (200 evaluation seeds, the "
+              "30 minutes of the strategy's own order; matched on side, spread and opposite size; intervals resample seeds):", "",
+              "| Preset | Strategy | Excess without predators (pp) | Excess with penny-jumpers (pp) |",
+              "|---|---|---|---|"]
+        for pr in PRESETS:
+            for st in ("passive", "passive_iceberg"):
+                g = SIM[(SIM.preset == pr) & (SIM.strategy == st)]
+                if not len(g):
+                    continue
+                b = g[g.cond == "base"].iloc[0]
+                p = g[g.cond != "base"].iloc[0]
+                L.append(f"| {pr} | {NAMES.get(st, st)} | {_pp(b.excess)} [{_pp(b.ci_lo)}, {_pp(b.ci_hi)}] | "
+                         f"{_pp(p.excess)} [{_pp(p.ci_lo)}, {_pp(p.ci_hi)}] |")
+        L.append("")
+    # figure: share stepped ahead after the detection, real quotes and the simulator
+    fig, axs = plt.subplots(1, 3, figsize=(13, 3.9), sharey=True)
+    # colour + line style + marker: the two simulator lines share a style and their colours are close for
+    # colour-blind readers, so the penny-jumper line also carries markers
+    series = [("taq", "large", "Real quotes: large (3D+)", C[0], "-", None),
+              ("taq", "normal (matched)", "Real quotes: normal size, matched", C[1], "-", None),
+              ("sim", "large, base", "Simulator: displayed order, no predators", C[2], "--", None),
+              ("sim", "large, pj=1.0", "Simulator: displayed order, penny-jumpers", C[3], "--", "o")]
+    for i, pr in enumerate(PRESETS):
+        ax = axs[i]
+        for src, ser, lab, col, ls, mk in series:
+            d = cur[(cur.source == src) & (cur.group == pr) & (cur.series == ser)].sort_values("t")
+            if len(d):
+                ax.plot(d.t, 100 * d.share, color=col, ls=ls, lw=2, marker=mk, ms=4, label=lab)
+        ax.set_xscale("log")
+        ax.set(title=f"{pr}", xlabel="seconds after E4's trigger (log scale)", ylim=(0, 100))
+        ax.set_xticks([0.1, 1, 5, 30], ["0.1", "1", "5", "30"])
+        ax.axvline(5, color="#64748b", lw=0.8, ls=":")
+    axs[0].set_ylabel("stepped ahead of (%)")
+    h, lab = axs[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="lower center", ncol=4, fontsize=8)
+    savefig(fig, "e5_step_ahead", rect=(0, 0.08, 1, 1))
+    L += ["![E5](figures/e5_step_ahead.png)", "",
+          "*Share of large quotes stepped ahead of within t seconds of E4's trigger, on the test days (solid) and for "
+          "the strategy's own displayed order in E4's markets (dashed); the dotted line marks H8a's 5 seconds.*", ""]
+    # encounter rate and the iceberg decision
+    if len(DEC):
+        L += ["**From the measurement to the iceberg decision** (descriptive, rules fixed in the addendum). *x* = the "
+              "test days' H8a excess as a share of the excess E4's penny-jumpers create (the share of large displays "
+              "meeting such a trader, if every extra step-ahead came from one); *x\\** = the share at which hiding "
+              "would pay: the iceberg's extra cost on the test days (replay, orders up to 10% of daily volume) divided "
+              "by the saving from hiding that the penny-jumpers create in E4:", "",
+              "| Group | x [95% bounds] | Fill rules of the replay | Iceberg - full display on test days (bps) | "
+              "Saving from hiding with penny-jumpers, E4 (bps) | x* | Favoured |", "|---|---|---|---:|---:|---:|---|"]
+        for r in DEC.itertuples():
+            L.append(f"| {r.group} | {_pp(r.x)}% [{_pp(r.x_lo)}%, {_pp(r.x_hi)}%] | "
+                     f"{'central' if r.fills == 'central' else 'no crossing-quote fills'} | "
+                     f"{f1(r.replay_iceberg_minus_full_bps)} | {f1(r.B_bps)} | "
+                     f"{_pp(r.x_star) + '%' if math.isfinite(r.x_star) else 'n/a'} | {r.favoured} |")
+        L.append("")
+    # robustness
+    if len(R):
+        rows = [k for k in dict.fromkeys(R.test) if not k.startswith("class")]
+        L += ["**Robustness of H8a** (descriptive; excess in percentage points [95% CI]):", "",
+              "| Variant | tick | medium | wide |", "|---|---|---|---|"]
+        for k in rows:
+            cells = []
+            for pr in PRESETS:
+                x = R[(R.test == k) & (R.group == pr)]
+                cells.append(f"{_pp(x.excess.iloc[0])} [{_pp(x.ci_lo.iloc[0])}, {_pp(x.ci_hi.iloc[0])}]" if len(x)
+                             else "n/a")
+            L.append(f"| {k} | " + " | ".join(cells) + " |")
+        dose = R[R.test.str.startswith("class")]
+        if len(dose):
+            L += ["", "Dose-response (5 s after the detection, excess over normal-size quotes, pp): " + "; ".join(
+                f"{pr}: " + ", ".join(f"{c} {_pp(dose[(dose.test == f'class {c} vs N (5 s)') & (dose.group == pr)].excess.iloc[0])}"
+                                     for c in ("S", "M", "L")) for pr in PRESETS) + "."]
+        L.append("")
+    # reading
+    def trio(col, hid):
+        return " / ".join(_pp(T.loc[f"{hid}-{pr}", col]) for pr in PRESETS)
+
+    sup = {h: [pr for pr in PRESETS if T.loc[f"{h}-{pr}", "verdict"] == "supported"] for h in ("H8a", "H8b", "H8c")}
+    opp = {h: [pr for pr in PRESETS if T.loc[f"{h}-{pr}", "verdict"] == "opposite"] for h in ("H8a", "H8b", "H8c")}
+
+    def where(h):
+        s = (f"supported in {'all three groups' if len(sup[h]) == 3 else _and(sup[h])}" if sup[h]
+             else "not supported in any group")
+        return s + (f", significantly negative in {_and(opp[h])}" if opp[h] else "")
+
+    txt = [f"**Reading.** After E4's trigger, a large quote was stepped ahead of within 5 seconds "
+           f"{trio('p_treat', 'H8a')}% of the time (tick / medium / wide), against {trio('p_ctrl', 'H8a')}% for "
+           f"comparable normal-size quotes: an excess of {trio('excess', 'H8a')} percentage points ({where('H8a')})."]
+    if len(SIM):
+        pj = SIM[(SIM.strategy == "passive") & (SIM.cond != "base")].set_index("preset").excess
+        b0 = SIM[(SIM.strategy == "passive") & (SIM.cond == "base")].set_index("preset").excess
+        txt.append(f"The same measurement finds E4's penny-jumpers easily: {' / '.join(_pp(pj[p]) for p in PRESETS)} "
+                   f"points with them and {' / '.join(_pp(b0[p]) for p in PRESETS)} without.")
+    if len(E):
+        Ei = E.set_index("group")
+        txt.append("If every extra step-ahead on the test days came from such traders, at most "
+                   + " / ".join(f"{_pp(max(Ei.loc[p, 'x_hi'], 0.0))}%" for p in PRESETS)
+                   + " of large displays met one (upper 95% bounds).")
+    txt.append(f"A large new best price was stepped ahead of within a second by {trio('excess', 'H8b')} points more "
+               f"often than a normal one ({where('H8b')}).")
+    txt.append(f"Size building up at an unchanged best price was followed by a better price within a second "
+               f"{trio('excess', 'H8c')} points more often than normal size ({where('H8c')})"
+               + (": large displayed size goes with prices that move, as order-book imbalance predicts (H3a), "
+                  "whoever moves them." if sup["H8c"] else "."))
+    if len(DEC):
+        fav = DEC.set_index(["group", "fills"]).favoured
+        if fav.nunique() == 1:
+            v = fav.iloc[0]
+            why = {"full display": " (the upper bound of x is below x* everywhere: on real quotes hiding costs more in "
+                                   "fills and queue position than it would save against E4's penny-jumpers, even if "
+                                   "every extra step-ahead came from one)",
+                   "iceberg": " (the lower bound of x is above x* everywhere)"}.get(v, "")
+            txt.append(f"By the pre-registered decision rule the measurement favours {v} in every group under both "
+                       f"fill rules{why}.")
+        else:
+            txt.append("By the pre-registered decision rule, with the replay's central fill rules the measurement "
+                       "favours " + ", ".join(f"{fav[(p, 'central')]} ({p})" for p in PRESETS)
+                       + "; without crossing-quote fills, "
+                       + ", ".join(f"{fav[(p, 'no_cross_fills')]} ({p})" for p in PRESETS) + ".")
+    L += [" ".join(txt), ""]
+    summary["E5"] = {"tests": T.reset_index().to_dict("records"), "sim": SIM.to_dict("records"),
+                     "encounter": E.to_dict("records"), "decision": DEC.to_dict("records")}
+    return L
+
+
 def x_replay(X: pd.DataFrame, strat: str, RT: pd.DataFrame | None, label: str) -> tuple[list[str], dict]:
     """One exploratory replay (`strat` vs the one-way, fully displayed peg), by group, fill rules and order size."""
     L = [f"| Group | Fill rules | Orders | One-way, full display | {label} | {label} - one-way | TWAP (central) | "
@@ -313,8 +477,9 @@ def x_section(E1: pd.DataFrame | None, X1: pd.DataFrame | None, XR: pd.DataFrame
               "E4 found the iceberg (showing at most one median touch depth D, each fill topped up at the back of the "
               "queue) cheaper than full display even *without* predators. Whether that holds on real quotes was "
               "checked after E4 had been seen: the same strategy on the TAQ test days, showing at most the stock's own "
-              "training-period median touch depth (`run_replay.py xiceberg`). History cannot show anyone reacting to "
-              "the display, so the replay measures only what hiding size costs in fills and queue position.", ""]
+              "training-period median touch depth (`run_replay.py xiceberg`). The replay cannot show anyone reacting "
+              "to the strategy's display, so it measures only what hiding size costs in fills and queue position (E5 measures "
+              "how often other traders' large displays are stepped ahead of).", ""]
         if E4 is not None and "passive_iceberg" in set(E4.strategy_key):
             L += ["**Simulator, no predators** (E4's 200 evaluation seeds, paired):", "",
                   "| Preset | Full display | Iceberg | Iceberg - full display | Exact impact, full / iceberg | "
@@ -347,7 +512,7 @@ def x_section(E1: pd.DataFrame | None, X1: pd.DataFrame | None, XR: pd.DataFrame
                       + f"cost {says('central')} than full display under the central fill rules; without "
                       f"crossing-quote fills it cost {says('no_cross_fills')}. In the simulator its advantage without "
                       "predators came with lower exact impact (showing size raised the simulated prices paid), a "
-                      "channel the replay does not have: replayed quotes cannot react to our display, and our impact "
+                      "channel the replay does not have: replayed quotes cannot react to the strategy's display, and its impact "
                       "there comes from executed volume only.", ""]
         summary["exploratory_iceberg"] = xi
     return L
@@ -363,15 +528,15 @@ def correction_section(E1: pd.DataFrame | None, RT: pd.DataFrame | None, tdf: pd
     o1 = old[old.experiment == "E1"].set_index(["preset", "strategy_key"])["mean"]
     n1 = E1.groupby(["preset", "strategy_key"]).is_bps.mean()
     L = ["## Correction (2026-12-03): model version oel-2", "",
-         "The first published results (model oel-1) contained a bug in the execution strategies. In the simulator our "
+         "The first published results (model oel-1) contained a bug in the execution strategies. In the simulator the strategy's "
          "resting orders are part of the public book, and `passive_price` read that book: an order alone one tick "
          "inside the spread was itself the best bid, so its target moved one tick further and the passive strategy "
          "cancelled and re-posted at the same price every 2 seconds (783 orders in 30 minutes on one wide-preset "
          "training seed). The adaptive strategy also counted its own size as buying pressure. Fixed in oel-2: "
          "strategies read the book of everybody else (`ExecContext.view(levels, exclude_own=True)`); the adaptive "
          "thresholds were re-tuned on training seeds; V1, E1, E2 and E3 were re-run on the same seeds. The TAQ replay's "
-         "view never contained our virtual orders, so it was unaffected, except that its queue estimate had subtracted "
-         "our virtual shares from the displayed level (it could affect only the adaptive strategy with a finite queue "
+         "view never contained the strategy's virtual orders, so it was unaffected, except that its queue estimate had subtracted "
+         "its virtual shares from the displayed level (it could affect only the adaptive strategy with a finite queue "
          "limit; its replay thresholds were re-tuned, the same ones were selected, and the replay was re-run).", "",
          "**Why the passive results moved.** Each oel-1 re-post was priced from the book *without* the cancelled order, "
          "so the churn let the order follow falling prices as well as rising ones: an unintended two-way peg. The "
@@ -429,7 +594,191 @@ def correction_section(E1: pd.DataFrame | None, RT: pd.DataFrame | None, tdf: pd
     notice = ["> **Correction (2026-12-03, model oel-2).** The first published simulator results contained a bug: the "
               "strategies read their own resting orders as part of the market. Corrected, the simulated passive peg "
               "costs " + ", ".join(f"{f1(b)} bps in {pr} (was {f1(a)})" for pr, (a, b) in pa.items()) +
-              "; the TAQ replay results for passive pegging are unchanged. See [Correction](#correction-2026-12-03-model-version-oel-2).", ""]
+              "; that correction left the TAQ replay results for passive pegging unchanged (the size correction above "
+              "changed them). See [Correction](#correction-2026-12-03-model-version-oel-2).", ""]
+    return notice, L
+
+
+def _thresholds(c: dict) -> str:
+    def v(k):
+        x = float(c[k]) if str(c[k]) not in ("inf", "Infinity") else math.inf
+        if not math.isfinite(x):
+            return "off" if k == "imb_take" else "none"
+        return f"{x:g}"
+    return f"step {v('dt')} s, catch-up {v('catchup')}, imbalance take {v('imb_take')}, queue limit {v('max_queue')}"
+
+
+def sizes_section(RT: pd.DataFrame | None, tdf: pd.DataFrame | None, summary: dict) -> tuple[list[str], list[str]]:
+    """The NBBO size-unit correction of 2026-12-05: evidence, what it touched, the replay before and after.
+    Returns (notice for the top, full section)."""
+    ER = RES / "erratum"
+    if not (ER / "sizes_before_summary.json").exists() or RT is None:
+        return [], []
+    B = json.loads((ER / "sizes_before_summary.json").read_text(encoding="utf-8"))
+    brk = pd.read_csv(ER / "sizes_break.csv")
+    dep = pd.read_csv(ER / "sizes_depth.csv")
+    tg = pd.read_csv(ER / "sizes_targets.csv").set_index("group")
+    old = pd.read_csv(ER / "sizes_before.csv")
+    commit = str(json.loads((RES / "replay" / "test" / "manifest.json").read_text(encoding="utf-8"))["git_commit"])[:7]
+    pre, post = brk[brk.divisor == 1], brk[brk.divisor == 100]
+    dep["drop"] = 1 - dep.D_after / dep.D_before
+    hit = dep[dep["drop"] > 0]
+    err = tg.target_published / tg.target_corrected - 1
+    sim_err = tg.simulated_fresh_seeds / tg.target_corrected - 1
+
+    def rng(s, d=0):
+        return f"{f1(s.min(), d)}-{f1(s.max(), d)}" if s.min() != s.max() else f1(s.min(), d)
+
+    L = ["## Correction (2026-12-05): NBBO size units", "",
+         "From 2025-11-03 the NBBO sizes in the pulled TAQ data (`best_bidsizeshares`, `best_asksizeshares`, and the "
+         "trades' matched `nbbqty`, `nboqty`) are exactly 100 times their earlier scale, for every stock. That day "
+         "the consolidated feeds began publishing quote sizes in shares instead of round lots "
+         "([CTA round-lot FAQ](https://www.ctaplan.com/publicdocs/ctaplan/CTA_Round_Lot_Changes_FAQ.pdf)); the WRDS "
+         "share columns, round lots x 100 until then, appear to have been multiplied by 100 again. Trade sizes did "
+         "not change. Found on 2026-12-05, when E5's first run on the test days put every quote in the large class "
+         "(see the amendment to the E5 pre-registration); the sizes are now divided by 100 from 2025-11-03 where the "
+         "data are loaded (`src/optexec/data/clean.py`, evidence in `results/erratum/sizes_break.csv`):", "",
+         "| Days | Median stored best-bid size (median over stocks, shares) | Stored sizes that are multiples of 10,000 |",
+         "|---|---|---|",
+         f"| {pre.date.min()} .. {pre.date.max()} ({len(pre)} days) | {rng(pre.median_stored_bid_size)} | "
+         f"{pre.share_multiple_of_10000.min():.3%}-{pre.share_multiple_of_10000.max():.3%} |",
+         f"| {post.date.min()} .. {post.date.max()} ({len(post)} days) | {rng(post.median_stored_bid_size)} | "
+         f"{post.share_multiple_of_10000.min():.0%} |", "",
+         "**What it touched.**", "",
+         "- *The size a marketable order finds at the touch* (the main effect). In the replay a marketable order "
+         "takes the displayed size at the far side of the NBBO and walks the *modelled* levels beyond it only for the "
+         "rest. With the displayed size 100 times too large on every test day, almost any order filled at the best "
+         "quote; corrected, immediate orders, crossing schedule slices and end-of-horizon cleanups pay for the "
+         "modelled levels behind it. Strategies that sweep most rose most (table below).",
+         "- *The replay's passive fills.* A virtual order joining the best price queues behind the displayed size, "
+         "and a quote crossing its price fills it up to that quote's displayed size; both sizes were 100 times too "
+         "large on every test day, and on the validation days and the last 41 training days used to tune the "
+         "adaptive strategy's replay thresholds. Queue fills were nearly impossible and crossing quotes filled "
+         "whole orders at once (table below).",
+         f"- *Each stock's training-period median touch depth D* (41 of the 190 training days affected): "
+         f"{len(hit)} of {len(dep)} stocks' D fall, by {hit['drop'].min():.0%} to {hit['drop'].max():.0%} (median "
+         f"{hit['drop'].median():.0%}; the others stopped trading before November or their median did not move). D "
+         "sets the depth of each price level in the replay's own-impact model, the iceberg's display cap and E5's "
+         "size classes.",
+         "- *The simulator's depth targets* (group medians over training stock-days) were "
+         + ", ".join(f"{err[g]:.0%} too high ({g}: {f1(tg.target_published[g], 0)} instead of "
+                     f"{f1(tg.target_corrected[g], 0)} shares)" for g in PRESETS)
+         + "; the presets simulate " + ", ".join(f"{sim_err[g]:+.0%}" for g in PRESETS)
+         + " against the corrected targets. The simulator was **not** recalibrated: these errors are well inside the "
+         "liquidity range E3 tests (limit-order rate x 0.5 and x 2), so V1 and E1-E4 stand as published (listed "
+         "under *Deviations*).",
+         "- *Not touched:* prices, spreads, volatility, volume, trade sizes and signs, response functions and the "
+         "imbalance ratio behind H3a: every per-stock-day statistic other than the two depth columns is identical "
+         "before and after.", "",
+         f"**What was re-run.** The whole replay, on the same days with otherwise unchanged code (commit {commit}): "
+         "the adaptive strategy's replay thresholds were re-tuned by the same procedure on the same days, then the "
+         "test-day replay, the sensitivity runs and the two exploratory replays. The first results are superseded "
+         "and stay in the git history (commit 9c3a01a; summaries in `results/erratum/sizes_before*`).", ""]
+    tun = json.loads((RES / "tuning" / "adaptive_replay.json").read_text(encoding="utf-8"))["selected"]
+    L += ["| Group | Adaptive replay thresholds before | After |", "|---|---|---|"]
+    L += [f"| {g} | {_thresholds(B['adaptive_replay_selected'][g])} | {_thresholds(tun[g])} |" for g in PRESETS]
+    L.append("")
+    # replay means before and after
+    c = RT[RT.variant == "central"]
+    new = c[c.adv_frac <= 0.10].groupby(["group", "strategy_key"]).is_bps.mean()
+    o = old[(old.experiment == "replay_test") & (old.orders == "small") & (old.variant == "central")]
+    o = o.set_index(["group", "strategy_key"]).is_bps
+    strats = new.groupby(level=1).mean().sort_values().index.tolist()
+    L += ["**TAQ replay means before and after** (central model, orders up to 10% of daily volume, bps):", "",
+          "| Strategy | " + " | ".join(f"{g} before | {g} after" for g in PRESETS) + " |", "|---|" + "---:|" * 6]
+    for s in strats:
+        L.append(f"| {NAMES.get(s, s)} | " + " | ".join(f"{f1(o.get((g, s)))} | {f1(new.get((g, s)))}" for g in PRESETS)
+                 + " |")
+    L.append("")
+    # check on the last training days before the change (sizes never affected)
+    pf = ER / "sizes_prebreak.csv"
+    prebreak = None
+    if pf.exists():
+        pb = pd.read_csv(pf, dtype={"first_day": str, "last_day": str})
+        d0, d1 = (f"{x[:4]}-{x[4:6]}-{x[6:]}" for x in (pb.first_day.iloc[0], pb.last_day.iloc[0]))
+        pbi = pb.set_index(["group", "strategy_key"])
+        ndays = int(json.loads((ER / "prebreak" / "manifest.json").read_text(encoding="utf-8"))["n_days"])
+        ss = ["immediate", "passive", "twap"]
+        newmed = c[c.adv_frac <= 0.10].groupby(["group", "strategy_key"]).is_bps.median()
+        pubmed = {g: B.get("replay_up_to_10pct_adv", {}).get(g, {}).get("medians", {}) for g in PRESETS}
+        L += [f"**Check on days the error never touched.** The same replay of three strategies on the last {ndays} "
+              f"training days before the change ({d0} .. {d1}; central model, all three starts, orders up to 10% of "
+              "daily volume; `scripts/erratum_sizes.py prebreak`), against the test days, mean / median bps:", "",
+              "| Group | Days | " + " | ".join(NAMES[s] for s in ss) + " |", "|---|---|" + "---|" * len(ss)]
+        rank = {"pre": {}, "new": {}, "pub": {}}
+        for g in PRESETS:
+            L.append(f"| {g} | {ndays} training days before the change | " + " | ".join(
+                f"{f1(pbi.loc[(g, s), 'mean'])} / {f1(pbi.loc[(g, s), 'median'])}" for s in ss) + " |")
+            L.append(f"| {g} | test days, corrected | " + " | ".join(
+                f"{f1(new.get((g, s)))} / {f1(newmed.get((g, s)))}" for s in ss) + " |")
+            L.append(f"| {g} | test days, first published | " + " | ".join(
+                f"{f1(o.get((g, s)))} / {f1(pubmed[g].get(s))}" for s in ss) + " |")
+            rank["pre"][g] = sorted(ss, key=lambda s: pbi.loc[(g, s), "mean"])
+            rank["new"][g] = sorted(ss, key=lambda s: new.get((g, s)))
+            rank["pub"][g] = sorted(ss, key=lambda s: o.get((g, s)))
+        same_new = [g for g in PRESETS if rank["pre"][g] == rank["new"][g]]
+        same_pub = [g for g in PRESETS if rank["pre"][g] == rank["pub"][g]]
+        L += ["", f"By mean, the three strategies rank on those days as in the corrected test-day replay in "
+              f"{len(same_new)} of 3 groups and as in the first published one in {len(same_pub)}.", ""]
+        prebreak = {"days": [d0, d1], "n_days": ndays, "same_rank_as_corrected": same_new,
+                    "same_rank_as_published": same_pub}
+    # passive fills by kind
+    kinds = ["fills_queue", "fills_through", "fills_cross"]
+    L += ["**Where the passive peg's fills came from** (central model, all orders; shares filled passively from the "
+          "queue / by trade-throughs / by crossing quotes, and shares filled passively per order):", "",
+          "| Group | Before | After |", "|---|---|---|"]
+    fills = {}
+    for g in PRESETS:
+        ob = old[(old.experiment == "replay_test") & (old.orders == "all") & (old.variant == "central")
+                 & (old.group == g) & (old.strategy_key == "passive")].iloc[0]
+        nb = c[(c.group == g) & (c.strategy_key == "passive")]
+        a = np.array([ob[k] for k in kinds], dtype=float)
+        b = nb[kinds].sum().to_numpy(dtype=float)
+        fills[g] = {"before": dict(zip(kinds, (a / ob.n).round(3))), "after": dict(zip(kinds, (b / len(nb)).round(3)))}
+        L.append(f"| {g} | {' / '.join(f'{x:.0%}' for x in a / a.sum())}; {f1(a.sum() / ob.n)} per order | "
+                 f"{' / '.join(f'{x:.0%}' for x in b / b.sum())}; {f1(b.sum() / len(nb))} per order |")
+    L.append("")
+    # pre-registered hypotheses that read the replay, and any verdict that changed
+    oh = pd.DataFrame(B["hypotheses"]).set_index("id")
+    if tdf is not None:
+        rows = [r for r in tdf.itertuples() if r.id in oh.index and (r.id.startswith("H3b-replay")
+                                                                      or oh.loc[r.id, "verdict"] != r.verdict)]
+        L += ["**Pre-registered hypotheses that use the replay** (and any other whose verdict changed through the "
+              "Holm correction):", "",
+              "| ID | Mean diff before | Verdict before | Mean diff after | Verdict after |", "|---|---:|---|---:|---|"]
+        L += [f"| {r.id} | {f1(oh.loc[r.id, 'mean_diff'], 2)} | {oh.loc[r.id, 'verdict']} | {f1(r.mean_diff, 2)} | "
+              f"{r.verdict} |" for r in rows]
+        L.append("")
+    if "H5b" in summary:
+        L += ["**H5b** (Kendall tau between the simulator's and the replay's ranking of classical strategies): "
+              + ", ".join(f"{g} {B['H5b'][g]:.2f} before, {summary['H5b'][g]:.2f} after" for g in PRESETS) + ".", ""]
+    # exploratory replays
+    rows = []
+    for key, lab, s in (("exploratory_iceberg", "Iceberg - full display", "passive_iceberg"),
+                        ("exploratory_two_way_peg", "Two-way - one-way peg", "passive_2way")):
+        for var in ("central", "no_cross_fills"):
+            cells = []
+            for g in PRESETS:
+                k = f"replay_{g}_{var}_small"
+                b0, b1 = B.get(key, {}).get(k), summary.get(key, {}).get(k)
+                cells.append(f"{f1(b0['diff']['mean_diff']) if b0 else 'n/a'} / "
+                             f"{f1(b1['diff']['mean_diff']) if b1 else 'n/a'}")
+            rows.append(f"| {lab} | {'central' if var == 'central' else 'no crossing-quote fills'} | "
+                        + " | ".join(cells) + " |")
+    L += ["**Exploratory replays before / after** (orders up to 10% of daily volume, bps):", "",
+          "| Comparison | Fill rules | tick | medium | wide |", "|---|---|---|---|---|", *rows, ""]
+    summary["correction_sizes"] = {
+        "replay_means_small_central": {"before": {f"{g}/{s}": o.get((g, s)) for g in PRESETS for s in strats},
+                                       "after": {f"{g}/{s}": new.get((g, s)) for g in PRESETS for s in strats}},
+        "passive_fills_per_order": fills, "depth_targets": tg.round(3).to_dict("index"),
+        "thresholds": {"before": B["adaptive_replay_selected"], "after": tun}, "prebreak_check": prebreak}
+    pas = {g: (o.get((g, "passive")), new.get((g, "passive"))) for g in PRESETS}
+    notice = ["> **Correction (2026-12-05): NBBO size units.** From 2025-11-03 the TAQ quote sizes used here were 100 "
+              "times too large (the consolidated feeds switched from round lots to shares that day). The TAQ replay "
+              "was re-run with corrected sizes: for orders up to 10% of daily volume the passive peg costs "
+              + ", ".join(f"{f1(b)} bps in {g} (was {f1(a)})" for g, (a, b) in pas.items())
+              + ". The simulator results are unchanged. See "
+              "[Correction](#correction-2026-12-05-nbbo-size-units).", ""]
     return notice, L
 
 
@@ -695,22 +1044,39 @@ def main() -> None:
             out.append("")
         # robust view: orders up to 10% of daily volume (above that the modelled hidden book dominates the cost)
         small = c[c.adv_frac <= 0.10]
+        left = 1 - small[small.strategy_key == "passive"].groupby("group").completion_before_cleanup.mean()
         out += ["### Orders up to 10% of daily volume", "",
                 f"{len(small) / len(c):.0%} of replayed orders. Above 10% of a day's volume, immediate and end-of-horizon "
-                "sweeps walk deep into the *modelled* hidden book, so those costs mostly reflect that assumption.", "",
-                "| Group | Best by mean (bps) | TWAP | Passive | Immediate | IS | Best RL / DP |", "|---|---|---:|---:|---:|---:|---|"]
+                "sweeps walk deep into the *modelled* hidden book, so those costs mostly reflect that assumption. "
+                "Below 10% the same applies to any leftover larger than the displayed touch: the passive peg leaves "
+                + " / ".join(f"{left[g]:.0%}" for g in PRESETS) + " of these orders' shares (tick / medium / wide) "
+                "for the cleanup at the end of the horizon, and those sweeps pull its mean far above its median.", "",
+                "| Group | Best by mean (bps) | Best by median (bps) | TWAP, mean / median | Passive, mean / median | "
+                "Immediate | IS | Best RL / DP |", "|---|---|---|---|---|---:|---:|---|"]
         headline_rep = {}
         for grp in PRESETS:
             g = small[small.group == grp]
             mm = g.groupby("strategy_key").is_bps.mean()
             md = g.groupby("strategy_key").is_bps.median()
-            best = mm.idxmin()
+            best, bmed = mm.idxmin(), md.idxmin()
             brl = mm.reindex(LEARNED).idxmin()
-            out.append(f"| {grp} | {NAMES[best]} {mm[best]:.1f} (median {md[best]:.1f}) | {mm['twap']:.1f} | "
-                       f"{mm['passive']:.1f} | {mm['immediate']:.1f} | {mm['is']:.1f} | {NAMES[brl]} {mm[brl]:.1f} |")
+            out.append(f"| {grp} | {NAMES[best]} {mm[best]:.1f} (median {md[best]:.1f}) | {NAMES[bmed]} {md[bmed]:.1f} | "
+                       f"{mm['twap']:.1f} / {md['twap']:.1f} | {mm['passive']:.1f} / {md['passive']:.1f} | "
+                       f"{mm['immediate']:.1f} | {mm['is']:.1f} | {NAMES[brl]} {mm[brl]:.1f} |")
             headline_rep[grp] = {"n_orders": int(len(g) / g.strategy_key.nunique()), "means": mm.round(4).to_dict(),
-                                 "medians": md.round(2).to_dict(), "best": best}
+                                 "medians": md.round(2).to_dict(), "best": best, "best_median": bmed,
+                                 "passive_unfinished": round(float(left[grp]), 4)}
         out.append("")
+        bm = {}
+        for grp, h in headline_rep.items():
+            bm.setdefault(h["best_median"], []).append(grp)
+        bmean = {}
+        for grp, h in headline_rep.items():
+            bmean.setdefault(h["best"], []).append(grp)
+        def who(d):
+            return _and([f"{NAMES[s]} in {'every group' if len(gs) == len(PRESETS) else _and(gs)}"
+                         for s, gs in d.items()])
+        out += [f"Cheapest by median: {who(bm)}; by mean: {who(bmean)}.", ""]
         summary["replay_up_to_10pct_adv"] = headline_rep
         # cost by order size relative to ADV
         c["adv_bucket"] = pd.cut(c.adv_frac, [0, 0.01, 0.03, 0.1, 10], labels=["<1%", "1-3%", "3-10%", ">10%"])
@@ -733,24 +1099,39 @@ def main() -> None:
                     out.append(f"| {v} | " + " | ".join(f1(mm.get(s, np.nan)) for s in ss) + " |")
                 out.append("")
             out += ["*central*: square-root impact (Y = 0.5) and all fill rules; *kyle*: linear impact with the stock's "
-                    "Kyle lambda; *no_impact*: our orders do not move later prices; *no_cross_fills*: an opposite quote "
-                    "at or through our price does not fill a resting order (only prints do).", ""]
+                    "Kyle lambda; *no_impact*: the strategy's orders do not move later prices; *no_cross_fills*: an opposite quote "
+                    "at or through the order's price does not fill a resting order (only prints do).", ""]
             summary["replay_sensitivity"] = sens
     if E1 is not None:
         summary["sim_base"] = {pr: {r.strategy: {"mean": r.mean, "lo": r.lo, "hi": r.hi, "median": r.median, "sd": r.sd}
                                     for r in e1_tabs[pr].itertuples()} for pr in PRESETS}
     if E4 is not None:
         out += e4_section(E4, summary)
+    out += e5_section(summary)
     if X1 is not None or XR is not None or XI is not None:
         out += x_section(E1, X1, XR, RT, summary, E4=E4, XI=XI)
+    notice_s, corr_s = sizes_section(RT, tdf_main, summary)
     notice, corr = correction_section(E1, RT, tdf_main, summary)
-    out[notice_at:notice_at] = notice
-    out += corr
+    out[notice_at:notice_at] = notice_s + notice
+    out += corr_s + corr
     off = []
     for pr in PRESETS:
         f = RES / "tuning" / f"adaptive_{pr}.json"
         if f.exists() and str(json.loads(f.read_text(encoding="utf-8"))["selected"].get("imb_take")) in ("inf", "Infinity"):
             off.append(pr)
+    size_dev = []
+    if (RES / "erratum" / "sizes_targets.csv").exists():
+        t = pd.read_csv(RES / "erratum" / "sizes_targets.csv").set_index("group")
+        e = t.target_published / t.target_corrected - 1
+        size_dev = ["- **Replay re-run after the size correction:** the replay (threshold tuning, test days, "
+                    "sensitivity and both exploratory replays) was run a second time on the same days after the NBBO "
+                    "size units were corrected (*Correction (2026-12-05)*); the first results are superseded and kept "
+                    "in the git history (commit 9c3a01a).",
+                    "- **Simulator not recalibrated after the size correction:** its depth targets were too high by "
+                    + ", ".join(f"{e[g]:.0%} ({g})" for g in PRESETS) + "; V1 and E1-E4 were not re-run.",
+                    "- **E5's first run on the test days** stopped with an error before any comparison was computed "
+                    "(every event fell in the large class because of the size error); after the correction and an "
+                    "amendment to the E5 pre-registration, the test days were extracted again from scratch."]
     out += ["## Deviations from the pre-registration", "",
             "- **H2a** did not name a strategy; it was tested on TWAP (the default schedule) and every strategy is shown in E2.",
             *([f"- **Adaptive tuning** selected `imb_take = inf` (imbalance rule switched off) for "
@@ -765,6 +1146,7 @@ def main() -> None:
             "at d6c309b whose only changes afterwards were these outputs, byte-identical to the committed files "
             "(checked before the worktree was deleted); and E4, run later from the clean commit db89554, "
             "reproduces E1 exactly for every strategy the two share (seeds 1-200, all three presets).",
+            *size_dev,
             "- **Replay tuning** of the adaptive thresholds used 20 randomly drawn training days and 20 validation days "
             "(11:30 start) rather than every day, to keep the grid search tractable.",
             "- **Learned policies in the replay** come from the simulator preset of each stock's spread group (no "

@@ -82,6 +82,11 @@ export async function mount(panel, app) {
         return `${esc(p.label)}: ${esc(stratLabel(g.best))}, ${fmt((g.means || {})[g.best], 1)} bps (n = ${fmtInt(g.n_orders)})`;
       });
       if (parts.length) repHTML += `<p class="oel-caption">Orders up to 10% of daily volume, lowest mean shortfall — ${parts.join('; ')}.</p>`;
+      const med = PRESETS.filter((p) => R10[p.key] && R10[p.key].best_median).map((p) => {
+        const g = R10[p.key];
+        return `${esc(p.label)}: ${esc(stratLabel(g.best_median))}, ${fmt((g.medians || {})[g.best_median], 1)} bps`;
+      });
+      if (med.length) repHTML += `<p class="oel-caption">Lowest median shortfall — ${med.join('; ')}. Means and medians differ because a strategy that leaves part of the order to the end sweeps it through the replay's modelled depth beyond the quoted size.</p>`;
     }
     const H5 = repHead && repHead.H5b;
     if (H5 && typeof H5 === 'object') {

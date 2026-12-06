@@ -14,7 +14,7 @@
   },
   "code": {
     "language": "python",
-    "commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
+    "commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
     "dirty": true,
     "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
     "entry_point": "scripts/run_replay.py",
@@ -41,15 +41,15 @@
   ],
   "results": {
     "metrics": {
-      "mean_is_bps": 100.85314700060593,
-      "mean_spread_bps": 52.92194782338501,
-      "mean_drift_bps": 40.716616737639896,
+      "mean_is_bps": 171.0622590701307,
+      "mean_spread_bps": 120.43753828422238,
+      "mean_drift_bps": 43.410138346327315,
       "mean_fees_bps": 7.214582439581,
       "mean_maker_share": 0.0,
       "mean_passive_fill_rate": NaN,
       "mean_completion_before_cleanup": 1.0,
       "mean_markout_passive_60s_bps": NaN,
-      "sd_is_bps": 174.9038674640341,
+      "sd_is_bps": 365.16700591760485,
       "n_runs": 2967.0
     }
   },
@@ -63,6 +63,6 @@
       "2026-11-25"
     ]
   },
-  "started_at": "2026-12-05T14:01:05Z",
-  "finished_at": "2026-12-05T14:01:06Z"
+  "started_at": "2026-12-06T05:50:56Z",
+  "finished_at": "2026-12-06T05:50:56Z"
 }

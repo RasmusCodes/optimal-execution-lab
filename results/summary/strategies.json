@@ -2,7 +2,7 @@
  "schema": "optexec.strategy-summary/1",
  "package_version": "0.2.0",
  "model_version": "oel-2",
- "generated_at": "2026-12-05T13:57:38+00:00",
+ "generated_at": "2026-12-06T05:50:05+00:00",
  "rows": [
   {
    "experiment": "V1",
@@ -26,7 +26,7 @@
    "sd_is_bps": 58.55555907407289,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -50,7 +50,7 @@
    "sd_is_bps": 59.13140942448747,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -74,7 +74,7 @@
    "sd_is_bps": 59.13140942448747,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -98,7 +98,7 @@
    "sd_is_bps": 100.13994404212575,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -122,7 +122,7 @@
    "sd_is_bps": 23.936786495611273,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -146,7 +146,7 @@
    "sd_is_bps": 90.56639130759451,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -170,7 +170,7 @@
    "sd_is_bps": 68.18643673361223,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -194,7 +194,7 @@
    "sd_is_bps": 90.88600404091564,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -218,7 +218,7 @@
    "sd_is_bps": 92.87942282222103,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -242,7 +242,7 @@
    "sd_is_bps": 68.76757026982725,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -266,7 +266,7 @@
    "sd_is_bps": 51.499899611253895,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -290,7 +290,7 @@
    "sd_is_bps": 67.91634428481464,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -314,7 +314,7 @@
    "sd_is_bps": 43.26555579707029,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -338,7 +338,7 @@
    "sd_is_bps": 48.103254273884566,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -362,7 +362,7 @@
    "sd_is_bps": 48.103254273884566,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -386,7 +386,7 @@
    "sd_is_bps": 61.6572447265461,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -410,7 +410,7 @@
    "sd_is_bps": 11.235035289735483,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -434,7 +434,7 @@
    "sd_is_bps": 54.09245707532464,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -458,7 +458,7 @@
    "sd_is_bps": 37.67301902230953,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -482,7 +482,7 @@
    "sd_is_bps": 52.57603855424502,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -506,7 +506,7 @@
    "sd_is_bps": 59.00526208033057,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -530,7 +530,7 @@
    "sd_is_bps": 49.84951600164296,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -554,7 +554,7 @@
    "sd_is_bps": 41.19835074602836,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -578,7 +578,7 @@
    "sd_is_bps": 47.900718386502646,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -602,7 +602,7 @@
    "sd_is_bps": 62.358054455377875,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -626,7 +626,7 @@
    "sd_is_bps": 63.39779077885077,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -650,7 +650,7 @@
    "sd_is_bps": 63.39779077885077,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -674,7 +674,7 @@
    "sd_is_bps": 99.71159280029075,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -698,7 +698,7 @@
    "sd_is_bps": 19.76519146928979,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -722,7 +722,7 @@
    "sd_is_bps": 87.32557657771356,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -746,7 +746,7 @@
    "sd_is_bps": 52.49989947361613,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -770,7 +770,7 @@
    "sd_is_bps": 84.42609206557279,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -794,7 +794,7 @@
    "sd_is_bps": 86.35955197615789,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -818,7 +818,7 @@
    "sd_is_bps": 71.0932857818846,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -842,7 +842,7 @@
    "sd_is_bps": 55.39215490034573,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "V1",
@@ -866,7 +866,7 @@
    "sd_is_bps": 69.68409334312518,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -890,7 +890,7 @@
    "sd_is_bps": 56.31792370538253,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -914,7 +914,7 @@
    "sd_is_bps": 57.199084681945905,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -938,7 +938,7 @@
    "sd_is_bps": 57.199084681945905,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -962,7 +962,7 @@
    "sd_is_bps": 95.23039384456378,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -986,7 +986,7 @@
    "sd_is_bps": 23.65876492535751,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1010,7 +1010,7 @@
    "sd_is_bps": 85.13765113831803,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1034,7 +1034,7 @@
    "sd_is_bps": 67.00050808922144,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1058,7 +1058,7 @@
    "sd_is_bps": 85.00881944641482,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1082,7 +1082,7 @@
    "sd_is_bps": 87.94177466575664,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1106,7 +1106,7 @@
    "sd_is_bps": 65.74141929956083,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1130,7 +1130,7 @@
    "sd_is_bps": 49.86104132638223,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1154,7 +1154,7 @@
    "sd_is_bps": 64.82562319981744,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1178,7 +1178,7 @@
    "sd_is_bps": 40.702025507972806,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1202,7 +1202,7 @@
    "sd_is_bps": 43.57996263195369,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1226,7 +1226,7 @@
    "sd_is_bps": 43.57996263195369,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1250,7 +1250,7 @@
    "sd_is_bps": 56.7201142584102,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1274,7 +1274,7 @@
    "sd_is_bps": 12.02267934134834,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1298,7 +1298,7 @@
    "sd_is_bps": 50.96857460924014,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1322,7 +1322,7 @@
    "sd_is_bps": 24.27822712273741,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1346,7 +1346,7 @@
    "sd_is_bps": 51.49790705621155,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1370,7 +1370,7 @@
    "sd_is_bps": 53.003390852739514,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1394,7 +1394,7 @@
    "sd_is_bps": 46.75146449453099,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1418,7 +1418,7 @@
    "sd_is_bps": 38.0703631555976,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1442,7 +1442,7 @@
    "sd_is_bps": 45.18534118631129,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1466,7 +1466,7 @@
    "sd_is_bps": 58.09365825519123,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1490,7 +1490,7 @@
    "sd_is_bps": 58.4847700300684,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1514,7 +1514,7 @@
    "sd_is_bps": 58.4847700300684,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1538,7 +1538,7 @@
    "sd_is_bps": 91.32289282476601,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1562,7 +1562,7 @@
    "sd_is_bps": 20.886433994381974,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1586,7 +1586,7 @@
    "sd_is_bps": 79.41870223046067,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1610,7 +1610,7 @@
    "sd_is_bps": 50.808934107236155,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1634,7 +1634,7 @@
    "sd_is_bps": 78.11233626556394,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1658,7 +1658,7 @@
    "sd_is_bps": 78.44944789278523,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1682,7 +1682,7 @@
    "sd_is_bps": 65.34218483007771,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1706,7 +1706,7 @@
    "sd_is_bps": 51.391402443195574,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E1",
@@ -1730,7 +1730,7 @@
    "sd_is_bps": 63.72760341802054,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -1760,7 +1760,7 @@
    "sd_is_bps": 97.194427758254,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -1790,7 +1790,7 @@
    "sd_is_bps": 79.40434205995221,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -1820,7 +1820,7 @@
    "sd_is_bps": 80.92017922104364,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -1850,7 +1850,7 @@
    "sd_is_bps": 100.24425095781106,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -1880,7 +1880,7 @@
    "sd_is_bps": 96.22535810122896,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -1910,7 +1910,7 @@
    "sd_is_bps": 147.22214979134785,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -1940,7 +1940,7 @@
    "sd_is_bps": 135.27166038248075,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -1970,7 +1970,7 @@
    "sd_is_bps": 81.444692601054,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -2000,7 +2000,7 @@
    "sd_is_bps": 149.34651365994682,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -2030,7 +2030,7 @@
    "sd_is_bps": 149.0716357334356,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -2060,7 +2060,7 @@
    "sd_is_bps": 130.68163001505576,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -2090,7 +2090,7 @@
    "sd_is_bps": 109.54659509255129,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -2120,7 +2120,7 @@
    "sd_is_bps": 114.44488448884702,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -2150,7 +2150,7 @@
    "sd_is_bps": 134.05218730694102,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E2",
@@ -2180,7 +2180,7 @@
    "sd_is_bps": 116.01560683020287,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2213,7 +2213,7 @@
    "sd_is_bps": 64.7886298268049,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2246,7 +2246,7 @@
    "sd_is_bps": 64.66337241617143,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2279,7 +2279,7 @@
    "sd_is_bps": 64.66337241617143,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2312,7 +2312,7 @@
    "sd_is_bps": 101.9130074130403,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2345,7 +2345,7 @@
    "sd_is_bps": 28.31981214339617,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2378,7 +2378,7 @@
    "sd_is_bps": 90.0229961382231,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2411,7 +2411,7 @@
    "sd_is_bps": 67.17997738578926,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2444,7 +2444,7 @@
    "sd_is_bps": 92.25298247757455,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2477,7 +2477,7 @@
    "sd_is_bps": 96.67181011024968,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2510,7 +2510,7 @@
    "sd_is_bps": 73.42143163786211,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2543,7 +2543,7 @@
    "sd_is_bps": 58.19171901977035,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2576,7 +2576,7 @@
    "sd_is_bps": 72.40779607527499,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2609,7 +2609,7 @@
    "sd_is_bps": 45.98713892427055,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2642,7 +2642,7 @@
    "sd_is_bps": 48.884567561575736,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2675,7 +2675,7 @@
    "sd_is_bps": 48.884567561575736,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2708,7 +2708,7 @@
    "sd_is_bps": 60.950082612390965,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2741,7 +2741,7 @@
    "sd_is_bps": 15.071924966152755,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2774,7 +2774,7 @@
    "sd_is_bps": 53.36826437019889,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2807,7 +2807,7 @@
    "sd_is_bps": 25.576564586861284,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2840,7 +2840,7 @@
    "sd_is_bps": 56.99877848413306,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2873,7 +2873,7 @@
    "sd_is_bps": 57.86110855498258,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2906,7 +2906,7 @@
    "sd_is_bps": 52.56330224424409,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2939,7 +2939,7 @@
    "sd_is_bps": 42.92931343163735,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -2972,7 +2972,7 @@
    "sd_is_bps": 50.27614963065308,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -3005,7 +3005,7 @@
    "sd_is_bps": 63.85110255575961,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -3038,7 +3038,7 @@
    "sd_is_bps": 64.31454117501342,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -3071,7 +3071,7 @@
    "sd_is_bps": 64.31454117501342,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -3104,7 +3104,7 @@
    "sd_is_bps": 99.82968492879998,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -3137,7 +3137,7 @@
    "sd_is_bps": 24.12652856242249,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -3170,7 +3170,7 @@
    "sd_is_bps": 81.39430746502447,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -3203,7 +3203,7 @@
    "sd_is_bps": 53.261879138509535,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -3236,7 +3236,7 @@
    "sd_is_bps": 82.355390402988,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -3269,7 +3269,7 @@
    "sd_is_bps": 83.85438171903296,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -3302,7 +3302,7 @@
    "sd_is_bps": 70.89332592914157,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -3335,7 +3335,7 @@
    "sd_is_bps": 56.652248344984706,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E3",
@@ -3368,7 +3368,7 @@
    "sd_is_bps": 69.68666168488329,
    "model_version": "oel-2",
    "git_commit": "d6c309bc12b9df1714085c10042dd1f852236106-dirty",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -3392,7 +3392,7 @@
    "sd_is_bps": 24.701802734804428,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -3416,7 +3416,7 @@
    "sd_is_bps": 80.24382150060696,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -3440,7 +3440,7 @@
    "sd_is_bps": 64.72611341847829,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -3464,7 +3464,7 @@
    "sd_is_bps": 84.90784616534489,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -3488,7 +3488,7 @@
    "sd_is_bps": 80.63256329434397,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -3512,7 +3512,7 @@
    "sd_is_bps": 81.61389371474695,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -3536,7 +3536,7 @@
    "sd_is_bps": 62.6854804242933,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -3560,7 +3560,7 @@
    "sd_is_bps": 46.633710761893774,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -3584,7 +3584,7 @@
    "sd_is_bps": 25.022607267414514,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 0.9969
   },
   {
@@ -3609,7 +3609,7 @@
    "sd_is_bps": 76.14541869478292,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 12.7014
   },
   {
@@ -3634,7 +3634,7 @@
    "sd_is_bps": 61.08147225125739,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 0.7966500000000001
   },
   {
@@ -3659,7 +3659,7 @@
    "sd_is_bps": 84.18318574851999,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 4.33865
   },
   {
@@ -3684,7 +3684,7 @@
    "sd_is_bps": 80.92609878684966,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -0.33775
   },
   {
@@ -3709,7 +3709,7 @@
    "sd_is_bps": 80.86683215564719,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 7.159300000000001
   },
   {
@@ -3734,7 +3734,7 @@
    "sd_is_bps": 64.25734018597039,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 7.834615
   },
   {
@@ -3759,7 +3759,7 @@
    "sd_is_bps": 46.9467246047416,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 1.12995
   },
   {
@@ -3784,7 +3784,7 @@
    "sd_is_bps": 24.395730602545314,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -101.97111000000001
   },
   {
@@ -3809,7 +3809,7 @@
    "sd_is_bps": 69.14665326730612,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -115.53034
   },
   {
@@ -3834,7 +3834,7 @@
    "sd_is_bps": 91.2189231723685,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -25.97199000000001
   },
   {
@@ -3859,7 +3859,7 @@
    "sd_is_bps": 95.10216944282726,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -21.429679999999998
   },
   {
@@ -3884,7 +3884,7 @@
    "sd_is_bps": 75.04279535967208,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -87.58806
   },
   {
@@ -3909,7 +3909,7 @@
    "sd_is_bps": 87.11129651169666,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -70.83591000000003
   },
   {
@@ -3934,7 +3934,7 @@
    "sd_is_bps": 86.01162760501843,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -65.81372000000002
   },
   {
@@ -3959,7 +3959,7 @@
    "sd_is_bps": 48.89311917739618,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -92.89028
   },
   {
@@ -3984,7 +3984,7 @@
    "sd_is_bps": 27.915270192912047,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -171.82849000000002
   },
   {
@@ -4009,7 +4009,7 @@
    "sd_is_bps": 66.64804012523722,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -198.47773499999997
   },
   {
@@ -4034,7 +4034,7 @@
    "sd_is_bps": 112.49952113438236,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 6.3233349999999975
   },
   {
@@ -4059,7 +4059,7 @@
    "sd_is_bps": 110.691559247065,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -22.262409999999985
   },
   {
@@ -4084,7 +4084,7 @@
    "sd_is_bps": 80.62750540549929,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -189.79983500000003
   },
   {
@@ -4109,7 +4109,7 @@
    "sd_is_bps": 87.60879850810933,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -104.71788499999998
   },
   {
@@ -4134,7 +4134,7 @@
    "sd_is_bps": 89.63345710111223,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -128.42072
   },
   {
@@ -4159,7 +4159,7 @@
    "sd_is_bps": 52.42204758392105,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -146.50488
   },
   {
@@ -4184,7 +4184,7 @@
    "sd_is_bps": 12.546943327459045,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -4208,7 +4208,7 @@
    "sd_is_bps": 51.35564952358039,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -4232,7 +4232,7 @@
    "sd_is_bps": 24.961065152292473,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -4256,7 +4256,7 @@
    "sd_is_bps": 26.620645747731928,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -4280,7 +4280,7 @@
    "sd_is_bps": 28.249691140474024,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -4304,7 +4304,7 @@
    "sd_is_bps": 54.400112280037675,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -4328,7 +4328,7 @@
    "sd_is_bps": 48.77113803925992,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -4352,7 +4352,7 @@
    "sd_is_bps": 39.548678662909666,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -4376,7 +4376,7 @@
    "sd_is_bps": 12.611306582782316,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -2.1546000000000003
   },
   {
@@ -4401,7 +4401,7 @@
    "sd_is_bps": 51.25834056609127,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -1.2613249999999996
   },
   {
@@ -4426,7 +4426,7 @@
    "sd_is_bps": 28.31243232507662,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -2.1906
   },
   {
@@ -4451,7 +4451,7 @@
    "sd_is_bps": 26.689963546919916,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -2.21625
   },
   {
@@ -4476,7 +4476,7 @@
    "sd_is_bps": 28.40852090903669,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -1.4423750000000002
   },
   {
@@ -4501,7 +4501,7 @@
    "sd_is_bps": 54.195517252805644,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -1.157125
   },
   {
@@ -4526,7 +4526,7 @@
    "sd_is_bps": 49.250043426984504,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -1.0837249999999998
   },
   {
@@ -4551,7 +4551,7 @@
    "sd_is_bps": 39.88418445099871,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -2.51445
   },
   {
@@ -4576,7 +4576,7 @@
    "sd_is_bps": 13.794194729763204,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -100.72549999999997
   },
   {
@@ -4601,7 +4601,7 @@
    "sd_is_bps": 62.94442694393404,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -90.41302999999995
   },
   {
@@ -4626,7 +4626,7 @@
    "sd_is_bps": 44.98402041699523,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -104.01051499999994
   },
   {
@@ -4651,7 +4651,7 @@
    "sd_is_bps": 49.0612098360944,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -112.14572999999994
   },
   {
@@ -4676,7 +4676,7 @@
    "sd_is_bps": 34.519241238160824,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -99.677905
   },
   {
@@ -4701,7 +4701,7 @@
    "sd_is_bps": 60.03618050527869,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -91.09666999999996
   },
   {
@@ -4726,7 +4726,7 @@
    "sd_is_bps": 58.820119366507946,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -84.56502499999995
   },
   {
@@ -4751,7 +4751,7 @@
    "sd_is_bps": 44.070964346728324,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -111.18754499999999
   },
   {
@@ -4776,7 +4776,7 @@
    "sd_is_bps": 13.335708230486755,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -194.03419499999995
   },
   {
@@ -4801,7 +4801,7 @@
    "sd_is_bps": 61.77780025509742,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -212.26416499999993
   },
   {
@@ -4826,7 +4826,7 @@
    "sd_is_bps": 76.90649875971667,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -182.14826999999983
   },
   {
@@ -4851,7 +4851,7 @@
    "sd_is_bps": 72.44973172856396,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -173.0526899999998
   },
   {
@@ -4876,7 +4876,7 @@
    "sd_is_bps": 42.24302776141537,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -212.040425
   },
   {
@@ -4901,7 +4901,7 @@
    "sd_is_bps": 60.15825202336052,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -196.13565999999994
   },
   {
@@ -4926,7 +4926,7 @@
    "sd_is_bps": 58.58378750137935,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -191.47283999999993
   },
   {
@@ -4951,7 +4951,7 @@
    "sd_is_bps": 45.11378425432781,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -218.66961499999994
   },
   {
@@ -4976,7 +4976,7 @@
    "sd_is_bps": 22.080985198406747,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -5000,7 +5000,7 @@
    "sd_is_bps": 73.14432074446074,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -5024,7 +5024,7 @@
    "sd_is_bps": 49.134712284676375,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -5048,7 +5048,7 @@
    "sd_is_bps": 63.17258822431423,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -5072,7 +5072,7 @@
    "sd_is_bps": 58.92287668858844,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -5096,7 +5096,7 @@
    "sd_is_bps": 74.03418471056187,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -5120,7 +5120,7 @@
    "sd_is_bps": 62.101284866648776,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -5144,7 +5144,7 @@
    "sd_is_bps": 47.90625356113057,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "E4",
@@ -5168,7 +5168,7 @@
    "sd_is_bps": 21.97771854563992,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 3.0345000000000004
   },
   {
@@ -5193,7 +5193,7 @@
    "sd_is_bps": 73.10539416023184,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 3.5297800000000006
   },
   {
@@ -5218,7 +5218,7 @@
    "sd_is_bps": 43.85615589095106,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 2.75245
   },
   {
@@ -5243,7 +5243,7 @@
    "sd_is_bps": 65.47070944718763,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 8.4126
   },
   {
@@ -5268,7 +5268,7 @@
    "sd_is_bps": 58.9960220290076,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 1.2603
   },
   {
@@ -5293,7 +5293,7 @@
    "sd_is_bps": 74.53319394115576,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 10.3272
   },
   {
@@ -5318,7 +5318,7 @@
    "sd_is_bps": 62.07918067148804,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 3.6847499999999997
   },
   {
@@ -5343,7 +5343,7 @@
    "sd_is_bps": 48.029376253530664,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": 4.13535
   },
   {
@@ -5368,7 +5368,7 @@
    "sd_is_bps": 22.13357083123228,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -339.82046
   },
   {
@@ -5393,7 +5393,7 @@
    "sd_is_bps": 75.87014779496998,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -290.224065
   },
   {
@@ -5418,7 +5418,7 @@
    "sd_is_bps": 62.71853912950666,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -311.56248000000005
   },
   {
@@ -5443,7 +5443,7 @@
    "sd_is_bps": 73.60693817250828,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -342.25974
   },
   {
@@ -5468,7 +5468,7 @@
    "sd_is_bps": 55.17491826755886,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -258.47121
   },
   {
@@ -5493,7 +5493,7 @@
    "sd_is_bps": 79.47547809412262,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -297.86519
   },
   {
@@ -5518,7 +5518,7 @@
    "sd_is_bps": 66.31769148569755,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -308.540055
   },
   {
@@ -5543,7 +5543,7 @@
    "sd_is_bps": 51.56153737244608,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -332.54437999999993
   },
   {
@@ -5568,7 +5568,7 @@
    "sd_is_bps": 26.80560979148033,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -782.11073
   },
   {
@@ -5593,7 +5593,7 @@
    "sd_is_bps": 81.9426893406951,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -632.64266
   },
   {
@@ -5618,7 +5618,7 @@
    "sd_is_bps": 72.00880651454197,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -789.7218399999999
   },
   {
@@ -5643,7 +5643,7 @@
    "sd_is_bps": 85.01220564873104,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -902.288815
   },
   {
@@ -5668,7 +5668,7 @@
    "sd_is_bps": 60.27772243403426,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -595.54287
   },
   {
@@ -5693,7 +5693,7 @@
    "sd_is_bps": 85.37562560275536,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -681.97247
   },
   {
@@ -5718,7 +5718,7 @@
    "sd_is_bps": 73.95977847213577,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -678.6534849999999
   },
   {
@@ -5743,7 +5743,7 @@
    "sd_is_bps": 60.28284108377487,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00",
+   "generated_at": "2026-12-06T05:50:05+00:00",
    "mean_pred_pnl": -730.9655900000001
   },
   {
@@ -5768,7 +5768,7 @@
    "sd_is_bps": 87.61594723676004,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "X1",
@@ -5792,7 +5792,7 @@
    "sd_is_bps": 25.547349866283163,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "X1",
@@ -5816,7 +5816,7 @@
    "sd_is_bps": 67.73414325803012,
    "model_version": "oel-2",
    "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -5824,18 +5824,18 @@
    "strategy": "ac",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 95.56276740058163,
-   "mean_spread_bps": 47.56643143768871,
-   "mean_drift_bps": 42.53190223977605,
-   "mean_fees_bps": 5.464433723116854,
-   "mean_maker_share": 0.3224258302720008,
-   "mean_passive_fill_rate": 0.2701800460728684,
-   "mean_completion_before_cleanup": 0.9648562195654113,
-   "mean_markout_passive_60s_bps": 1.7354643332426083,
-   "sd_is_bps": 181.06391707985847,
+   "mean_is_bps": 175.656698365938,
+   "mean_spread_bps": 124.58558111526489,
+   "mean_drift_bps": 45.088468078138696,
+   "mean_fees_bps": 5.982649172534452,
+   "mean_maker_share": 0.2801105723965559,
+   "mean_passive_fill_rate": 0.23012779439758563,
+   "mean_completion_before_cleanup": 0.963368649316337,
+   "mean_markout_passive_60s_bps": 6.350826860733496,
+   "sd_is_bps": 395.7936529722557,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -5843,18 +5843,18 @@
    "strategy": "adaptive",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 100.92551339857569,
-   "mean_spread_bps": 50.0497085008989,
-   "mean_drift_bps": 44.001555652914845,
-   "mean_fees_bps": 6.87424924476194,
-   "mean_maker_share": 0.07824095801599262,
-   "mean_passive_fill_rate": 0.09620894500926824,
+   "mean_is_bps": 158.00622643891404,
+   "mean_spread_bps": 75.36370332945866,
+   "mean_drift_bps": 75.70597565061539,
+   "mean_fees_bps": 6.936547458840009,
+   "mean_maker_share": 0.06657384223440908,
+   "mean_passive_fill_rate": 0.11183023012883556,
    "mean_completion_before_cleanup": 0.9915522100679324,
-   "mean_markout_passive_60s_bps": 0.5057463904743258,
-   "sd_is_bps": 176.55877804401516,
+   "mean_markout_passive_60s_bps": 0.38488171262914606,
+   "sd_is_bps": 357.8953373449023,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -5862,18 +5862,18 @@
    "strategy": "adaptive_noimb",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 100.82243323231727,
-   "mean_spread_bps": 49.90857502971675,
-   "mean_drift_bps": 44.06833967997804,
-   "mean_fees_bps": 6.845518522622481,
-   "mean_maker_share": 0.08193786702339087,
-   "mean_passive_fill_rate": 0.09073070436963546,
+   "mean_is_bps": 160.2839507374348,
+   "mean_spread_bps": 75.43896036122335,
+   "mean_drift_bps": 78.02516616376937,
+   "mean_fees_bps": 6.819824212442093,
+   "mean_maker_share": 0.08480156589141506,
+   "mean_passive_fill_rate": 0.09390568309673705,
    "mean_completion_before_cleanup": 0.9915522100679324,
-   "mean_markout_passive_60s_bps": 0.9290058924031804,
-   "sd_is_bps": 176.3847796981158,
+   "mean_markout_passive_60s_bps": -1.784352395045117,
+   "sd_is_bps": 358.3529421446551,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -5881,18 +5881,18 @@
    "strategy": "dp",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 223.01866050284735,
-   "mean_spread_bps": 200.6294408026433,
-   "mean_drift_bps": 16.369801269514795,
-   "mean_fees_bps": 6.019418430689269,
-   "mean_maker_share": 0.2473234726108902,
-   "mean_passive_fill_rate": 0.24433937850422244,
-   "mean_completion_before_cleanup": 0.3797259519378215,
-   "mean_markout_passive_60s_bps": 8.974502060744994,
-   "sd_is_bps": 951.6713693416243,
+   "mean_is_bps": 605.9732665772194,
+   "mean_spread_bps": 584.5929092179223,
+   "mean_drift_bps": 14.940978512383076,
+   "mean_fees_bps": 6.439378846913939,
+   "mean_maker_share": 0.20514294845438114,
+   "mean_passive_fill_rate": 0.20941523855678992,
+   "mean_completion_before_cleanup": 0.34099496865158563,
+   "mean_markout_passive_60s_bps": 17.293551234803033,
+   "sd_is_bps": 1671.765770218955,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -5900,18 +5900,18 @@
    "strategy": "immediate",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 294.8611137698248,
-   "mean_spread_bps": 287.6536321129702,
+   "mean_is_bps": 740.5452833877841,
+   "mean_spread_bps": 733.3378017309295,
    "mean_drift_bps": -0.007100782726424379,
    "mean_fees_bps": 7.214582439581,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 1211.0565144495156,
+   "sd_is_bps": 1949.0471616265888,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -5919,18 +5919,18 @@
    "strategy": "is",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 205.06894478755896,
-   "mean_spread_bps": 176.63856336480166,
-   "mean_drift_bps": 23.147990348194007,
-   "mean_fees_bps": 5.282391074563296,
-   "mean_maker_share": 0.3489682026314867,
-   "mean_passive_fill_rate": 0.28131581846058795,
-   "mean_completion_before_cleanup": 0.9545601928695541,
-   "mean_markout_passive_60s_bps": 11.504219928687718,
-   "sd_is_bps": 832.2053167803824,
+   "mean_is_bps": 550.3302594885756,
+   "mean_spread_bps": 523.7721402205314,
+   "mean_drift_bps": 20.784958926157703,
+   "mean_fees_bps": 5.773160341886379,
+   "mean_maker_share": 0.3159010897558599,
+   "mean_passive_fill_rate": 0.2521152014708126,
+   "mean_completion_before_cleanup": 0.9544837900669773,
+   "mean_markout_passive_60s_bps": 14.972882935361802,
+   "sd_is_bps": 1576.0957421653457,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -5938,18 +5938,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 200.89904976522038,
-   "mean_spread_bps": 179.84067387501128,
-   "mean_drift_bps": 18.538243641449874,
-   "mean_fees_bps": 2.52013224875926,
-   "mean_maker_share": 0.7149411551232986,
-   "mean_passive_fill_rate": 0.41453918257642136,
-   "mean_completion_before_cleanup": 0.7190217723989899,
-   "mean_markout_passive_60s_bps": 19.77670677297948,
-   "sd_is_bps": 888.211377447734,
+   "mean_is_bps": 632.543165130227,
+   "mean_spread_bps": 609.338706453955,
+   "mean_drift_bps": 18.740748839606145,
+   "mean_fees_bps": 4.463709836665874,
+   "mean_maker_share": 0.569881215421968,
+   "mean_passive_fill_rate": 0.2597448042390818,
+   "mean_completion_before_cleanup": 0.5700603847309448,
+   "mean_markout_passive_60s_bps": 9.104535417160687,
+   "sd_is_bps": 1918.1633287951865,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -5957,18 +5957,18 @@
    "strategy": "rl_dqn",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 176.35536116824537,
-   "mean_spread_bps": 136.5938923609548,
-   "mean_drift_bps": 33.216099698012016,
-   "mean_fees_bps": 6.545369109278536,
-   "mean_maker_share": 0.08919897657140098,
-   "mean_passive_fill_rate": 0.30667154408353237,
-   "mean_completion_before_cleanup": 0.9321423790250121,
-   "mean_markout_passive_60s_bps": 8.347522253364048,
-   "sd_is_bps": 648.2811445241047,
+   "mean_is_bps": 513.4378629696515,
+   "mean_spread_bps": 482.0917879126064,
+   "mean_drift_bps": 25.403559675141786,
+   "mean_fees_bps": 5.942515381903409,
+   "mean_maker_share": 0.26223052357301796,
+   "mean_passive_fill_rate": 0.2654843676498447,
+   "mean_completion_before_cleanup": 0.6660213866305287,
+   "mean_markout_passive_60s_bps": 16.29696710682934,
+   "sd_is_bps": 1472.8549750438501,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -5976,18 +5976,18 @@
    "strategy": "rl_q",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 204.7426035225009,
-   "mean_spread_bps": 175.80135425369133,
-   "mean_drift_bps": 22.813832316514265,
-   "mean_fees_bps": 6.127416952295266,
-   "mean_maker_share": 0.21255831135390083,
-   "mean_passive_fill_rate": 0.26460841635880517,
-   "mean_completion_before_cleanup": 0.5726689786978079,
-   "mean_markout_passive_60s_bps": 10.98754024549721,
-   "sd_is_bps": 866.3971708076723,
+   "mean_is_bps": 531.5336551899837,
+   "mean_spread_bps": 503.1995762062909,
+   "mean_drift_bps": 21.797500870565536,
+   "mean_fees_bps": 6.53657811312725,
+   "mean_maker_share": 0.1724261835107597,
+   "mean_passive_fill_rate": 0.22364475508798193,
+   "mean_completion_before_cleanup": 0.5330645294108073,
+   "mean_markout_passive_60s_bps": 15.282682423187387,
+   "sd_is_bps": 1510.1685469158238,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -5995,18 +5995,18 @@
    "strategy": "twap",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 94.51991851882846,
-   "mean_spread_bps": 44.30616451686605,
-   "mean_drift_bps": 44.802506316212884,
-   "mean_fees_bps": 5.411247685749528,
-   "mean_maker_share": 0.32908394452105566,
-   "mean_passive_fill_rate": 0.27883690113410975,
-   "mean_completion_before_cleanup": 0.9342961827607293,
-   "mean_markout_passive_60s_bps": 1.8695775903467724,
-   "sd_is_bps": 177.84713909454786,
+   "mean_is_bps": 163.6838379844551,
+   "mean_spread_bps": 111.18889350792053,
+   "mean_drift_bps": 46.56109225582794,
+   "mean_fees_bps": 5.933852220706598,
+   "mean_maker_share": 0.2913629793806834,
+   "mean_passive_fill_rate": 0.24508814733191772,
+   "mean_completion_before_cleanup": 0.9299313589692636,
+   "mean_markout_passive_60s_bps": 7.327875131108039,
+   "sd_is_bps": 366.6895607314564,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6014,18 +6014,18 @@
    "strategy": "twap_aggr",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 100.85314700060593,
-   "mean_spread_bps": 52.92194782338501,
-   "mean_drift_bps": 40.716616737639896,
+   "mean_is_bps": 171.0622590701307,
+   "mean_spread_bps": 120.43753828422238,
+   "mean_drift_bps": 43.410138346327315,
    "mean_fees_bps": 7.214582439581,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 174.9038674640341,
+   "sd_is_bps": 365.16700591760485,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6033,18 +6033,18 @@
    "strategy": "vwap",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 94.47132670102265,
-   "mean_spread_bps": 44.71196606089439,
-   "mean_drift_bps": 44.33018678784258,
-   "mean_fees_bps": 5.429173852285681,
-   "mean_maker_share": 0.3283224708589736,
-   "mean_passive_fill_rate": 0.2783593456773562,
-   "mean_completion_before_cleanup": 0.9376356816097422,
-   "mean_markout_passive_60s_bps": 1.6382081348143196,
-   "sd_is_bps": 176.7860556073399,
+   "mean_is_bps": 165.61776571037285,
+   "mean_spread_bps": 113.41575037655942,
+   "mean_drift_bps": 46.26852716979039,
+   "mean_fees_bps": 5.933488164023029,
+   "mean_maker_share": 0.29106820932453675,
+   "mean_passive_fill_rate": 0.24476763915813005,
+   "mean_completion_before_cleanup": 0.9338483693568551,
+   "mean_markout_passive_60s_bps": 6.749175880297169,
+   "sd_is_bps": 372.79792367804134,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6052,18 +6052,18 @@
    "strategy": "ac",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 35.024650338353545,
-   "mean_spread_bps": 5.525820820379889,
-   "mean_drift_bps": 26.64566046866919,
-   "mean_fees_bps": 2.8531690493044675,
-   "mean_maker_share": 0.5054326402965601,
-   "mean_passive_fill_rate": 0.44755389832884873,
-   "mean_completion_before_cleanup": 0.9748431513920885,
-   "mean_markout_passive_60s_bps": -2.182397373817872,
-   "sd_is_bps": 65.25322830011383,
+   "mean_is_bps": 52.55878538490282,
+   "mean_spread_bps": 22.91762698948423,
+   "mean_drift_bps": 26.152775919133557,
+   "mean_fees_bps": 3.4883824762850364,
+   "mean_maker_share": 0.4697654045978352,
+   "mean_passive_fill_rate": 0.4045058957329481,
+   "mean_completion_before_cleanup": 0.9744077343059575,
+   "mean_markout_passive_60s_bps": -3.4201376188365917,
+   "sd_is_bps": 91.84923608962599,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6071,18 +6071,18 @@
    "strategy": "adaptive",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 41.61156084108615,
-   "mean_spread_bps": 11.396973194758907,
-   "mean_drift_bps": 24.358579365953595,
-   "mean_fees_bps": 5.856008280373652,
-   "mean_maker_share": 0.11082895132710448,
-   "mean_passive_fill_rate": 0.151309415663936,
+   "mean_is_bps": 45.6008420247762,
+   "mean_spread_bps": 13.200400600904262,
+   "mean_drift_bps": 26.511878459147287,
+   "mean_fees_bps": 5.8885629647246525,
+   "mean_maker_share": 0.10517159454657217,
+   "mean_passive_fill_rate": 0.16265646507621537,
    "mean_completion_before_cleanup": 0.9915861785404204,
-   "mean_markout_passive_60s_bps": -3.744073482624357,
-   "sd_is_bps": 74.43098323016795,
+   "mean_markout_passive_60s_bps": -3.95436665055691,
+   "sd_is_bps": 81.0035496372872,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6090,18 +6090,18 @@
    "strategy": "adaptive_noimb",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 41.7282990862325,
-   "mean_spread_bps": 11.267611377744313,
-   "mean_drift_bps": 24.660739273610154,
-   "mean_fees_bps": 5.799948434878035,
-   "mean_maker_share": 0.12076291239354607,
-   "mean_passive_fill_rate": 0.13321164756598694,
+   "mean_is_bps": 46.88881231870697,
+   "mean_spread_bps": 13.236981875421568,
+   "mean_drift_bps": 28.00952838344965,
+   "mean_fees_bps": 5.642302059835752,
+   "mean_maker_share": 0.12937293796772575,
+   "mean_passive_fill_rate": 0.14241447854774986,
    "mean_completion_before_cleanup": 0.9915861785404204,
-   "mean_markout_passive_60s_bps": -3.8928100370817464,
-   "sd_is_bps": 74.49555482724995,
+   "mean_markout_passive_60s_bps": -4.358332890058717,
+   "sd_is_bps": 82.77917681120643,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6109,18 +6109,18 @@
    "strategy": "dp",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 32.17072802230548,
-   "mean_spread_bps": 6.161080681269096,
-   "mean_drift_bps": 22.840229096694486,
-   "mean_fees_bps": 3.1694182443419034,
-   "mean_maker_share": 0.4658564491595523,
-   "mean_passive_fill_rate": 0.4137376151308207,
-   "mean_completion_before_cleanup": 0.7834244330300822,
-   "mean_markout_passive_60s_bps": 0.062119255937590906,
-   "sd_is_bps": 78.62184687496448,
+   "mean_is_bps": 93.83224534787229,
+   "mean_spread_bps": 68.09151285935684,
+   "mean_drift_bps": 21.958042248668768,
+   "mean_fees_bps": 3.7826902398467053,
+   "mean_maker_share": 0.42948943032237163,
+   "mean_passive_fill_rate": 0.3802307427681386,
+   "mean_completion_before_cleanup": 0.7599006756478742,
+   "mean_markout_passive_60s_bps": 0.4348211642221342,
+   "sd_is_bps": 182.5042974974755,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6128,18 +6128,18 @@
    "strategy": "immediate",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 21.738238947777372,
-   "mean_spread_bps": 15.199006609844147,
+   "mean_is_bps": 237.3380981697236,
+   "mean_spread_bps": 230.79886583179035,
    "mean_drift_bps": 0.009285395955236914,
    "mean_fees_bps": 6.529946941977989,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 29.993740647136676,
+   "sd_is_bps": 391.12559429145796,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6147,18 +6147,18 @@
    "strategy": "is",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 25.416080772008552,
-   "mean_spread_bps": 5.299431736276904,
-   "mean_drift_bps": 17.556290741900053,
-   "mean_fees_bps": 2.5603582938316016,
-   "mean_maker_share": 0.5212969735557101,
-   "mean_passive_fill_rate": 0.43690969546231057,
-   "mean_completion_before_cleanup": 0.9610465846087086,
-   "mean_markout_passive_60s_bps": 2.9727341524220594,
-   "sd_is_bps": 67.88342414862562,
+   "mean_is_bps": 143.47621677708742,
+   "mean_spread_bps": 123.87872723675156,
+   "mean_drift_bps": 16.442493715633116,
+   "mean_fees_bps": 3.154995824702726,
+   "mean_maker_share": 0.49282214798492885,
+   "mean_passive_fill_rate": 0.40689478246850425,
+   "mean_completion_before_cleanup": 0.9628129398191233,
+   "mean_markout_passive_60s_bps": 1.5446685544210133,
+   "sd_is_bps": 279.08306315475033,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6166,18 +6166,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 9.19113538600995,
-   "mean_spread_bps": -3.1465501621219496,
-   "mean_drift_bps": 14.62228784710671,
-   "mean_fees_bps": -2.2846022989748107,
-   "mean_maker_share": 0.9154801961589479,
-   "mean_passive_fill_rate": 0.6546073372356453,
-   "mean_completion_before_cleanup": 0.917496325191206,
-   "mean_markout_passive_60s_bps": 19.925955537803286,
-   "sd_is_bps": 44.31389642430039,
+   "mean_is_bps": 141.03579483815471,
+   "mean_spread_bps": 121.14174095832564,
+   "mean_drift_bps": 19.556896253919703,
+   "mean_fees_bps": 0.33715762590937537,
+   "mean_maker_share": 0.8190857735866176,
+   "mean_passive_fill_rate": 0.4686245548382256,
+   "mean_completion_before_cleanup": 0.8191452887325473,
+   "mean_markout_passive_60s_bps": 0.10785497995307806,
+   "sd_is_bps": 307.80721023259304,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6185,18 +6185,18 @@
    "strategy": "rl_dqn",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 37.32088383887214,
-   "mean_spread_bps": 9.133462179469294,
-   "mean_drift_bps": 23.274296575613338,
-   "mean_fees_bps": 4.913125083789513,
-   "mean_maker_share": 0.25757808941272403,
-   "mean_passive_fill_rate": 0.43279651010570475,
-   "mean_completion_before_cleanup": 0.9724195834686026,
-   "mean_markout_passive_60s_bps": -1.1240218711463896,
-   "sd_is_bps": 75.12210463472634,
+   "mean_is_bps": 122.85922662440977,
+   "mean_spread_bps": 101.16386394639409,
+   "mean_drift_bps": 18.623251516100666,
+   "mean_fees_bps": 3.0721111619150125,
+   "mean_maker_share": 0.49201792598090305,
+   "mean_passive_fill_rate": 0.4129745110042187,
+   "mean_completion_before_cleanup": 0.816908563221464,
+   "mean_markout_passive_60s_bps": 0.8844762001928933,
+   "sd_is_bps": 251.7293892790464,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6204,18 +6204,18 @@
    "strategy": "rl_q",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 27.895445402325056,
-   "mean_spread_bps": 5.786260943701615,
-   "mean_drift_bps": 19.08714662587996,
-   "mean_fees_bps": 3.0220378327434805,
-   "mean_maker_share": 0.4907085937148518,
-   "mean_passive_fill_rate": 0.42824123852435225,
-   "mean_completion_before_cleanup": 0.8507560923581223,
-   "mean_markout_passive_60s_bps": -0.7546542710654366,
-   "sd_is_bps": 72.71271569337422,
+   "mean_is_bps": 130.10435332697756,
+   "mean_spread_bps": 108.76781181724768,
+   "mean_drift_bps": 17.83600410843156,
+   "mean_fees_bps": 3.5005374012983226,
+   "mean_maker_share": 0.4646054533255507,
+   "mean_passive_fill_rate": 0.4022061040774605,
+   "mean_completion_before_cleanup": 0.837956378242053,
+   "mean_markout_passive_60s_bps": -1.3525654775203493,
+   "sd_is_bps": 280.68974868455996,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6223,18 +6223,18 @@
    "strategy": "twap",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 35.97346467561414,
-   "mean_spread_bps": 5.464398342453601,
-   "mean_drift_bps": 27.625146978278373,
-   "mean_fees_bps": 2.8839193548821562,
-   "mean_maker_share": 0.4943149764189054,
-   "mean_passive_fill_rate": 0.4373406226316517,
-   "mean_completion_before_cleanup": 0.9514904257189666,
-   "mean_markout_passive_60s_bps": -2.8574369129741712,
-   "sd_is_bps": 72.00714250484424,
+   "mean_is_bps": 48.794246499155946,
+   "mean_spread_bps": 18.582389456922055,
+   "mean_drift_bps": 26.788216648086177,
+   "mean_fees_bps": 3.423640394147709,
+   "mean_maker_share": 0.4683197672080811,
+   "mean_passive_fill_rate": 0.40868199215962875,
+   "mean_completion_before_cleanup": 0.9497692796874975,
+   "mean_markout_passive_60s_bps": -3.2793378014527983,
+   "sd_is_bps": 90.91126486936076,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6242,18 +6242,18 @@
    "strategy": "twap_aggr",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 41.637699181755046,
-   "mean_spread_bps": 12.9488675524734,
-   "mean_drift_bps": 22.158884687303658,
+   "mean_is_bps": 56.08123594365661,
+   "mean_spread_bps": 26.568138906706356,
+   "mean_drift_bps": 22.983150094972263,
    "mean_fees_bps": 6.529946941977989,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 69.54396735782544,
+   "sd_is_bps": 89.93946825652544,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6261,18 +6261,18 @@
    "strategy": "vwap",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 35.926050678465245,
-   "mean_spread_bps": 5.520517345907679,
-   "mean_drift_bps": 27.508069155108466,
-   "mean_fees_bps": 2.8974641774490952,
-   "mean_maker_share": 0.4953835652837693,
-   "mean_passive_fill_rate": 0.4378718741190967,
-   "mean_completion_before_cleanup": 0.9560956767077236,
-   "mean_markout_passive_60s_bps": -2.8854157602184394,
-   "sd_is_bps": 70.75973562950489,
+   "mean_is_bps": 48.96243095916649,
+   "mean_spread_bps": 18.745589369273926,
+   "mean_drift_bps": 26.78915036010914,
+   "mean_fees_bps": 3.427691229783423,
+   "mean_maker_share": 0.4689494426898187,
+   "mean_passive_fill_rate": 0.40751226864336104,
+   "mean_completion_before_cleanup": 0.9546524959852709,
+   "mean_markout_passive_60s_bps": -3.3533285300081004,
+   "sd_is_bps": 90.0655796242339,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6280,18 +6280,18 @@
    "strategy": "ac",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 65.03863430620343,
-   "mean_spread_bps": 44.76745833155106,
-   "mean_drift_bps": 19.54047734214316,
-   "mean_fees_bps": 0.730698632509214,
-   "mean_maker_share": 0.1669525542135224,
-   "mean_passive_fill_rate": 0.12021368841365086,
-   "mean_completion_before_cleanup": 0.9566440518776762,
-   "mean_markout_passive_60s_bps": 6.457204060346303,
-   "sd_is_bps": 80.49667570994588,
+   "mean_is_bps": 78.98231310981156,
+   "mean_spread_bps": 58.10399475410271,
+   "mean_drift_bps": 20.12791271957742,
+   "mean_fees_bps": 0.7504056361314351,
+   "mean_maker_share": 0.15824979763239308,
+   "mean_passive_fill_rate": 0.11356139883666369,
+   "mean_completion_before_cleanup": 0.9563011353119312,
+   "mean_markout_passive_60s_bps": 6.605549047550042,
+   "sd_is_bps": 108.09080127545735,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6299,18 +6299,18 @@
    "strategy": "adaptive",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 71.56699113100908,
-   "mean_spread_bps": 51.81661008174517,
-   "mean_drift_bps": 18.865823741090164,
-   "mean_fees_bps": 0.8845573081737409,
-   "mean_maker_share": 0.023317314271311725,
-   "mean_passive_fill_rate": 0.027952645292552585,
-   "mean_completion_before_cleanup": 0.9912013758212117,
-   "mean_markout_passive_60s_bps": 8.789654604747625,
-   "sd_is_bps": 83.97720391626972,
+   "mean_is_bps": 74.1435043151494,
+   "mean_spread_bps": 52.87542155254655,
+   "mean_drift_bps": 20.381596971401084,
+   "mean_fees_bps": 0.8864857912017651,
+   "mean_maker_share": 0.021482596027732365,
+   "mean_passive_fill_rate": 0.029918876187625804,
+   "mean_completion_before_cleanup": 0.9912043626790374,
+   "mean_markout_passive_60s_bps": 8.14969922563201,
+   "sd_is_bps": 91.42615898650227,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6318,18 +6318,18 @@
    "strategy": "adaptive_noimb",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 71.49495833577102,
-   "mean_spread_bps": 51.725471491692524,
-   "mean_drift_bps": 18.886822404532086,
-   "mean_fees_bps": 0.8826644395463964,
-   "mean_maker_share": 0.024363127491956377,
-   "mean_passive_fill_rate": 0.02714777775904292,
+   "mean_is_bps": 74.95187202285639,
+   "mean_spread_bps": 52.963138636708024,
+   "mean_drift_bps": 21.107156217615653,
+   "mean_fees_bps": 0.8815771685327103,
+   "mean_maker_share": 0.024493960282534064,
+   "mean_passive_fill_rate": 0.027296121634337332,
    "mean_completion_before_cleanup": 0.991199882392299,
-   "mean_markout_passive_60s_bps": 8.970686437142271,
-   "sd_is_bps": 83.9696165854534,
+   "mean_markout_passive_60s_bps": 8.80471026291797,
+   "sd_is_bps": 94.40178221484481,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6337,18 +6337,18 @@
    "strategy": "dp",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 46.73683152433701,
-   "mean_spread_bps": 41.28438122298838,
-   "mean_drift_bps": 4.683149336654309,
-   "mean_fees_bps": 0.7693009646943226,
-   "mean_maker_share": 0.13775072335357846,
-   "mean_passive_fill_rate": 0.09843492270471028,
-   "mean_completion_before_cleanup": 0.2373779214882945,
-   "mean_markout_passive_60s_bps": 12.514938060490284,
-   "sd_is_bps": 96.4551585916412,
+   "mean_is_bps": 192.3580745894908,
+   "mean_spread_bps": 187.0142138013178,
+   "mean_drift_bps": 4.5646711724519795,
+   "mean_fees_bps": 0.7791896157210525,
+   "mean_maker_share": 0.13409408261517633,
+   "mean_passive_fill_rate": 0.09591961460596639,
+   "mean_completion_before_cleanup": 0.23372404175698883,
+   "mean_markout_passive_60s_bps": 13.641370116942117,
+   "sd_is_bps": 377.2425761789177,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6356,18 +6356,18 @@
    "strategy": "immediate",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 63.40122749949175,
-   "mean_spread_bps": 62.49430146245194,
+   "mean_is_bps": 226.51819125197238,
+   "mean_spread_bps": 225.6112652149326,
    "mean_drift_bps": -0.007151315987673745,
    "mean_fees_bps": 0.9140773530274825,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 59.596111422784325,
+   "sd_is_bps": 386.4300885163063,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6375,18 +6375,18 @@
    "strategy": "is",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 48.48616942297244,
-   "mean_spread_bps": 38.681279062224526,
-   "mean_drift_bps": 9.097588155994565,
-   "mean_fees_bps": 0.7073022047533418,
-   "mean_maker_share": 0.18599947232154762,
-   "mean_passive_fill_rate": 0.11930201679406296,
-   "mean_completion_before_cleanup": 0.9495461996218212,
-   "mean_markout_passive_60s_bps": 11.930994723693797,
-   "sd_is_bps": 87.59656466242939,
+   "mean_is_bps": 157.37113234026856,
+   "mean_spread_bps": 147.2891543603569,
+   "mean_drift_bps": 9.365605586888982,
+   "mean_fees_bps": 0.7163723930226692,
+   "mean_maker_share": 0.18345955434902866,
+   "mean_passive_fill_rate": 0.11730383048961812,
+   "mean_completion_before_cleanup": 0.9498548748399631,
+   "mean_markout_passive_60s_bps": 14.399789716214377,
+   "sd_is_bps": 310.92321838861153,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6394,18 +6394,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 37.371693005756626,
-   "mean_spread_bps": 22.50202895547525,
-   "mean_drift_bps": 14.617088913614758,
-   "mean_fees_bps": 0.25257513666662074,
-   "mean_maker_share": 0.5602827430264125,
-   "mean_passive_fill_rate": 0.21060501116345315,
-   "mean_completion_before_cleanup": 0.5602827430264125,
-   "mean_markout_passive_60s_bps": 9.331913257127994,
-   "sd_is_bps": 78.35830061457995,
+   "mean_is_bps": 151.84392173560823,
+   "mean_spread_bps": 136.5575295129514,
+   "mean_drift_bps": 14.95059450705335,
+   "mean_fees_bps": 0.33579771560349614,
+   "mean_maker_share": 0.533470678393156,
+   "mean_passive_fill_rate": 0.1953435880947564,
+   "mean_completion_before_cleanup": 0.5335288151466208,
+   "mean_markout_passive_60s_bps": 10.223333326238249,
+   "sd_is_bps": 361.8546827301509,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6413,18 +6413,18 @@
    "strategy": "rl_dqn",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 51.30720930156578,
-   "mean_spread_bps": 37.977729151642244,
-   "mean_drift_bps": 12.579178892263986,
-   "mean_fees_bps": 0.7503012576595504,
-   "mean_maker_share": 0.16171648647780063,
-   "mean_passive_fill_rate": 0.11889019849212566,
-   "mean_completion_before_cleanup": 0.4838731383810804,
-   "mean_markout_passive_60s_bps": 10.363296759828422,
-   "sd_is_bps": 93.40930764624176,
+   "mean_is_bps": 146.28938210711175,
+   "mean_spread_bps": 132.9345340684495,
+   "mean_drift_bps": 12.645019325678943,
+   "mean_fees_bps": 0.709828712983343,
+   "mean_maker_share": 0.19841039038013558,
+   "mean_passive_fill_rate": 0.11727460879356812,
+   "mean_completion_before_cleanup": 0.41058931142660077,
+   "mean_markout_passive_60s_bps": 12.13744181792391,
+   "sd_is_bps": 267.6846015610748,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6432,18 +6432,18 @@
    "strategy": "rl_q",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 55.32623043943066,
-   "mean_spread_bps": 38.378312368253845,
-   "mean_drift_bps": 16.245019243445032,
-   "mean_fees_bps": 0.7028988277317781,
-   "mean_maker_share": 0.1933811304596864,
-   "mean_passive_fill_rate": 0.11623713004543097,
-   "mean_completion_before_cleanup": 0.5619173837396273,
-   "mean_markout_passive_60s_bps": 10.125700692691707,
-   "sd_is_bps": 94.8928133615804,
+   "mean_is_bps": 121.65638418644095,
+   "mean_spread_bps": 104.43824666350993,
+   "mean_drift_bps": 16.506123581824625,
+   "mean_fees_bps": 0.7120139411063671,
+   "mean_maker_share": 0.18929411646000813,
+   "mean_passive_fill_rate": 0.11375188201297005,
+   "mean_completion_before_cleanup": 0.5599991977943607,
+   "mean_markout_passive_60s_bps": 13.588220434215435,
+   "sd_is_bps": 226.3433663982838,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6451,18 +6451,18 @@
    "strategy": "twap",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 64.03293369635948,
-   "mean_spread_bps": 42.947401600663746,
-   "mean_drift_bps": 20.360477262083005,
-   "mean_fees_bps": 0.7250548336127406,
-   "mean_maker_share": 0.17042644057162976,
-   "mean_passive_fill_rate": 0.1251620436140592,
-   "mean_completion_before_cleanup": 0.9187254110295615,
-   "mean_markout_passive_60s_bps": 5.6885468348373225,
-   "sd_is_bps": 85.394654662404,
+   "mean_is_bps": 75.29664604075747,
+   "mean_spread_bps": 53.80165382459868,
+   "mean_drift_bps": 20.747004148888436,
+   "mean_fees_bps": 0.7479880672703468,
+   "mean_maker_share": 0.16098378186310885,
+   "mean_passive_fill_rate": 0.11821007366330487,
+   "mean_completion_before_cleanup": 0.9174262973661104,
+   "mean_markout_passive_60s_bps": 5.999017530032299,
+   "sd_is_bps": 107.33567995072264,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6470,18 +6470,18 @@
    "strategy": "twap_aggr",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 72.15945601888086,
-   "mean_spread_bps": 53.97875213670467,
-   "mean_drift_bps": 17.26662652914871,
+   "mean_is_bps": 83.4970424501604,
+   "mean_spread_bps": 64.71527591968254,
+   "mean_drift_bps": 17.867689177450362,
    "mean_fees_bps": 0.9140773530274825,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 80.05340171706573,
+   "sd_is_bps": 102.92920226745379,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test",
@@ -6489,18 +6489,18 @@
    "strategy": "vwap",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 64.3241870316354,
-   "mean_spread_bps": 43.34282482493394,
-   "mean_drift_bps": 20.254451487849657,
-   "mean_fees_bps": 0.7269107188518134,
-   "mean_maker_share": 0.16955479219711728,
-   "mean_passive_fill_rate": 0.12434352293897342,
-   "mean_completion_before_cleanup": 0.9234946627604794,
-   "mean_markout_passive_60s_bps": 5.987244308777537,
-   "sd_is_bps": 84.889442111055,
+   "mean_is_bps": 75.88753271398664,
+   "mean_spread_bps": 54.486349344327564,
+   "mean_drift_bps": 20.652855544527398,
+   "mean_fees_bps": 0.7483278251316794,
+   "mean_maker_share": 0.16010622850156114,
+   "mean_passive_fill_rate": 0.1173861685821741,
+   "mean_completion_before_cleanup": 0.9221971737663979,
+   "mean_markout_passive_60s_bps": 6.006371776060189,
+   "sd_is_bps": 107.62259171960253,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6508,18 +6508,18 @@
    "strategy": "adaptive",
    "kind": "backtest",
    "n": 988,
-   "mean_is_bps": 94.49345274160024,
-   "mean_spread_bps": 45.10757004805333,
-   "mean_drift_bps": 42.464342084801466,
-   "mean_fees_bps": 6.921540608745438,
-   "mean_maker_share": 0.06245166532256111,
-   "mean_passive_fill_rate": 0.07640789249654158,
+   "mean_is_bps": 153.3668583017263,
+   "mean_spread_bps": 71.07432334785243,
+   "mean_drift_bps": 75.31062196149819,
+   "mean_fees_bps": 6.981912992375677,
+   "mean_maker_share": 0.052908476848877145,
+   "mean_passive_fill_rate": 0.09112246162853863,
    "mean_completion_before_cleanup": 0.9915549641865379,
-   "mean_markout_passive_60s_bps": 0.6245468999143048,
-   "sd_is_bps": 215.38368683337626,
+   "mean_markout_passive_60s_bps": -1.5108182634539227,
+   "sd_is_bps": 408.7156116925292,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6527,94 +6527,94 @@
    "strategy": "immediate",
    "kind": "backtest",
    "n": 988,
-   "mean_is_bps": 291.6943090482773,
-   "mean_spread_bps": 284.475743254427,
+   "mean_is_bps": 731.0212829963256,
+   "mean_spread_bps": 723.8027172024752,
    "mean_drift_bps": 0.018500597123552752,
-   "mean_fees_bps": 7.200065196726789,
-   "mean_maker_share": 0.0,
-   "mean_passive_fill_rate": NaN,
-   "mean_completion_before_cleanup": 1.0,
-   "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 1196.1887232182028,
-   "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
-  },
-  {
-   "experiment": "replay_test_sensitivity",
-   "scope": "medium/kyle",
-   "strategy": "is",
-   "kind": "backtest",
-   "n": 988,
-   "mean_is_bps": 210.34684943893356,
-   "mean_spread_bps": 183.19489590484338,
-   "mean_drift_bps": 21.90002688567872,
-   "mean_fees_bps": 5.251926648411447,
-   "mean_maker_share": 0.36145363769578936,
-   "mean_passive_fill_rate": 0.2781897285479575,
-   "mean_completion_before_cleanup": 0.9545483910882859,
-   "mean_markout_passive_60s_bps": 13.62406803181922,
-   "sd_is_bps": 827.0170272551507,
-   "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
-  },
-  {
-   "experiment": "replay_test_sensitivity",
-   "scope": "medium/kyle",
-   "strategy": "passive",
-   "kind": "backtest",
-   "n": 988,
-   "mean_is_bps": 192.03349902301787,
-   "mean_spread_bps": 172.94318235849983,
-   "mean_drift_bps": 16.685786267418703,
-   "mean_fees_bps": 2.404530397099272,
-   "mean_maker_share": 0.7560105028984602,
-   "mean_passive_fill_rate": 0.49265537577723784,
-   "mean_completion_before_cleanup": 0.760098405666979,
-   "mean_markout_passive_60s_bps": 14.007849420391222,
-   "sd_is_bps": 782.5693288829458,
-   "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
-  },
-  {
-   "experiment": "replay_test_sensitivity",
-   "scope": "medium/kyle",
-   "strategy": "twap",
-   "kind": "backtest",
-   "n": 988,
-   "mean_is_bps": 87.94321766193309,
-   "mean_spread_bps": 40.021227967181645,
-   "mean_drift_bps": 42.48791314405699,
-   "mean_fees_bps": 5.434076550694445,
-   "mean_maker_share": 0.3326853981833242,
-   "mean_passive_fill_rate": 0.2807517339410182,
-   "mean_completion_before_cleanup": 0.9327674106421983,
-   "mean_markout_passive_60s_bps": 3.1080132267043146,
-   "sd_is_bps": 209.76845079910538,
-   "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
-  },
-  {
-   "experiment": "replay_test_sensitivity",
-   "scope": "medium/kyle",
-   "strategy": "twap_aggr",
-   "kind": "backtest",
-   "n": 988,
-   "mean_is_bps": 92.80926743586866,
-   "mean_spread_bps": 47.0378228615455,
-   "mean_drift_bps": 38.57137937759637,
    "mean_fees_bps": 7.200065196726788,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 208.91457604763679,
+   "sd_is_bps": 1953.1947587461561,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
+  },
+  {
+   "experiment": "replay_test_sensitivity",
+   "scope": "medium/kyle",
+   "strategy": "is",
+   "kind": "backtest",
+   "n": 988,
+   "mean_is_bps": 547.366498256184,
+   "mean_spread_bps": 522.9198883863653,
+   "mean_drift_bps": 18.732093937624587,
+   "mean_fees_bps": 5.714515932193942,
+   "mean_maker_share": 0.32807579917751933,
+   "mean_passive_fill_rate": 0.2506740964949236,
+   "mean_completion_before_cleanup": 0.9550441511377206,
+   "mean_markout_passive_60s_bps": 20.121402703432107,
+   "sd_is_bps": 1597.2302174171405,
+   "model_version": "oel-2",
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
+  },
+  {
+   "experiment": "replay_test_sensitivity",
+   "scope": "medium/kyle",
+   "strategy": "passive",
+   "kind": "backtest",
+   "n": 988,
+   "mean_is_bps": 618.0178650133806,
+   "mean_spread_bps": 603.0242725471426,
+   "mean_drift_bps": 10.697384133141286,
+   "mean_fees_bps": 4.296208333096927,
+   "mean_maker_share": 0.6078703430344404,
+   "mean_passive_fill_rate": 0.35194445877633274,
+   "mean_completion_before_cleanup": 0.6081262231395013,
+   "mean_markout_passive_60s_bps": -3.5831484197625314,
+   "sd_is_bps": 1899.4792533025454,
+   "model_version": "oel-2",
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
+  },
+  {
+   "experiment": "replay_test_sensitivity",
+   "scope": "medium/kyle",
+   "strategy": "twap",
+   "kind": "backtest",
+   "n": 988,
+   "mean_is_bps": 158.75095789854987,
+   "mean_spread_bps": 107.96245378642729,
+   "mean_drift_bps": 44.85509467066625,
+   "mean_fees_bps": 5.9334094414563125,
+   "mean_maker_share": 0.2936935584852199,
+   "mean_passive_fill_rate": 0.24505460146076316,
+   "mean_completion_before_cleanup": 0.9288679596285484,
+   "mean_markout_passive_60s_bps": 11.396696356394207,
+   "sd_is_bps": 412.02999994897544,
+   "model_version": "oel-2",
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
+  },
+  {
+   "experiment": "replay_test_sensitivity",
+   "scope": "medium/kyle",
+   "strategy": "twap_aggr",
+   "kind": "backtest",
+   "n": 988,
+   "mean_is_bps": 164.34219888213306,
+   "mean_spread_bps": 115.35378132539778,
+   "mean_drift_bps": 41.788352360008496,
+   "mean_fees_bps": 7.200065196726789,
+   "mean_maker_share": 0.0,
+   "mean_passive_fill_rate": NaN,
+   "mean_completion_before_cleanup": 1.0,
+   "mean_markout_passive_60s_bps": NaN,
+   "sd_is_bps": 410.8519356400667,
+   "model_version": "oel-2",
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6622,18 +6622,18 @@
    "strategy": "adaptive",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 16.846949661211664,
-   "mean_spread_bps": 11.370639095960652,
-   "mean_drift_bps": -0.6122793627555688,
-   "mean_fees_bps": 6.088589928006579,
-   "mean_maker_share": 0.07949685862785977,
-   "mean_passive_fill_rate": 0.10744576890950741,
+   "mean_is_bps": 20.00492204779126,
+   "mean_spread_bps": 12.51697678412073,
+   "mean_drift_bps": 1.3969985364897206,
+   "mean_fees_bps": 6.090946727180811,
+   "mean_maker_share": 0.07548404831938686,
+   "mean_passive_fill_rate": 0.11808261861815611,
    "mean_completion_before_cleanup": 0.9915870632596776,
-   "mean_markout_passive_60s_bps": -5.226520785215323,
-   "sd_is_bps": 43.02773306409857,
+   "mean_markout_passive_60s_bps": -4.831566932073712,
+   "sd_is_bps": 47.31065821557395,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6641,18 +6641,18 @@
    "strategy": "immediate",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 19.04074729434992,
-   "mean_spread_bps": 12.516579379039246,
+   "mean_is_bps": 232.30643938096185,
+   "mean_spread_bps": 225.78227146565115,
    "mean_drift_bps": -0.007012622720897616,
-   "mean_fees_bps": 6.531180538031573,
+   "mean_fees_bps": 6.531180538031572,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 19.26722049619968,
+   "sd_is_bps": 388.2359251885939,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6660,18 +6660,18 @@
    "strategy": "is",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 10.007459360609879,
-   "mean_spread_bps": 4.960563690865852,
-   "mean_drift_bps": 2.3989511074386147,
-   "mean_fees_bps": 2.6479445623054145,
-   "mean_maker_share": 0.5064676490091928,
-   "mean_passive_fill_rate": 0.4022198699103846,
-   "mean_completion_before_cleanup": 0.9588506899053305,
-   "mean_markout_passive_60s_bps": -6.049690496645363,
-   "sd_is_bps": 48.44033036909643,
+   "mean_is_bps": 126.618418354936,
+   "mean_spread_bps": 122.64584513088967,
+   "mean_drift_bps": 0.8295191897234163,
+   "mean_fees_bps": 3.1430540343229203,
+   "mean_maker_share": 0.4829832752207108,
+   "mean_passive_fill_rate": 0.3804191514599604,
+   "mean_completion_before_cleanup": 0.9607940777067221,
+   "mean_markout_passive_60s_bps": 0.14842064728409554,
+   "sd_is_bps": 259.3522937174663,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6679,18 +6679,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 5.5793650720834425,
-   "mean_spread_bps": -3.535856192499181,
-   "mean_drift_bps": 11.42901252515591,
-   "mean_fees_bps": -2.3137912605732858,
-   "mean_maker_share": 0.9231199267657777,
-   "mean_passive_fill_rate": 0.6719246461512334,
-   "mean_completion_before_cleanup": 0.9231199267657777,
-   "mean_markout_passive_60s_bps": 0.8639538732354959,
-   "sd_is_bps": 32.89029517206737,
+   "mean_is_bps": 103.90577548508145,
+   "mean_spread_bps": 101.54103495192503,
+   "mean_drift_bps": 3.091856129040574,
+   "mean_fees_bps": -0.7271155958841237,
+   "mean_maker_share": 0.868435499842276,
+   "mean_passive_fill_rate": 0.5704665547161066,
+   "mean_completion_before_cleanup": 0.868435499842276,
+   "mean_markout_passive_60s_bps": -3.7261412985543467,
+   "sd_is_bps": 279.35247137558514,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6698,18 +6698,18 @@
    "strategy": "twap",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 12.983875299696152,
-   "mean_spread_bps": 5.623234820410983,
-   "mean_drift_bps": 4.317768589798314,
-   "mean_fees_bps": 3.042871889486855,
-   "mean_maker_share": 0.46849420713911855,
-   "mean_passive_fill_rate": 0.4119190530580656,
-   "mean_completion_before_cleanup": 0.9437555984479958,
-   "mean_markout_passive_60s_bps": -4.885820160706249,
-   "sd_is_bps": 43.96871305535768,
+   "mean_is_bps": 25.079757330120934,
+   "mean_spread_bps": 18.35433499249259,
+   "mean_drift_bps": 3.129608215606892,
+   "mean_fees_bps": 3.59581412202145,
+   "mean_maker_share": 0.4411544504674846,
+   "mean_passive_fill_rate": 0.3818313131134447,
+   "mean_completion_before_cleanup": 0.9412583008356201,
+   "mean_markout_passive_60s_bps": -6.013929897337206,
+   "sd_is_bps": 57.61038850396681,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6717,18 +6717,18 @@
    "strategy": "twap_aggr",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 17.647564887460653,
-   "mean_spread_bps": 12.277816697272188,
-   "mean_drift_bps": -1.1614323478431094,
+   "mean_is_bps": 30.696089651245117,
+   "mean_spread_bps": 24.43460771535786,
+   "mean_drift_bps": -0.2696986021443136,
    "mean_fees_bps": 6.531180538031573,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 39.80119875112107,
+   "sd_is_bps": 55.42036093789942,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6736,18 +6736,18 @@
    "strategy": "adaptive",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 47.63169695521588,
-   "mean_spread_bps": 41.69623061432999,
-   "mean_drift_bps": 5.051751476163215,
-   "mean_fees_bps": 0.8837148647226818,
-   "mean_maker_share": 0.023306407057977586,
-   "mean_passive_fill_rate": 0.028085429498404306,
+   "mean_is_bps": 50.01168104574411,
+   "mean_spread_bps": 42.65842344661494,
+   "mean_drift_bps": 6.467024979162015,
+   "mean_fees_bps": 0.8862326199671562,
+   "mean_maker_share": 0.021131686410350126,
+   "mean_passive_fill_rate": 0.03039661601914717,
    "mean_completion_before_cleanup": 0.9912013821976289,
-   "mean_markout_passive_60s_bps": 6.941118407037085,
-   "sd_is_bps": 60.997451510112356,
+   "mean_markout_passive_60s_bps": 7.067154916646924,
+   "sd_is_bps": 68.00958036846674,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6755,18 +6755,18 @@
    "strategy": "immediate",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 46.23845123443089,
-   "mean_spread_bps": 45.292765598803086,
+   "mean_is_bps": 211.03773436707635,
+   "mean_spread_bps": 210.09204873144859,
    "mean_drift_bps": 0.031158180619737377,
    "mean_fees_bps": 0.9145274550080608,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 35.45172253164149,
+   "sd_is_bps": 388.8535406946316,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6774,18 +6774,18 @@
    "strategy": "is",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 35.71983674131284,
-   "mean_spread_bps": 31.36990175226024,
-   "mean_drift_bps": 3.6921655830481903,
-   "mean_fees_bps": 0.6577694060044108,
-   "mean_maker_share": 0.21487634053425042,
-   "mean_passive_fill_rate": 0.1367042860076346,
-   "mean_completion_before_cleanup": 0.950126842682756,
-   "mean_markout_passive_60s_bps": 7.524692416250313,
-   "sd_is_bps": 72.38150281951033,
+   "mean_is_bps": 139.8070256192521,
+   "mean_spread_bps": 135.14663313133008,
+   "mean_drift_bps": 3.9940548956487265,
+   "mean_fees_bps": 0.6663375922732988,
+   "mean_maker_share": 0.21339750402413382,
+   "mean_passive_fill_rate": 0.13554103637612142,
+   "mean_completion_before_cleanup": 0.9505150214234855,
+   "mean_markout_passive_60s_bps": 9.79196946333215,
+   "sd_is_bps": 302.8092949944748,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6793,18 +6793,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 26.691244569411648,
-   "mean_spread_bps": 16.873920981473084,
-   "mean_drift_bps": 9.693533713775793,
-   "mean_fees_bps": 0.12378987416277556,
-   "mean_maker_share": 0.6207187318224496,
-   "mean_passive_fill_rate": 0.2924401116362593,
-   "mean_completion_before_cleanup": 0.6207187318224496,
-   "mean_markout_passive_60s_bps": 5.947081117247555,
-   "sd_is_bps": 64.93142831609126,
+   "mean_is_bps": 130.1931041613818,
+   "mean_spread_bps": 120.58424805952706,
+   "mean_drift_bps": 9.382581813634275,
+   "mean_fees_bps": 0.22627428822045917,
+   "mean_maker_share": 0.5967658381503007,
+   "mean_passive_fill_rate": 0.27308263664022175,
+   "mean_completion_before_cleanup": 0.5967658381503007,
+   "mean_markout_passive_60s_bps": 5.864677212623622,
+   "sd_is_bps": 353.3897537363469,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6812,18 +6812,18 @@
    "strategy": "twap",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 41.68328437260568,
-   "mean_spread_bps": 33.55474165444435,
-   "mean_drift_bps": 7.44006239423698,
-   "mean_fees_bps": 0.6884803239243444,
-   "mean_maker_share": 0.19046384626697554,
-   "mean_passive_fill_rate": 0.1417523188668845,
-   "mean_completion_before_cleanup": 0.9181894419549547,
-   "mean_markout_passive_60s_bps": 5.3185556620831935,
-   "sd_is_bps": 62.92098358181078,
+   "mean_is_bps": 52.998704278540075,
+   "mean_spread_bps": 44.55664821439996,
+   "mean_drift_bps": 7.7256936553251325,
+   "mean_fees_bps": 0.716362408814992,
+   "mean_maker_share": 0.17807762918536604,
+   "mean_passive_fill_rate": 0.13215786371392454,
+   "mean_completion_before_cleanup": 0.9164794720006294,
+   "mean_markout_passive_60s_bps": 5.477975838102446,
+   "sd_is_bps": 84.4203060644931,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6831,18 +6831,18 @@
    "strategy": "twap_aggr",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 48.41600223123875,
-   "mean_spread_bps": 43.10230186117481,
-   "mean_drift_bps": 4.399172915055878,
+   "mean_is_bps": 59.89184084117894,
+   "mean_spread_bps": 53.962064162275496,
+   "mean_drift_bps": 5.015249223895389,
    "mean_fees_bps": 0.9145274550080608,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 57.34362467506288,
+   "sd_is_bps": 80.19878671020861,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6850,18 +6850,18 @@
    "strategy": "adaptive",
    "kind": "backtest",
    "n": 988,
-   "mean_is_bps": 98.30457100996227,
-   "mean_spread_bps": 45.045998634519435,
-   "mean_drift_bps": 46.34946239194175,
-   "mean_fees_bps": 6.909109983501094,
-   "mean_maker_share": 0.07327914567346368,
-   "mean_passive_fill_rate": 0.0893362785842968,
+   "mean_is_bps": 156.26044711427414,
+   "mean_spread_bps": 70.776512223744,
+   "mean_drift_bps": 78.51965306554638,
+   "mean_fees_bps": 6.964281824983745,
+   "mean_maker_share": 0.0618556748338745,
+   "mean_passive_fill_rate": 0.103459879833746,
    "mean_completion_before_cleanup": 0.9915549641865379,
-   "mean_markout_passive_60s_bps": 0.3031289226326319,
-   "sd_is_bps": 176.1937356089255,
+   "mean_markout_passive_60s_bps": -0.41893858505191045,
+   "sd_is_bps": 362.0440736631213,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6869,94 +6869,94 @@
    "strategy": "immediate",
    "kind": "backtest",
    "n": 988,
-   "mean_is_bps": 291.6943090482773,
-   "mean_spread_bps": 284.475743254427,
+   "mean_is_bps": 731.0212829963256,
+   "mean_spread_bps": 723.8027172024752,
    "mean_drift_bps": 0.018500597123552752,
-   "mean_fees_bps": 7.200065196726789,
-   "mean_maker_share": 0.0,
-   "mean_passive_fill_rate": NaN,
-   "mean_completion_before_cleanup": 1.0,
-   "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 1196.1887232182028,
-   "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
-  },
-  {
-   "experiment": "replay_test_sensitivity",
-   "scope": "medium/no_cross_fills",
-   "strategy": "is",
-   "kind": "backtest",
-   "n": 988,
-   "mean_is_bps": 227.65660880264696,
-   "mean_spread_bps": 199.41063426560456,
-   "mean_drift_bps": 22.189154639869592,
-   "mean_fees_bps": 6.056819897172829,
-   "mean_maker_share": 0.27407079563156256,
-   "mean_passive_fill_rate": 0.21314014007914353,
-   "mean_completion_before_cleanup": 0.9530377300995175,
-   "mean_markout_passive_60s_bps": 14.114472108963595,
-   "sd_is_bps": 886.1306651046584,
-   "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
-  },
-  {
-   "experiment": "replay_test_sensitivity",
-   "scope": "medium/no_cross_fills",
-   "strategy": "passive",
-   "kind": "backtest",
-   "n": 988,
-   "mean_is_bps": 263.0690005726085,
-   "mean_spread_bps": 240.13624553934488,
-   "mean_drift_bps": 18.012751336411885,
-   "mean_fees_bps": 4.920003696851769,
-   "mean_maker_share": 0.5098083085347523,
-   "mean_passive_fill_rate": 0.23555711512941227,
-   "mean_completion_before_cleanup": 0.512947988884178,
-   "mean_markout_passive_60s_bps": -1.8155929405342641,
-   "sd_is_bps": 1019.7363465522731,
-   "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
-  },
-  {
-   "experiment": "replay_test_sensitivity",
-   "scope": "medium/no_cross_fills",
-   "strategy": "twap",
-   "kind": "backtest",
-   "n": 988,
-   "mean_is_bps": 94.08009549041343,
-   "mean_spread_bps": 42.29270249024475,
-   "mean_drift_bps": 45.76697390367567,
-   "mean_fees_bps": 6.020419096493019,
-   "mean_maker_share": 0.27623089536746326,
-   "mean_passive_fill_rate": 0.2268715883193493,
-   "mean_completion_before_cleanup": 0.9275098496710219,
-   "mean_markout_passive_60s_bps": 1.1086865041156073,
-   "sd_is_bps": 176.15784187025614,
-   "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
-  },
-  {
-   "experiment": "replay_test_sensitivity",
-   "scope": "medium/no_cross_fills",
-   "strategy": "twap_aggr",
-   "kind": "backtest",
-   "n": 988,
-   "mean_is_bps": 97.19868521689844,
-   "mean_spread_bps": 47.085972663639666,
-   "mean_drift_bps": 42.91264735653198,
    "mean_fees_bps": 7.200065196726788,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 173.00849987138795,
+   "sd_is_bps": 1953.1947587461561,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
+  },
+  {
+   "experiment": "replay_test_sensitivity",
+   "scope": "medium/no_cross_fills",
+   "strategy": "is",
+   "kind": "backtest",
+   "n": 988,
+   "mean_is_bps": 564.4990030815783,
+   "mean_spread_bps": 535.7055429885269,
+   "mean_drift_bps": 22.735131193285405,
+   "mean_fees_bps": 6.058328899765931,
+   "mean_maker_share": 0.27413313331924843,
+   "mean_passive_fill_rate": 0.2133252977440155,
+   "mean_completion_before_cleanup": 0.9527996813922124,
+   "mean_markout_passive_60s_bps": 21.335143579245116,
+   "sd_is_bps": 1594.5033210638317,
+   "model_version": "oel-2",
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
+  },
+  {
+   "experiment": "replay_test_sensitivity",
+   "scope": "medium/no_cross_fills",
+   "strategy": "passive",
+   "kind": "backtest",
+   "n": 988,
+   "mean_is_bps": 656.0544296148981,
+   "mean_spread_bps": 633.2698859340802,
+   "mean_drift_bps": 17.871473234122057,
+   "mean_fees_bps": 4.913070446695992,
+   "mean_maker_share": 0.5105528984028098,
+   "mean_passive_fill_rate": 0.2357239276458583,
+   "mean_completion_before_cleanup": 0.5106641125516925,
+   "mean_markout_passive_60s_bps": 2.0031114804948635,
+   "sd_is_bps": 1933.6012464963069,
+   "model_version": "oel-2",
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
+  },
+  {
+   "experiment": "replay_test_sensitivity",
+   "scope": "medium/no_cross_fills",
+   "strategy": "twap",
+   "kind": "backtest",
+   "n": 988,
+   "mean_is_bps": 163.21773760496623,
+   "mean_spread_bps": 108.72534387362813,
+   "mean_drift_bps": 48.35669466772476,
+   "mean_fees_bps": 6.135699063613326,
+   "mean_maker_share": 0.2592636275083495,
+   "mean_passive_fill_rate": 0.21324082038921827,
+   "mean_completion_before_cleanup": 0.9252580512023278,
+   "mean_markout_passive_60s_bps": 11.55156767539971,
+   "sd_is_bps": 369.5085345930467,
+   "model_version": "oel-2",
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
+  },
+  {
+   "experiment": "replay_test_sensitivity",
+   "scope": "medium/no_cross_fills",
+   "strategy": "twap_aggr",
+   "kind": "backtest",
+   "n": 988,
+   "mean_is_bps": 168.09343334493522,
+   "mean_spread_bps": 115.22823838912963,
+   "mean_drift_bps": 45.6651297590788,
+   "mean_fees_bps": 7.200065196726789,
+   "mean_maker_share": 0.0,
+   "mean_passive_fill_rate": NaN,
+   "mean_completion_before_cleanup": 1.0,
+   "mean_markout_passive_60s_bps": NaN,
+   "sd_is_bps": 368.5332019528996,
+   "model_version": "oel-2",
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6964,18 +6964,18 @@
    "strategy": "adaptive",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 40.57886005870041,
-   "mean_spread_bps": 11.4342318401181,
-   "mean_drift_bps": 23.086133391151847,
-   "mean_fees_bps": 6.058494827430458,
-   "mean_maker_share": 0.08112200849476582,
-   "mean_passive_fill_rate": 0.10950100297609994,
+   "mean_is_bps": 43.409304281713666,
+   "mean_spread_bps": 12.570241730759845,
+   "mean_drift_bps": 24.76260789421039,
+   "mean_fees_bps": 6.076454656743428,
+   "mean_maker_share": 0.07953686343122401,
+   "mean_passive_fill_rate": 0.12116059808815642,
    "mean_completion_before_cleanup": 0.9915870632596776,
-   "mean_markout_passive_60s_bps": -3.9843254403615007,
-   "sd_is_bps": 63.49347605989057,
+   "mean_markout_passive_60s_bps": -4.270510084645151,
+   "sd_is_bps": 68.97172014241836,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -6983,18 +6983,18 @@
    "strategy": "immediate",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 19.04074729434992,
-   "mean_spread_bps": 12.516579379039246,
+   "mean_is_bps": 232.30643938096185,
+   "mean_spread_bps": 225.78227146565115,
    "mean_drift_bps": -0.007012622720897616,
-   "mean_fees_bps": 6.531180538031573,
+   "mean_fees_bps": 6.531180538031572,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 19.26722049619968,
+   "sd_is_bps": 388.2359251885939,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7002,18 +7002,18 @@
    "strategy": "is",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 19.903354539524543,
-   "mean_spread_bps": 10.978415178003537,
-   "mean_drift_bps": 4.267765015625599,
-   "mean_fees_bps": 4.657174345895406,
-   "mean_maker_share": 0.33131361447995145,
-   "mean_passive_fill_rate": 0.25073978369496563,
-   "mean_completion_before_cleanup": 0.9592766371176515,
-   "mean_markout_passive_60s_bps": -4.725094293192496,
-   "sd_is_bps": 52.359955006560355,
+   "mean_is_bps": 163.31461593110723,
+   "mean_spread_bps": 153.3263181190458,
+   "mean_drift_bps": 5.391831137537446,
+   "mean_fees_bps": 4.596466674524023,
+   "mean_maker_share": 0.33520739117220405,
+   "mean_passive_fill_rate": 0.25359928478896543,
+   "mean_completion_before_cleanup": 0.9599872147384416,
+   "mean_markout_passive_60s_bps": 2.2210550285247335,
+   "sd_is_bps": 292.96276222778215,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7021,18 +7021,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 26.576443234164703,
-   "mean_spread_bps": 14.323891489909732,
-   "mean_drift_bps": 10.338172509099257,
-   "mean_fees_bps": 1.914379235155715,
-   "mean_maker_share": 0.7183664327761762,
-   "mean_passive_fill_rate": 0.4111883786107124,
-   "mean_completion_before_cleanup": 0.7183664327761762,
-   "mean_markout_passive_60s_bps": -7.872856778309832,
-   "sd_is_bps": 52.005164623927584,
+   "mean_is_bps": 177.98334391323772,
+   "mean_spread_bps": 165.55445059130093,
+   "mean_drift_bps": 10.533306473272164,
+   "mean_fees_bps": 1.8955868486645746,
+   "mean_maker_share": 0.7191302835970063,
+   "mean_passive_fill_rate": 0.41246850710229516,
+   "mean_completion_before_cleanup": 0.7191302835970063,
+   "mean_markout_passive_60s_bps": -3.0050605831101485,
+   "sd_is_bps": 343.9074917869223,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7040,18 +7040,18 @@
    "strategy": "twap",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 37.53892192449588,
-   "mean_spread_bps": 9.585926698038099,
-   "mean_drift_bps": 23.655367766230246,
-   "mean_fees_bps": 4.297627460227539,
-   "mean_maker_share": 0.3725241872885386,
-   "mean_passive_fill_rate": 0.3070543050859035,
-   "mean_completion_before_cleanup": 0.9446372615398978,
-   "mean_markout_passive_60s_bps": -5.95904421396126,
-   "sd_is_bps": 62.297962650920134,
+   "mean_is_bps": 49.192356421007474,
+   "mean_spread_bps": 20.23630085732101,
+   "mean_drift_bps": 24.519998501913506,
+   "mean_fees_bps": 4.436057061772954,
+   "mean_maker_share": 0.3673756435688875,
+   "mean_passive_fill_rate": 0.3032436127688307,
+   "mean_completion_before_cleanup": 0.944229352998737,
+   "mean_markout_passive_60s_bps": -4.346637154685997,
+   "sd_is_bps": 81.8462739713071,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7059,18 +7059,18 @@
    "strategy": "twap_aggr",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 40.21510287833527,
-   "mean_spread_bps": 12.277816697272188,
-   "mean_drift_bps": 21.406105643031516,
+   "mean_is_bps": 53.1193162515293,
+   "mean_spread_bps": 24.4133336296555,
+   "mean_drift_bps": 22.17480208384224,
    "mean_fees_bps": 6.531180538031573,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 59.64418716261694,
+   "sd_is_bps": 80.3272029221701,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7078,18 +7078,18 @@
    "strategy": "adaptive",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 61.57443557599333,
-   "mean_spread_bps": 41.664240875060486,
-   "mean_drift_bps": 19.02675996010354,
-   "mean_fees_bps": 0.8834347408293047,
-   "mean_maker_share": 0.0240852261746099,
-   "mean_passive_fill_rate": 0.02896117544692739,
-   "mean_completion_before_cleanup": 0.9912013821976289,
-   "mean_markout_passive_60s_bps": 7.833276582278987,
-   "sd_is_bps": 71.97770056683194,
+   "mean_is_bps": 63.929349136180576,
+   "mean_spread_bps": 42.60555661149716,
+   "mean_drift_bps": 20.437870263867392,
+   "mean_fees_bps": 0.8859222608160283,
+   "mean_maker_share": 0.022151586951937908,
+   "mean_passive_fill_rate": 0.03100943342644682,
+   "mean_completion_before_cleanup": 0.9912058624843672,
+   "mean_markout_passive_60s_bps": 7.421688865300625,
+   "sd_is_bps": 80.59663845973208,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7097,18 +7097,18 @@
    "strategy": "immediate",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 46.23845123443089,
-   "mean_spread_bps": 45.292765598803086,
+   "mean_is_bps": 211.03773436707635,
+   "mean_spread_bps": 210.09204873144859,
    "mean_drift_bps": 0.031158180619737377,
    "mean_fees_bps": 0.9145274550080608,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 35.45172253164149,
+   "sd_is_bps": 388.8535406946316,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7116,18 +7116,18 @@
    "strategy": "is",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 42.21756931581945,
-   "mean_spread_bps": 32.806320271776805,
-   "mean_drift_bps": 8.699155415058337,
-   "mean_fees_bps": 0.7120936289843223,
-   "mean_maker_share": 0.18691227819206835,
-   "mean_passive_fill_rate": 0.12015022250527514,
-   "mean_completion_before_cleanup": 0.9492250303211354,
-   "mean_markout_passive_60s_bps": 11.386940914638442,
-   "sd_is_bps": 74.26884225349836,
+   "mean_is_bps": 152.27658003636216,
+   "mean_spread_bps": 142.44695542590543,
+   "mean_drift_bps": 9.118056795341042,
+   "mean_fees_bps": 0.7115678151156881,
+   "mean_maker_share": 0.18725024383469946,
+   "mean_passive_fill_rate": 0.12035047958111428,
+   "mean_completion_before_cleanup": 0.9496063841296646,
+   "mean_markout_passive_60s_bps": 14.576388280217072,
+   "sd_is_bps": 315.844073814004,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7135,18 +7135,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 36.59222534456555,
-   "mean_spread_bps": 22.529522157035675,
+   "mean_is_bps": 153.5095255091838,
+   "mean_spread_bps": 139.4468223216539,
    "mean_drift_bps": 13.694710578312751,
-   "mean_fees_bps": 0.3679926092171271,
+   "mean_fees_bps": 0.367992609217127,
    "mean_maker_share": 0.5157550286080801,
    "mean_passive_fill_rate": 0.1983390883124643,
    "mean_completion_before_cleanup": 0.5157550286080801,
-   "mean_markout_passive_60s_bps": 6.833262017469559,
-   "sd_is_bps": 69.90786994292074,
+   "mean_markout_passive_60s_bps": 10.680120260441862,
+   "sd_is_bps": 376.0316401319597,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7154,18 +7154,18 @@
    "strategy": "twap",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 55.653210819292156,
-   "mean_spread_bps": 34.868924821431776,
-   "mean_drift_bps": 20.050666402170922,
-   "mean_fees_bps": 0.7336195956894591,
-   "mean_maker_share": 0.16734877542977253,
-   "mean_passive_fill_rate": 0.12277826834735722,
-   "mean_completion_before_cleanup": 0.9171428911527264,
-   "mean_markout_passive_60s_bps": 5.7629584533601,
-   "sd_is_bps": 72.9503352130365,
+   "mean_is_bps": 66.8978557847833,
+   "mean_spread_bps": 45.67630653269641,
+   "mean_drift_bps": 20.470672809718724,
+   "mean_fees_bps": 0.7508764423681829,
+   "mean_maker_share": 0.15853452174529406,
+   "mean_passive_fill_rate": 0.11644004915561651,
+   "mean_completion_before_cleanup": 0.9158904532675545,
+   "mean_markout_passive_60s_bps": 6.328427202022574,
+   "sd_is_bps": 97.99488114325781,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7173,18 +7173,18 @@
    "strategy": "twap_aggr",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 61.47146164630227,
-   "mean_spread_bps": 43.10230186117481,
-   "mean_drift_bps": 17.454632330119395,
+   "mean_is_bps": 72.8465758876524,
+   "mean_spread_bps": 53.87572223533116,
+   "mean_drift_bps": 18.05632619731318,
    "mean_fees_bps": 0.9145274550080608,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 67.78359399430339,
+   "sd_is_bps": 93.81404447717905,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7192,18 +7192,18 @@
    "strategy": "adaptive",
    "kind": "backtest",
    "n": 988,
-   "mean_is_bps": 55.51246467899356,
-   "mean_spread_bps": 44.77230072911652,
-   "mean_drift_bps": 3.875847432538804,
-   "mean_fees_bps": 6.864316517338232,
-   "mean_maker_share": 0.08131709853349692,
-   "mean_passive_fill_rate": 0.09990631227007964,
+   "mean_is_bps": 114.2617372127805,
+   "mean_spread_bps": 70.87568071805462,
+   "mean_drift_bps": 36.4351124354225,
+   "mean_fees_bps": 6.95094405930339,
+   "mean_maker_share": 0.06621608058515846,
+   "mean_passive_fill_rate": 0.11152829338707851,
    "mean_completion_before_cleanup": 0.9915549641865379,
-   "mean_markout_passive_60s_bps": 0.7954784309156749,
-   "sd_is_bps": 117.5323612839295,
+   "mean_markout_passive_60s_bps": -1.198403814996702,
+   "sd_is_bps": 294.94633092319896,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7211,94 +7211,94 @@
    "strategy": "immediate",
    "kind": "backtest",
    "n": 988,
-   "mean_is_bps": 291.6943090482773,
-   "mean_spread_bps": 284.475743254427,
+   "mean_is_bps": 731.0212829963256,
+   "mean_spread_bps": 723.8027172024752,
    "mean_drift_bps": 0.018500597123552752,
-   "mean_fees_bps": 7.200065196726789,
-   "mean_maker_share": 0.0,
-   "mean_passive_fill_rate": NaN,
-   "mean_completion_before_cleanup": 1.0,
-   "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 1196.1887232182028,
-   "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
-  },
-  {
-   "experiment": "replay_test_sensitivity",
-   "scope": "medium/no_impact",
-   "strategy": "is",
-   "kind": "backtest",
-   "n": 988,
-   "mean_is_bps": 193.48651963966543,
-   "mean_spread_bps": 179.36152974998862,
-   "mean_drift_bps": 9.026622112122672,
-   "mean_fees_bps": 5.098367777554141,
-   "mean_maker_share": 0.3860932572479831,
-   "mean_passive_fill_rate": 0.3036680114956318,
-   "mean_completion_before_cleanup": 0.9571003320527769,
-   "mean_markout_passive_60s_bps": 4.675160935824754,
-   "sd_is_bps": 788.2511070003558,
-   "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
-  },
-  {
-   "experiment": "replay_test_sensitivity",
-   "scope": "medium/no_impact",
-   "strategy": "passive",
-   "kind": "backtest",
-   "n": 988,
-   "mean_is_bps": 179.5411494991701,
-   "mean_spread_bps": 166.41605229781038,
-   "mean_drift_bps": 11.287172950064955,
-   "mean_fees_bps": 1.8379242512947545,
-   "mean_maker_share": 0.7693782670325794,
-   "mean_passive_fill_rate": 0.5057633354820319,
-   "mean_completion_before_cleanup": 0.7719602529562801,
-   "mean_markout_passive_60s_bps": -9.064642050161185,
-   "sd_is_bps": 764.6114922185897,
-   "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
-  },
-  {
-   "experiment": "replay_test_sensitivity",
-   "scope": "medium/no_impact",
-   "strategy": "twap",
-   "kind": "backtest",
-   "n": 988,
-   "mean_is_bps": 51.85295770852173,
-   "mean_spread_bps": 39.11389600476207,
-   "mean_drift_bps": 7.515421204450651,
-   "mean_fees_bps": 5.223640499309,
-   "mean_maker_share": 0.3618836128402657,
-   "mean_passive_fill_rate": 0.31016695800952826,
-   "mean_completion_before_cleanup": 0.9357204341475982,
-   "mean_markout_passive_60s_bps": -2.7999115126045657,
-   "sd_is_bps": 120.85141420385241,
-   "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
-  },
-  {
-   "experiment": "replay_test_sensitivity",
-   "scope": "medium/no_impact",
-   "strategy": "twap_aggr",
-   "kind": "backtest",
-   "n": 988,
-   "mean_is_bps": 57.543111992832934,
-   "mean_spread_bps": 47.120112341017226,
-   "mean_drift_bps": 3.222934455088924,
    "mean_fees_bps": 7.200065196726788,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 117.38669248732953,
+   "sd_is_bps": 1953.1947587461561,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
+  },
+  {
+   "experiment": "replay_test_sensitivity",
+   "scope": "medium/no_impact",
+   "strategy": "is",
+   "kind": "backtest",
+   "n": 988,
+   "mean_is_bps": 531.2936429876162,
+   "mean_spread_bps": 516.650608428006,
+   "mean_drift_bps": 9.075968948637305,
+   "mean_fees_bps": 5.5670656109729215,
+   "mean_maker_share": 0.35788629068532063,
+   "mean_passive_fill_rate": 0.28314546026153825,
+   "mean_completion_before_cleanup": 0.9561420107120208,
+   "mean_markout_passive_60s_bps": 13.799548939699879,
+   "sd_is_bps": 1567.6475930271454,
+   "model_version": "oel-2",
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
+  },
+  {
+   "experiment": "replay_test_sensitivity",
+   "scope": "medium/no_impact",
+   "strategy": "passive",
+   "kind": "backtest",
+   "n": 988,
+   "mean_is_bps": 608.0415512694259,
+   "mean_spread_bps": 597.168756603691,
+   "mean_drift_bps": 6.730737705662841,
+   "mean_fees_bps": 4.142056960071944,
+   "mean_maker_share": 0.627368208978113,
+   "mean_passive_fill_rate": 0.3736406061416296,
+   "mean_completion_before_cleanup": 0.627477985889518,
+   "mean_markout_passive_60s_bps": -8.815338041123171,
+   "sd_is_bps": 1897.9128650781947,
+   "model_version": "oel-2",
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
+  },
+  {
+   "experiment": "replay_test_sensitivity",
+   "scope": "medium/no_impact",
+   "strategy": "twap",
+   "kind": "backtest",
+   "n": 988,
+   "mean_is_bps": 119.57747780805194,
+   "mean_spread_bps": 107.32717386562616,
+   "mean_drift_bps": 6.3982761549995235,
+   "mean_fees_bps": 5.852027787426256,
+   "mean_maker_share": 0.31002057225242124,
+   "mean_passive_fill_rate": 0.2625879724927002,
+   "mean_completion_before_cleanup": 0.9297870710284023,
+   "mean_markout_passive_60s_bps": 5.814267276451121,
+   "sd_is_bps": 297.2693745864255,
+   "model_version": "oel-2",
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
+  },
+  {
+   "experiment": "replay_test_sensitivity",
+   "scope": "medium/no_impact",
+   "strategy": "twap_aggr",
+   "kind": "backtest",
+   "n": 988,
+   "mean_is_bps": 125.64419133370983,
+   "mean_spread_bps": 115.2211916818941,
+   "mean_drift_bps": 3.222934455088924,
+   "mean_fees_bps": 7.200065196726789,
+   "mean_maker_share": 0.0,
+   "mean_passive_fill_rate": NaN,
+   "mean_completion_before_cleanup": 1.0,
+   "mean_markout_passive_60s_bps": NaN,
+   "sd_is_bps": 295.8792805924628,
+   "model_version": "oel-2",
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7306,18 +7306,18 @@
    "strategy": "adaptive",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 15.263750312030524,
-   "mean_spread_bps": 11.182584087322866,
-   "mean_drift_bps": -1.9305584355698877,
-   "mean_fees_bps": 6.011724660277546,
-   "mean_maker_share": 0.09947377051519281,
-   "mean_passive_fill_rate": 0.13360341385669675,
+   "mean_is_bps": 17.421373345069966,
+   "mean_spread_bps": 12.3189419522265,
+   "mean_drift_bps": -0.9142334718872369,
+   "mean_fees_bps": 6.016664864730706,
+   "mean_maker_share": 0.09460098801288425,
+   "mean_passive_fill_rate": 0.14377066657786278,
    "mean_completion_before_cleanup": 0.9915870632596776,
-   "mean_markout_passive_60s_bps": -7.188102341410768,
-   "sd_is_bps": 42.46187113657672,
+   "mean_markout_passive_60s_bps": -5.961898177851708,
+   "sd_is_bps": 44.925984773036,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7325,18 +7325,18 @@
    "strategy": "immediate",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 19.04074729434992,
-   "mean_spread_bps": 12.516579379039246,
+   "mean_is_bps": 232.30643938096185,
+   "mean_spread_bps": 225.78227146565115,
    "mean_drift_bps": -0.007012622720897616,
-   "mean_fees_bps": 6.531180538031573,
+   "mean_fees_bps": 6.531180538031572,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 19.26722049619968,
+   "sd_is_bps": 388.2359251885939,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7344,18 +7344,18 @@
    "strategy": "is",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 8.938646763307299,
-   "mean_spread_bps": 4.67867258825034,
-   "mean_drift_bps": 1.6773609440792763,
-   "mean_fees_bps": 2.582613230977682,
-   "mean_maker_share": 0.51964508612463,
-   "mean_passive_fill_rate": 0.4190136679973809,
-   "mean_completion_before_cleanup": 0.9598662758747794,
-   "mean_markout_passive_60s_bps": -8.230518902430383,
-   "sd_is_bps": 48.021947561557774,
+   "mean_is_bps": 115.86380072164944,
+   "mean_spread_bps": 112.0675731885531,
+   "mean_drift_bps": 1.0788840705314895,
+   "mean_fees_bps": 2.7173434625648536,
+   "mean_maker_share": 0.5193641045410033,
+   "mean_passive_fill_rate": 0.4205793882426438,
+   "mean_completion_before_cleanup": 0.9627005088068605,
+   "mean_markout_passive_60s_bps": -3.0803703288926485,
+   "sd_is_bps": 248.0465501011583,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7363,18 +7363,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 5.31551349009143,
-   "mean_spread_bps": -3.535896907181682,
-   "mean_drift_bps": 11.192445744483503,
-   "mean_fees_bps": -2.341035347210393,
-   "mean_maker_share": 0.9240135709457594,
-   "mean_passive_fill_rate": 0.6744222034485292,
-   "mean_completion_before_cleanup": 0.9240135709457594,
-   "mean_markout_passive_60s_bps": -6.917841995938849,
-   "sd_is_bps": 33.01148839228566,
+   "mean_is_bps": 91.89573647696518,
+   "mean_spread_bps": 89.04217264499125,
+   "mean_drift_bps": 3.9289462228320615,
+   "mean_fees_bps": -1.0753823908581281,
+   "mean_maker_share": 0.8827023681886431,
+   "mean_passive_fill_rate": 0.6005045089804286,
+   "mean_completion_before_cleanup": 0.8827023681886431,
+   "mean_markout_passive_60s_bps": -6.839188426081388,
+   "sd_is_bps": 262.2817192757229,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7382,18 +7382,18 @@
    "strategy": "twap",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 11.571987999052364,
-   "mean_spread_bps": 5.310121111512199,
-   "mean_drift_bps": 3.311239502189715,
-   "mean_fees_bps": 2.9506273853504514,
-   "mean_maker_share": 0.4878953070242108,
-   "mean_passive_fill_rate": 0.43248750778304335,
-   "mean_completion_before_cleanup": 0.9459826540777866,
-   "mean_markout_passive_60s_bps": -8.41319400813012,
-   "sd_is_bps": 43.6376189637529,
+   "mean_is_bps": 22.12329751684511,
+   "mean_spread_bps": 17.180081912357036,
+   "mean_drift_bps": 1.6447471936659552,
+   "mean_fees_bps": 3.298468410822122,
+   "mean_maker_share": 0.4701462547994851,
+   "mean_passive_fill_rate": 0.41246065856411496,
+   "mean_completion_before_cleanup": 0.9428356801975072,
+   "mean_markout_passive_60s_bps": -7.9724870143641065,
+   "sd_is_bps": 55.4307662801088,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7401,18 +7401,18 @@
    "strategy": "twap_aggr",
    "kind": "backtest",
    "n": 496,
-   "mean_is_bps": 16.655323887484744,
-   "mean_spread_bps": 12.277816697272188,
+   "mean_is_bps": 28.820550488778732,
+   "mean_spread_bps": 24.44304329856618,
    "mean_drift_bps": -2.1536733478190193,
    "mean_fees_bps": 6.531180538031573,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 39.28356258876146,
+   "sd_is_bps": 52.91467270466261,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7420,18 +7420,18 @@
    "strategy": "adaptive",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 40.9679478931958,
-   "mean_spread_bps": 41.49019041405424,
-   "mean_drift_bps": -1.401020337452728,
-   "mean_fees_bps": 0.8787778165942777,
-   "mean_maker_share": 0.02736666377345732,
-   "mean_passive_fill_rate": 0.03279076320375466,
-   "mean_completion_before_cleanup": 0.9912013821976289,
-   "mean_markout_passive_60s_bps": 8.50909847997355,
-   "sd_is_bps": 55.043046134976436,
+   "mean_is_bps": 43.36310176128446,
+   "mean_spread_bps": 42.50332808480489,
+   "mean_drift_bps": -0.02322025735449535,
+   "mean_fees_bps": 0.8829939338340669,
+   "mean_maker_share": 0.024453779805786054,
+   "mean_passive_fill_rate": 0.03619220814938191,
+   "mean_completion_before_cleanup": 0.9912103427711055,
+   "mean_markout_passive_60s_bps": 7.715015107349917,
+   "sd_is_bps": 59.81990426200998,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7439,18 +7439,18 @@
    "strategy": "immediate",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 46.23845123443089,
-   "mean_spread_bps": 45.292765598803086,
+   "mean_is_bps": 211.03773436707635,
+   "mean_spread_bps": 210.09204873144859,
    "mean_drift_bps": 0.031158180619737377,
    "mean_fees_bps": 0.9145274550080608,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 35.45172253164149,
+   "sd_is_bps": 388.8535406946316,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7458,18 +7458,18 @@
    "strategy": "is",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 32.70911835564317,
-   "mean_spread_bps": 30.272293505019103,
-   "mean_drift_bps": 1.8076040426345679,
-   "mean_fees_bps": 0.6292208079894968,
-   "mean_maker_share": 0.23306400303909147,
-   "mean_passive_fill_rate": 0.14976762192206444,
-   "mean_completion_before_cleanup": 0.9511527640389594,
-   "mean_markout_passive_60s_bps": 6.685799831627938,
-   "sd_is_bps": 71.65275961439607,
+   "mean_is_bps": 133.4930992787574,
+   "mean_spread_bps": 130.7148095643472,
+   "mean_drift_bps": 2.1409457937723517,
+   "mean_fees_bps": 0.637343920637788,
+   "mean_maker_share": 0.23129872792520176,
+   "mean_passive_fill_rate": 0.1485397358617682,
+   "mean_completion_before_cleanup": 0.9509533130435122,
+   "mean_markout_passive_60s_bps": 8.989898372518356,
+   "sd_is_bps": 292.7165734966244,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7477,18 +7477,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 24.382234273425304,
-   "mean_spread_bps": 15.3837212254766,
-   "mean_drift_bps": 8.918962774932305,
-   "mean_fees_bps": 0.07955027301640086,
-   "mean_maker_share": 0.6468424766466672,
-   "mean_passive_fill_rate": 0.31228652518044575,
-   "mean_completion_before_cleanup": 0.6468424766466672,
-   "mean_markout_passive_60s_bps": 0.5899027018165948,
-   "sd_is_bps": 64.3013316231025,
+   "mean_is_bps": 121.3075416679951,
+   "mean_spread_bps": 113.38047838145714,
+   "mean_drift_bps": 7.753472948112064,
+   "mean_fees_bps": 0.17359033842589366,
+   "mean_maker_share": 0.6257829572738877,
+   "mean_passive_fill_rate": 0.2984150920531478,
+   "mean_completion_before_cleanup": 0.6257829572738877,
+   "mean_markout_passive_60s_bps": 3.6709308825798694,
+   "sd_is_bps": 341.7935147517258,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7496,18 +7496,18 @@
    "strategy": "twap",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 34.77122775619687,
-   "mean_spread_bps": 32.18105468262936,
-   "mean_drift_bps": 1.9381082983937832,
-   "mean_fees_bps": 0.6520647751737333,
-   "mean_maker_share": 0.21060589900898807,
-   "mean_passive_fill_rate": 0.1582494057046762,
-   "mean_completion_before_cleanup": 0.91995186369436,
-   "mean_markout_passive_60s_bps": 6.577484762378964,
-   "sd_is_bps": 57.63911521913877,
+   "mean_is_bps": 46.3792366546383,
+   "mean_spread_bps": 43.77872153092434,
+   "mean_drift_bps": 1.9015240865219498,
+   "mean_fees_bps": 0.698991037192008,
+   "mean_maker_share": 0.19053028984834933,
+   "mean_passive_fill_rate": 0.1423629455122775,
+   "mean_completion_before_cleanup": 0.917648367390061,
+   "mean_markout_passive_60s_bps": 5.3670543717608,
+   "sd_is_bps": 75.24591755808119,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_test_sensitivity",
@@ -7515,18 +7515,18 @@
    "strategy": "twap_aggr",
    "kind": "backtest",
    "n": 1860,
-   "mean_is_bps": 42.47479695715728,
-   "mean_spread_bps": 43.10230186117481,
-   "mean_drift_bps": -1.5420323590255873,
+   "mean_is_bps": 53.96537935078917,
+   "mean_spread_bps": 54.21015155802201,
+   "mean_drift_bps": -1.1592996622409013,
    "mean_fees_bps": 0.9145274550080608,
    "mean_maker_share": 0.0,
    "mean_passive_fill_rate": NaN,
    "mean_completion_before_cleanup": 1.0,
    "mean_markout_passive_60s_bps": NaN,
-   "sd_is_bps": 51.60606685814216,
+   "sd_is_bps": 70.5451105021672,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_2way",
@@ -7534,18 +7534,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 200.89904976522038,
-   "mean_spread_bps": 179.84067387501128,
-   "mean_drift_bps": 18.538243641449874,
-   "mean_fees_bps": 2.52013224875926,
-   "mean_maker_share": 0.7149411551232986,
-   "mean_passive_fill_rate": 0.41453918257642136,
-   "mean_completion_before_cleanup": 0.7190217723989899,
-   "mean_markout_passive_60s_bps": 19.77670677297948,
-   "sd_is_bps": 888.211377447734,
+   "mean_is_bps": 632.543165130227,
+   "mean_spread_bps": 609.338706453955,
+   "mean_drift_bps": 18.740748839606145,
+   "mean_fees_bps": 4.463709836665874,
+   "mean_maker_share": 0.569881215421968,
+   "mean_passive_fill_rate": 0.2597448042390818,
+   "mean_completion_before_cleanup": 0.5700603847309448,
+   "mean_markout_passive_60s_bps": 9.104535417160687,
+   "sd_is_bps": 1918.1633287951865,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_2way",
@@ -7553,18 +7553,18 @@
    "strategy": "passive_2way",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 202.14651482160198,
-   "mean_spread_bps": 181.70776673192316,
-   "mean_drift_bps": 17.560465347093093,
-   "mean_fees_bps": 2.8782827425857365,
-   "mean_maker_share": 0.6648675166417496,
-   "mean_passive_fill_rate": 0.3248673278129562,
-   "mean_completion_before_cleanup": 0.6689481339174409,
-   "mean_markout_passive_60s_bps": 21.239615135550892,
-   "sd_is_bps": 889.8057073940853,
+   "mean_is_bps": 648.1664775101458,
+   "mean_spread_bps": 625.8713245470855,
+   "mean_drift_bps": 17.383915092351966,
+   "mean_fees_bps": 4.911237870708277,
+   "mean_maker_share": 0.5036846667918423,
+   "mean_passive_fill_rate": 0.11273912675343,
+   "mean_completion_before_cleanup": 0.5039190818554616,
+   "mean_markout_passive_60s_bps": 14.58027986099245,
+   "sd_is_bps": 1923.6960799830647,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_2way",
@@ -7572,18 +7572,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 9.19113538600995,
-   "mean_spread_bps": -3.1465501621219496,
-   "mean_drift_bps": 14.62228784710671,
-   "mean_fees_bps": -2.2846022989748107,
-   "mean_maker_share": 0.9154801961589479,
-   "mean_passive_fill_rate": 0.6546073372356453,
-   "mean_completion_before_cleanup": 0.917496325191206,
-   "mean_markout_passive_60s_bps": 19.925955537803286,
-   "sd_is_bps": 44.31389642430039,
+   "mean_is_bps": 141.03579483815471,
+   "mean_spread_bps": 121.14174095832564,
+   "mean_drift_bps": 19.556896253919703,
+   "mean_fees_bps": 0.33715762590937537,
+   "mean_maker_share": 0.8190857735866176,
+   "mean_passive_fill_rate": 0.4686245548382256,
+   "mean_completion_before_cleanup": 0.8191452887325473,
+   "mean_markout_passive_60s_bps": 0.10785497995307806,
+   "sd_is_bps": 307.80721023259304,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_2way",
@@ -7591,18 +7591,18 @@
    "strategy": "passive_2way",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 9.029517977337969,
-   "mean_spread_bps": -3.3289612617588986,
-   "mean_drift_bps": 14.643014334617368,
-   "mean_fees_bps": -2.284535095520499,
-   "mean_maker_share": 0.9154781666146278,
-   "mean_passive_fill_rate": 0.6387373909658398,
-   "mean_completion_before_cleanup": 0.9174942956468859,
-   "mean_markout_passive_60s_bps": 19.96993465468062,
-   "sd_is_bps": 44.79539119200461,
+   "mean_is_bps": 157.05732749352376,
+   "mean_spread_bps": 138.11974334951282,
+   "mean_drift_bps": 17.78333694446149,
+   "mean_fees_bps": 1.1542471995494479,
+   "mean_maker_share": 0.786630590710262,
+   "mean_passive_fill_rate": 0.2668933392176246,
+   "mean_completion_before_cleanup": 0.786954687127115,
+   "mean_markout_passive_60s_bps": 2.318266971439101,
+   "sd_is_bps": 325.3661130201285,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_2way",
@@ -7610,18 +7610,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 37.371693005756626,
-   "mean_spread_bps": 22.50202895547525,
-   "mean_drift_bps": 14.617088913614758,
-   "mean_fees_bps": 0.25257513666662074,
-   "mean_maker_share": 0.5602827430264125,
-   "mean_passive_fill_rate": 0.21060501116345315,
-   "mean_completion_before_cleanup": 0.5602827430264125,
-   "mean_markout_passive_60s_bps": 9.331913257127994,
-   "sd_is_bps": 78.35830061457995,
+   "mean_is_bps": 151.84392173560823,
+   "mean_spread_bps": 136.5575295129514,
+   "mean_drift_bps": 14.95059450705335,
+   "mean_fees_bps": 0.33579771560349614,
+   "mean_maker_share": 0.533470678393156,
+   "mean_passive_fill_rate": 0.1953435880947564,
+   "mean_completion_before_cleanup": 0.5335288151466208,
+   "mean_markout_passive_60s_bps": 10.223333326238249,
+   "sd_is_bps": 361.8546827301509,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_2way",
@@ -7629,18 +7629,18 @@
    "strategy": "passive_2way",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 38.380408302470876,
-   "mean_spread_bps": 24.703071052874062,
-   "mean_drift_bps": 13.241128242996341,
-   "mean_fees_bps": 0.4362090066004774,
-   "mean_maker_share": 0.42983007331206613,
-   "mean_passive_fill_rate": 0.06616704014274646,
-   "mean_completion_before_cleanup": 0.42983007331206613,
-   "mean_markout_passive_60s_bps": 13.00983354254315,
-   "sd_is_bps": 82.97066895144778,
+   "mean_is_bps": 164.29023743735465,
+   "mean_spread_bps": 150.3287582060111,
+   "mean_drift_bps": 13.473654711807827,
+   "mean_fees_bps": 0.4878245195357584,
+   "mean_maker_share": 0.411651292293571,
+   "mean_passive_fill_rate": 0.05736542587972773,
+   "mean_completion_before_cleanup": 0.411753720349979,
+   "mean_markout_passive_60s_bps": 14.942899842137097,
+   "sd_is_bps": 368.46584849215014,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_2way",
@@ -7648,18 +7648,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 261.96398363280605,
-   "mean_spread_bps": 242.0414329092699,
-   "mean_drift_bps": 15.01604287666292,
-   "mean_fees_bps": 4.906507846873256,
-   "mean_maker_share": 0.5114180964652768,
-   "mean_passive_fill_rate": 0.23164164010658808,
-   "mean_completion_before_cleanup": 0.5152966504610234,
-   "mean_markout_passive_60s_bps": 2.141194167204936,
-   "sd_is_bps": 1084.0694982869265,
+   "mean_is_bps": 652.3052435133667,
+   "mean_spread_bps": 632.2860680108421,
+   "mean_drift_bps": 15.124174659821739,
+   "mean_fees_bps": 4.895000842702982,
+   "mean_maker_share": 0.5128173458408634,
+   "mean_passive_fill_rate": 0.23218438633362032,
+   "mean_completion_before_cleanup": 0.5129219091681573,
+   "mean_markout_passive_60s_bps": 7.671747979749347,
+   "sd_is_bps": 1939.5295880233084,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_2way",
@@ -7667,18 +7667,18 @@
    "strategy": "passive_2way",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 257.69723698851465,
-   "mean_spread_bps": 238.1264907902336,
-   "mean_drift_bps": 14.067800317177037,
-   "mean_fees_bps": 5.502945881104059,
-   "mean_maker_share": 0.4141657181662792,
-   "mean_passive_fill_rate": 0.07347590894152094,
-   "mean_completion_before_cleanup": 0.4191613553046732,
-   "mean_markout_passive_60s_bps": 9.29173654255959,
-   "sd_is_bps": 1088.718579222153,
+   "mean_is_bps": 666.0637907410999,
+   "mean_spread_bps": 646.4249973244918,
+   "mean_drift_bps": 14.149641046764005,
+   "mean_fees_bps": 5.489152369844158,
+   "mean_maker_share": 0.4161049871180133,
+   "mean_passive_fill_rate": 0.07384828107122463,
+   "mean_completion_before_cleanup": 0.4163129609039887,
+   "mean_markout_passive_60s_bps": 14.208467539697615,
+   "sd_is_bps": 1944.5495218847304,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_2way",
@@ -7686,18 +7686,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 28.797218982499196,
-   "mean_spread_bps": 15.480506480914825,
-   "mean_drift_bps": 11.590783771501075,
-   "mean_fees_bps": 1.7259287300832973,
-   "mean_maker_share": 0.7267619981930467,
-   "mean_passive_fill_rate": 0.4071760555958103,
-   "mean_completion_before_cleanup": 0.7287781272253048,
-   "mean_markout_passive_60s_bps": -9.799482124394515,
-   "sd_is_bps": 59.558428792299445,
+   "mean_is_bps": 173.5829763563178,
+   "mean_spread_bps": 159.9954334302521,
+   "mean_drift_bps": 11.917308900582565,
+   "mean_fees_bps": 1.670234025483115,
+   "mean_maker_share": 0.7305735535472107,
+   "mean_passive_fill_rate": 0.4096012535540656,
+   "mean_completion_before_cleanup": 0.7306330686931404,
+   "mean_markout_passive_60s_bps": -4.878174954305269,
+   "sd_is_bps": 339.0524282749877,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_2way",
@@ -7705,18 +7705,18 @@
    "strategy": "passive_2way",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 18.525346302212455,
-   "mean_spread_bps": 10.982042838145034,
-   "mean_drift_bps": 3.2489929926828727,
-   "mean_fees_bps": 4.294310471384549,
-   "mean_maker_share": 0.41668588536749845,
-   "mean_passive_fill_rate": 0.07042399121439835,
-   "mean_completion_before_cleanup": 0.42188582904548494,
-   "mean_markout_passive_60s_bps": -3.1643742794480865,
-   "sd_is_bps": 69.95829752548904,
+   "mean_is_bps": 205.08547992341786,
+   "mean_spread_bps": 197.0020556805284,
+   "mean_drift_bps": 3.853675532194386,
+   "mean_fees_bps": 4.229748710695092,
+   "mean_maker_share": 0.4240015771441488,
+   "mean_passive_fill_rate": 0.0716659882845897,
+   "mean_completion_before_cleanup": 0.4243391332648021,
+   "mean_markout_passive_60s_bps": 0.24282759644318633,
+   "sd_is_bps": 370.96139528603,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_2way",
@@ -7724,18 +7724,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 39.819397507539215,
-   "mean_spread_bps": 25.139822743756586,
-   "mean_drift_bps": 14.320918516170199,
-   "mean_fees_bps": 0.3586562476124265,
-   "mean_maker_share": 0.5215909258566374,
-   "mean_passive_fill_rate": 0.19006730654034854,
-   "mean_completion_before_cleanup": 0.5217109188273009,
-   "mean_markout_passive_60s_bps": 6.157602445981452,
-   "sd_is_bps": 79.62355023326072,
+   "mean_is_bps": 154.20158042852114,
+   "mean_spread_bps": 139.52097512555227,
+   "mean_drift_bps": 14.322027748487178,
+   "mean_fees_bps": 0.3585775544817454,
+   "mean_maker_share": 0.5216311065691631,
+   "mean_passive_fill_rate": 0.19006977483029125,
+   "mean_completion_before_cleanup": 0.5216402593510596,
+   "mean_markout_passive_60s_bps": 10.131733395268098,
+   "sd_is_bps": 364.8797016545642,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_2way",
@@ -7743,18 +7743,18 @@
    "strategy": "passive_2way",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 39.825437432079774,
-   "mean_spread_bps": 26.08836919579325,
-   "mean_drift_bps": 13.23733148499783,
-   "mean_fees_bps": 0.499736751288696,
-   "mean_maker_share": 0.40581509091334284,
-   "mean_passive_fill_rate": 0.05597799965690226,
-   "mean_completion_before_cleanup": 0.40644050560539935,
-   "mean_markout_passive_60s_bps": 11.299998915271653,
-   "sd_is_bps": 84.41313958191543,
+   "mean_is_bps": 165.71052147704978,
+   "mean_spread_bps": 151.97036076935441,
+   "mean_drift_bps": 13.240553356566684,
+   "mean_fees_bps": 0.4996073511287282,
+   "mean_maker_share": 0.4058790178180176,
+   "mean_passive_fill_rate": 0.055976890656308904,
+   "mean_completion_before_cleanup": 0.4059414187278016,
+   "mean_markout_passive_60s_bps": 14.899260060194258,
+   "sd_is_bps": 370.6953417724486,
    "model_version": "oel-2",
-   "git_commit": "db89554b79d1d0f291f824387a676fcb35c779b2",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_iceberg",
@@ -7762,18 +7762,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 200.89904976522038,
-   "mean_spread_bps": 179.84067387501128,
-   "mean_drift_bps": 18.538243641449874,
-   "mean_fees_bps": 2.52013224875926,
-   "mean_maker_share": 0.7149411551232986,
-   "mean_passive_fill_rate": 0.41453918257642136,
-   "mean_completion_before_cleanup": 0.7190217723989899,
-   "mean_markout_passive_60s_bps": 19.77670677297948,
-   "sd_is_bps": 888.211377447734,
+   "mean_is_bps": 632.543165130227,
+   "mean_spread_bps": 609.338706453955,
+   "mean_drift_bps": 18.740748839606145,
+   "mean_fees_bps": 4.463709836665874,
+   "mean_maker_share": 0.569881215421968,
+   "mean_passive_fill_rate": 0.2597448042390818,
+   "mean_completion_before_cleanup": 0.5700603847309448,
+   "mean_markout_passive_60s_bps": 9.104535417160687,
+   "sd_is_bps": 1918.1633287951865,
    "model_version": "oel-2",
-   "git_commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_iceberg",
@@ -7781,18 +7781,18 @@
    "strategy": "passive_iceberg",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 252.57280758050862,
-   "mean_spread_bps": 230.26973250977596,
-   "mean_drift_bps": 16.955089703501375,
-   "mean_fees_bps": 5.347985367231259,
-   "mean_maker_share": 0.44454531557315075,
-   "mean_passive_fill_rate": 0.35887983120400224,
-   "mean_completion_before_cleanup": 0.4604769244758777,
-   "mean_markout_passive_60s_bps": 9.823608780879505,
-   "sd_is_bps": 1056.7304378987726,
+   "mean_is_bps": 668.3230946136362,
+   "mean_spread_bps": 648.0797337362607,
+   "mean_drift_bps": 14.79054997169831,
+   "mean_fees_bps": 5.452810905677243,
+   "mean_maker_share": 0.42763217393421754,
+   "mean_passive_fill_rate": 0.3551800210338576,
+   "mean_completion_before_cleanup": 0.43428131585439284,
+   "mean_markout_passive_60s_bps": 15.580345624306908,
+   "sd_is_bps": 1929.581698577603,
    "model_version": "oel-2",
-   "git_commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_iceberg",
@@ -7800,18 +7800,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 9.19113538600995,
-   "mean_spread_bps": -3.1465501621219496,
-   "mean_drift_bps": 14.62228784710671,
-   "mean_fees_bps": -2.2846022989748107,
-   "mean_maker_share": 0.9154801961589479,
-   "mean_passive_fill_rate": 0.6546073372356453,
-   "mean_completion_before_cleanup": 0.917496325191206,
-   "mean_markout_passive_60s_bps": 19.925955537803286,
-   "sd_is_bps": 44.31389642430039,
+   "mean_is_bps": 141.03579483815471,
+   "mean_spread_bps": 121.14174095832564,
+   "mean_drift_bps": 19.556896253919703,
+   "mean_fees_bps": 0.33715762590937537,
+   "mean_maker_share": 0.8190857735866176,
+   "mean_passive_fill_rate": 0.4686245548382256,
+   "mean_completion_before_cleanup": 0.8191452887325473,
+   "mean_markout_passive_60s_bps": 0.10785497995307806,
+   "sd_is_bps": 307.80721023259304,
    "model_version": "oel-2",
-   "git_commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_iceberg",
@@ -7819,18 +7819,18 @@
    "strategy": "passive_iceberg",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 20.66469505626637,
-   "mean_spread_bps": 5.089394908556866,
-   "mean_drift_bps": 13.281687361811345,
-   "mean_fees_bps": 2.293612785898157,
-   "mean_maker_share": 0.7248700755523325,
-   "mean_passive_fill_rate": 0.5225977391949448,
-   "mean_completion_before_cleanup": 0.7322781465667724,
-   "mean_markout_passive_60s_bps": -0.9801628680548844,
-   "sd_is_bps": 63.311096686851414,
+   "mean_is_bps": 188.6409395981252,
+   "mean_spread_bps": 173.85642115803927,
+   "mean_drift_bps": 12.459269814734965,
+   "mean_fees_bps": 2.325248625350953,
+   "mean_maker_share": 0.7249858401685652,
+   "mean_passive_fill_rate": 0.49297045116880445,
+   "mean_completion_before_cleanup": 0.7289384801039903,
+   "mean_markout_passive_60s_bps": 2.0590660224172543,
+   "sd_is_bps": 356.18717973360884,
    "model_version": "oel-2",
-   "git_commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_iceberg",
@@ -7838,18 +7838,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 37.371693005756626,
-   "mean_spread_bps": 22.50202895547525,
-   "mean_drift_bps": 14.617088913614758,
-   "mean_fees_bps": 0.25257513666662074,
-   "mean_maker_share": 0.5602827430264125,
-   "mean_passive_fill_rate": 0.21060501116345315,
-   "mean_completion_before_cleanup": 0.5602827430264125,
-   "mean_markout_passive_60s_bps": 9.331913257127994,
-   "sd_is_bps": 78.35830061457995,
+   "mean_is_bps": 151.84392173560823,
+   "mean_spread_bps": 136.5575295129514,
+   "mean_drift_bps": 14.95059450705335,
+   "mean_fees_bps": 0.33579771560349614,
+   "mean_maker_share": 0.533470678393156,
+   "mean_passive_fill_rate": 0.1953435880947564,
+   "mean_completion_before_cleanup": 0.5335288151466208,
+   "mean_markout_passive_60s_bps": 10.223333326238249,
+   "sd_is_bps": 361.8546827301509,
    "model_version": "oel-2",
-   "git_commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_iceberg",
@@ -7857,18 +7857,18 @@
    "strategy": "passive_iceberg",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 39.958236307886224,
-   "mean_spread_bps": 25.362046811610405,
-   "mean_drift_bps": 14.109858123279084,
-   "mean_fees_bps": 0.4863313729967327,
-   "mean_maker_share": 0.42761354302563737,
-   "mean_passive_fill_rate": 0.20613427891200753,
-   "mean_completion_before_cleanup": 0.42817371089449097,
-   "mean_markout_passive_60s_bps": 9.748060436647313,
-   "sd_is_bps": 83.71970935819988,
+   "mean_is_bps": 165.6540658389026,
+   "mean_spread_bps": 151.39778776090358,
+   "mean_drift_bps": 13.753176937778118,
+   "mean_fees_bps": 0.5031011402209122,
+   "mean_maker_share": 0.41769441987214734,
+   "mean_passive_fill_rate": 0.20762689861673325,
+   "mean_completion_before_cleanup": 0.41809450524258335,
+   "mean_markout_passive_60s_bps": 13.875207719206811,
+   "sd_is_bps": 374.6449667714263,
    "model_version": "oel-2",
-   "git_commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_iceberg",
@@ -7876,18 +7876,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 261.96398363280605,
-   "mean_spread_bps": 242.0414329092699,
-   "mean_drift_bps": 15.01604287666292,
-   "mean_fees_bps": 4.906507846873256,
-   "mean_maker_share": 0.5114180964652768,
-   "mean_passive_fill_rate": 0.23164164010658808,
-   "mean_completion_before_cleanup": 0.5152966504610234,
-   "mean_markout_passive_60s_bps": 2.141194167204936,
-   "sd_is_bps": 1084.0694982869265,
+   "mean_is_bps": 652.3052435133667,
+   "mean_spread_bps": 632.2860680108421,
+   "mean_drift_bps": 15.124174659821739,
+   "mean_fees_bps": 4.895000842702982,
+   "mean_maker_share": 0.5128173458408634,
+   "mean_passive_fill_rate": 0.23218438633362032,
+   "mean_completion_before_cleanup": 0.5129219091681573,
+   "mean_markout_passive_60s_bps": 7.671747979749347,
+   "sd_is_bps": 1939.5295880233084,
    "model_version": "oel-2",
-   "git_commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_iceberg",
@@ -7895,18 +7895,18 @@
    "strategy": "passive_iceberg",
    "kind": "backtest",
    "n": 2967,
-   "mean_is_bps": 257.57339996291216,
-   "mean_spread_bps": 237.41387121197815,
-   "mean_drift_bps": 14.538722437157547,
-   "mean_fees_bps": 5.620806313776443,
-   "mean_maker_share": 0.40126679900529244,
-   "mean_passive_fill_rate": 0.3231631769734901,
-   "mean_completion_before_cleanup": 0.41553605678053784,
-   "mean_markout_passive_60s_bps": 8.76736276135545,
-   "sd_is_bps": 1067.158987050755,
+   "mean_is_bps": 675.4896822550287,
+   "mean_spread_bps": 656.5106997238598,
+   "mean_drift_bps": 13.338186958428947,
+   "mean_fees_bps": 5.6407955727398615,
+   "mean_maker_share": 0.3980122590125559,
+   "mean_passive_fill_rate": 0.33183277789721816,
+   "mean_completion_before_cleanup": 0.40567640307012587,
+   "mean_markout_passive_60s_bps": 14.380767027001818,
+   "sd_is_bps": 1939.759646496511,
    "model_version": "oel-2",
-   "git_commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_iceberg",
@@ -7914,18 +7914,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 28.797218982499196,
-   "mean_spread_bps": 15.480506480914825,
-   "mean_drift_bps": 11.590783771501075,
-   "mean_fees_bps": 1.7259287300832973,
-   "mean_maker_share": 0.7267619981930467,
-   "mean_passive_fill_rate": 0.4071760555958103,
-   "mean_completion_before_cleanup": 0.7287781272253048,
-   "mean_markout_passive_60s_bps": -9.799482124394515,
-   "sd_is_bps": 59.558428792299445,
+   "mean_is_bps": 173.5829763563178,
+   "mean_spread_bps": 159.9954334302521,
+   "mean_drift_bps": 11.917308900582565,
+   "mean_fees_bps": 1.670234025483115,
+   "mean_maker_share": 0.7305735535472107,
+   "mean_passive_fill_rate": 0.4096012535540656,
+   "mean_completion_before_cleanup": 0.7306330686931404,
+   "mean_markout_passive_60s_bps": -4.878174954305269,
+   "sd_is_bps": 339.0524282749877,
    "model_version": "oel-2",
-   "git_commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_iceberg",
@@ -7933,18 +7933,18 @@
    "strategy": "passive_iceberg",
    "kind": "backtest",
    "n": 1488,
-   "mean_is_bps": 22.151529128550006,
-   "mean_spread_bps": 11.756199175351496,
-   "mean_drift_bps": 7.358772951117468,
-   "mean_fees_bps": 3.036557002081042,
-   "mean_maker_share": 0.637111271321817,
-   "mean_passive_fill_rate": 0.41222954937822065,
-   "mean_completion_before_cleanup": 0.6477388223869949,
-   "mean_markout_passive_60s_bps": -6.868309283642387,
-   "sd_is_bps": 64.84315771779052,
+   "mean_is_bps": 199.52926350516904,
+   "mean_spread_bps": 188.69467914980683,
+   "mean_drift_bps": 7.82192652829514,
+   "mean_fees_bps": 3.0126578270670317,
+   "mean_maker_share": 0.640735441198956,
+   "mean_passive_fill_rate": 0.4143981071692037,
+   "mean_completion_before_cleanup": 0.6484038959882986,
+   "mean_markout_passive_60s_bps": -2.1387165815989597,
+   "sd_is_bps": 365.146055950826,
    "model_version": "oel-2",
-   "git_commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_iceberg",
@@ -7952,18 +7952,18 @@
    "strategy": "passive",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 39.819397507539215,
-   "mean_spread_bps": 25.139822743756586,
-   "mean_drift_bps": 14.320918516170199,
-   "mean_fees_bps": 0.3586562476124265,
-   "mean_maker_share": 0.5215909258566374,
-   "mean_passive_fill_rate": 0.19006730654034854,
-   "mean_completion_before_cleanup": 0.5217109188273009,
-   "mean_markout_passive_60s_bps": 6.157602445981452,
-   "sd_is_bps": 79.62355023326072,
+   "mean_is_bps": 154.20158042852114,
+   "mean_spread_bps": 139.52097512555227,
+   "mean_drift_bps": 14.322027748487178,
+   "mean_fees_bps": 0.3585775544817454,
+   "mean_maker_share": 0.5216311065691631,
+   "mean_passive_fill_rate": 0.19006977483029125,
+   "mean_completion_before_cleanup": 0.5216402593510596,
+   "mean_markout_passive_60s_bps": 10.131733395268098,
+   "sd_is_bps": 364.8797016545642,
    "model_version": "oel-2",
-   "git_commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   },
   {
    "experiment": "replay_x_passive_iceberg",
@@ -7971,18 +7971,18 @@
    "strategy": "passive_iceberg",
    "kind": "backtest",
    "n": 5580,
-   "mean_is_bps": 40.03296256419731,
-   "mean_spread_bps": 25.755782973593185,
-   "mean_drift_bps": 13.77807614132253,
-   "mean_fees_bps": 0.49910344928159694,
-   "mean_maker_share": 0.4214957071891072,
-   "mean_passive_fill_rate": 0.2029742400941507,
-   "mean_completion_before_cleanup": 0.4219281057741794,
-   "mean_markout_passive_60s_bps": 9.55305437254464,
-   "sd_is_bps": 83.70578498873665,
+   "mean_is_bps": 166.4822232453165,
+   "mean_spread_bps": 152.4258364010726,
+   "mean_drift_bps": 13.545818225533178,
+   "mean_fees_bps": 0.5105686187107996,
+   "mean_maker_share": 0.4136955136790988,
+   "mean_passive_fill_rate": 0.2060072116290429,
+   "mean_completion_before_cleanup": 0.4140757389113054,
+   "mean_markout_passive_60s_bps": 13.845427986892199,
+   "sd_is_bps": 376.0681988618378,
    "model_version": "oel-2",
-   "git_commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
-   "generated_at": "2026-12-05T13:57:38+00:00"
+   "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+   "generated_at": "2026-12-06T05:50:05+00:00"
   }
  ]
 }

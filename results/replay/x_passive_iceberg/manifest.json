@@ -2,10 +2,10 @@
  "experiment": "replay_x_passive_iceberg",
  "package_version": "0.2.0",
  "model_version": "oel-2",
- "git_commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
- "started_at": "2026-12-04T17:05:44+00:00",
- "finished_at": "2026-12-04T17:30:57+00:00",
- "seconds": 1512.2,
+ "git_commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+ "started_at": "2026-12-06T03:52:55+00:00",
+ "finished_at": "2026-12-06T04:14:26+00:00",
+ "seconds": 1290.6,
  "days": [
   "20260601",
   "20261125"

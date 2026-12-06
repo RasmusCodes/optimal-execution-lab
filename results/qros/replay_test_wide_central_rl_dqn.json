@@ -14,7 +14,7 @@
   },
   "code": {
     "language": "python",
-    "commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
+    "commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
     "dirty": true,
     "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
     "entry_point": "scripts/run_replay.py",
@@ -41,15 +41,15 @@
   ],
   "results": {
     "metrics": {
-      "mean_is_bps": 51.30720930156578,
-      "mean_spread_bps": 37.977729151642244,
-      "mean_drift_bps": 12.579178892263986,
-      "mean_fees_bps": 0.7503012576595504,
-      "mean_maker_share": 0.16171648647780063,
-      "mean_passive_fill_rate": 0.11889019849212566,
-      "mean_completion_before_cleanup": 0.4838731383810804,
-      "mean_markout_passive_60s_bps": 10.363296759828422,
-      "sd_is_bps": 93.40930764624176,
+      "mean_is_bps": 146.28938210711175,
+      "mean_spread_bps": 132.9345340684495,
+      "mean_drift_bps": 12.645019325678943,
+      "mean_fees_bps": 0.709828712983343,
+      "mean_maker_share": 0.19841039038013558,
+      "mean_passive_fill_rate": 0.11727460879356812,
+      "mean_completion_before_cleanup": 0.41058931142660077,
+      "mean_markout_passive_60s_bps": 12.13744181792391,
+      "sd_is_bps": 267.6846015610748,
       "n_runs": 5580.0
     }
   },
@@ -63,6 +63,6 @@
       "2026-11-25"
     ]
   },
-  "started_at": "2026-12-05T14:01:29Z",
-  "finished_at": "2026-12-05T14:01:30Z"
+  "started_at": "2026-12-06T05:51:01Z",
+  "finished_at": "2026-12-06T05:51:02Z"
 }
