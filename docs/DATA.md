@@ -63,6 +63,15 @@ variants use validation days; test days are used once per pre-registered experim
 * **Lit flag:** trades not reported to the FINRA TRF (exchange code `D`). About 40% of these stocks' volume prints
   off-exchange (retail internalisation, dark pools), much of it at sub-penny prices; a displayed limit order can only
   be filled by lit trades, so only lit prints count for passive fills in the replay.
+* **Quote sizes (corrected 2026-12-05):** from 2025-11-03 the stored NBBO sizes (`best_bidsizeshares`,
+  `best_asksizeshares`) and the trades' matched NBBO sizes (`nbbqty`, `nboqty`) are exactly 100 times their earlier
+  scale, for every stock, while trade sizes are unchanged. That day the consolidated feeds began publishing quote
+  sizes in shares instead of round lots ([CTA round-lot FAQ](https://www.ctaplan.com/publicdocs/ctaplan/CTA_Round_Lot_Changes_FAQ.pdf));
+  the WRDS share columns, round lots x 100 until then, appear to have been multiplied by 100 again. Before that day
+  0.002-0.08% of stored sizes are multiples of 10,000, from it every one is, and the median stored best-bid size
+  jumps from 200 to 15,000-20,000 shares overnight (`results/erratum/sizes_break.csv`). `load_day` divides those
+  sizes by 100 from 2025-11-03 on. From that day every quote of these stocks is below $250, where a round lot is 100
+  shares, so the corrected sizes are whole round lots as before. What the error touched is in reports/RESULTS.md, *Correction (2026-12-05)*.
 
 ## Derived files (published)
 

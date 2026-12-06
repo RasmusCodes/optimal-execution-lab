@@ -1,94 +1,94 @@
 source,group,series,t,share
-taq,tick,large,0.01,0.000571429
-taq,tick,normal (matched),0.01,3.69188e-05
-taq,tick,large,0.1,0.00457143
-taq,tick,normal (matched),0.1,0.000239039
-taq,tick,large,0.25,0.0100952
-taq,tick,normal (matched),0.25,0.000603847
-taq,tick,large,0.5,0.0194286
-taq,tick,normal (matched),0.5,0.00109462
-taq,tick,large,1,0.0331429
-taq,tick,normal (matched),1,0.0500464
-taq,tick,large,2,0.0620952
-taq,tick,normal (matched),2,0.067803
-taq,tick,large,3,0.0874286
-taq,tick,normal (matched),3,0.0979937
-taq,tick,large,5,0.131429
-taq,tick,normal (matched),5,0.173793
-taq,tick,large,7.5,0.177905
-taq,tick,normal (matched),7.5,0.193559
-taq,tick,large,10,0.212762
-taq,tick,normal (matched),10,0.211384
-taq,tick,large,15,0.266476
-taq,tick,normal (matched),15,0.405046
-taq,tick,large,20,0.309333
-taq,tick,normal (matched),20,0.444963
-taq,tick,large,30,0.382286
-taq,tick,normal (matched),30,0.458776
-taq,tick,large,45,0.452
-taq,tick,normal (matched),45,0.485812
-taq,tick,large,60,0.505714
-taq,tick,normal (matched),60,0.534067
-taq,medium,large,0.01,0.00065853
-taq,medium,normal (matched),0.01,0.000411052
-taq,medium,large,0.1,0.00279875
-taq,medium,normal (matched),0.1,0.00159339
-taq,medium,large,0.25,0.00702432
-taq,medium,normal (matched),0.25,0.00402669
-taq,medium,large,0.5,0.012556
-taq,medium,normal (matched),0.5,0.00854616
-taq,medium,large,1,0.0229717
-taq,medium,normal (matched),1,0.0151297
-taq,medium,large,2,0.0415972
-taq,medium,normal (matched),2,0.0317404
-taq,medium,large,3,0.0587738
-taq,medium,normal (matched),3,0.0508245
-taq,medium,large,5,0.097649
-taq,medium,normal (matched),5,0.0952751
-taq,medium,large,7.5,0.129917
-taq,medium,normal (matched),7.5,0.123463
-taq,medium,large,10,0.157663
-taq,medium,normal (matched),10,0.147357
-taq,medium,large,15,0.199348
-taq,medium,normal (matched),15,0.189038
-taq,medium,large,20,0.232231
-taq,medium,normal (matched),20,0.220777
-taq,medium,large,30,0.283497
-taq,medium,normal (matched),30,0.28059
-taq,medium,large,45,0.339439
-taq,medium,normal (matched),45,0.337168
-taq,medium,large,60,0.382024
-taq,medium,normal (matched),60,0.386299
-taq,wide,large,0.01,0.000705482
-taq,wide,normal (matched),0.01,0.000193721
-taq,wide,large,0.1,0.00369576
-taq,wide,normal (matched),0.1,0.00374714
-taq,wide,large,0.25,0.0108588
-taq,wide,normal (matched),0.25,0.00925476
-taq,wide,large,0.5,0.0203908
-taq,wide,normal (matched),0.5,0.0156603
-taq,wide,large,1,0.0377232
-taq,wide,normal (matched),1,0.0300384
-taq,wide,large,2,0.0677102
-taq,wide,normal (matched),2,0.0595241
-taq,wide,large,3,0.0931837
-taq,wide,normal (matched),3,0.0862973
-taq,wide,large,5,0.150256
-taq,wide,normal (matched),5,0.15863
-taq,wide,large,7.5,0.194448
-taq,wide,normal (matched),7.5,0.201998
-taq,wide,large,10,0.231618
-taq,wide,normal (matched),10,0.232135
-taq,wide,large,15,0.282481
-taq,wide,normal (matched),15,0.282871
-taq,wide,large,20,0.317387
-taq,wide,normal (matched),20,0.317937
-taq,wide,large,30,0.371833
-taq,wide,normal (matched),30,0.375367
-taq,wide,large,45,0.430632
-taq,wide,normal (matched),45,0.431845
-taq,wide,large,60,0.473001
-taq,wide,normal (matched),60,0.470764
+taq,tick,large,0.01,0.00209205
+taq,tick,normal (matched),0.01,0.000388172
+taq,tick,large,0.1,0.0083682
+taq,tick,normal (matched),0.1,0.00469882
+taq,tick,large,0.25,0.0230126
+taq,tick,normal (matched),0.25,0.0101482
+taq,tick,large,0.5,0.0355649
+taq,tick,normal (matched),0.5,0.017861
+taq,tick,large,1,0.0502092
+taq,tick,normal (matched),1,0.0337152
+taq,tick,large,2,0.0962343
+taq,tick,normal (matched),2,0.0599473
+taq,tick,large,3,0.119247
+taq,tick,normal (matched),3,0.0868173
+taq,tick,large,5,0.17364
+taq,tick,normal (matched),5,0.138261
+taq,tick,large,7.5,0.221757
+taq,tick,normal (matched),7.5,0.181719
+taq,tick,large,10,0.261506
+taq,tick,normal (matched),10,0.220997
+taq,tick,large,15,0.3159
+taq,tick,normal (matched),15,0.28052
+taq,tick,large,20,0.357741
+taq,tick,normal (matched),20,0.326525
+taq,tick,large,30,0.426778
+taq,tick,normal (matched),30,0.397839
+taq,tick,large,45,0.5
+taq,tick,normal (matched),45,0.469962
+taq,tick,large,60,0.558577
+taq,tick,normal (matched),60,0.518914
+taq,medium,large,0.01,0.000738708
+taq,medium,normal (matched),0.01,0.000600436
+taq,medium,large,0.1,0.00327142
+taq,medium,normal (matched),0.1,0.00260133
+taq,medium,large,0.25,0.0108696
+taq,medium,normal (matched),0.25,0.00626688
+taq,medium,large,0.5,0.0170431
+taq,medium,normal (matched),0.5,0.0110033
+taq,medium,large,1,0.0304453
+taq,medium,normal (matched),1,0.0204035
+taq,medium,large,2,0.0568805
+taq,medium,normal (matched),2,0.0378951
+taq,medium,large,3,0.0786197
+taq,medium,normal (matched),3,0.0554051
+taq,medium,large,5,0.159878
+taq,medium,normal (matched),5,0.121261
+taq,medium,large,7.5,0.197393
+taq,medium,normal (matched),7.5,0.155285
+taq,medium,large,10,0.229949
+taq,medium,normal (matched),10,0.181534
+taq,medium,large,15,0.281026
+taq,medium,normal (matched),15,0.223365
+taq,medium,large,20,0.318858
+taq,medium,normal (matched),20,0.255869
+taq,medium,large,30,0.378271
+taq,medium,normal (matched),30,0.309466
+taq,medium,large,45,0.444439
+taq,medium,normal (matched),45,0.36731
+taq,medium,large,60,0.488919
+taq,medium,normal (matched),60,0.411309
+taq,wide,large,0.01,0.000562057
+taq,wide,normal (matched),0.01,0.00057688
+taq,wide,large,0.1,0.00421543
+taq,wide,normal (matched),0.1,0.00333954
+taq,wide,large,0.25,0.0123853
+taq,wide,normal (matched),0.25,0.00973262
+taq,wide,large,0.5,0.0248108
+taq,wide,normal (matched),0.5,0.0176553
+taq,wide,large,1,0.0471325
+taq,wide,normal (matched),1,0.0328466
+taq,wide,large,2,0.0847703
+taq,wide,normal (matched),2,0.0597651
+taq,wide,large,3,0.117891
+taq,wide,normal (matched),3,0.0835315
+taq,wide,large,5,0.242287
+taq,wide,normal (matched),5,0.183639
+taq,wide,large,7.5,0.297449
+taq,wide,normal (matched),7.5,0.225791
+taq,wide,large,10,0.341911
+taq,wide,normal (matched),10,0.259429
+taq,wide,large,15,0.402292
+taq,wide,normal (matched),15,0.306377
+taq,wide,large,20,0.438926
+taq,wide,normal (matched),20,0.338142
+taq,wide,large,30,0.493647
+taq,wide,normal (matched),30,0.387858
+taq,wide,large,45,0.547424
+taq,wide,normal (matched),45,0.439519
+taq,wide,large,60,0.584178
+taq,wide,normal (matched),60,0.476319
 sim,medium,"large, base",0.01,0
 sim,medium,"large, base",0.1,0
 sim,medium,"large, base",0.25,0

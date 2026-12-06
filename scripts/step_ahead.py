@@ -43,10 +43,11 @@ CURVE_T = (0.01, 0.1, 0.25, 0.5, 1.0, 2.0, 3.0, 5.0, 7.5, 10.0, 15.0, 20.0, 30.0
 
 # ------------------------------------------------------------------------------------------------ TAQ events
 def _taq_day(args):
-    from optexec.data.clean import CLOSE_NS, clean_nbbo
+    from optexec.data.clean import CLOSE_NS, clean_nbbo, fix_sizes
 
     ymd, Dmap, groups = args
     nb = pd.read_parquet(ROOT / "data" / "taq" / "days" / f"{ymd}_nbbo.parquet")
+    fix_sizes(nb, None, ymd)                       # sizes in shares (round lots before 2025-11-03)
     dets, ons = [], []
     for sym, g in nb.groupby("sym", sort=False):
         if sym not in Dmap:

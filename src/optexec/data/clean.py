@@ -11,6 +11,13 @@ Trades (WRDS consolidated trades with the prevailing NBBO)
   * signed by Lee-Ready against the WRDS-matched NBBO: above the mid -> buy, below -> sell, at the mid -> tick
     test against the previous different price;
   * ``lit`` marks prints on an exchange (not the FINRA TRF 'D'); only lit prints can fill a displayed limit order.
+Sizes
+  * from 2025-11-03 the stored NBBO sizes (``bidsz``, ``asksz``) and the trades' matched NBBO sizes (``nbbqty``,
+    ``nboqty``) are exactly 100 times their earlier scale, for every stock, overnight, while trade sizes are
+    unchanged; divided by 100 they have the earlier distribution (round lots). That day is the compliance date of
+    the SEC's round-lot and odd-lot definitions, when consolidated quote sizes changed from round lots to shares;
+    the WRDS share columns (round lots x 100) appear not to have been adjusted. ``load_day`` divides by 100 from
+    that day on (found 2026-12-05, see reports/RESULTS.md).
 """
 from __future__ import annotations
 
@@ -29,9 +36,34 @@ def regular_mask(cond: pd.Series) -> np.ndarray:
     return np.fromiter((set(x) <= REGULAR for x in c), dtype=bool, count=len(c))
 
 
+SIZE_SHARES_FROM = "20251103"   # quote sizes in shares (not round lots) in the consolidated feeds from this day
+
+
+def size_divisor(ymd: str) -> int:
+    """What the stored NBBO sizes of day ``ymd`` must be divided by to be shares (see the module docstring)."""
+    return 100 if str(ymd).replace("-", "")[:8] >= SIZE_SHARES_FROM else 1
+
+
+def fix_sizes(nb: pd.DataFrame | None, tr: pd.DataFrame | None, ymd: str) -> None:
+    """Rescale one day's stored NBBO sizes to shares, in place."""
+    k = size_divisor(ymd)
+    if k == 1:
+        return
+    if nb is not None:
+        for c in ("bidsz", "asksz"):
+            if c in nb:
+                nb[c] = nb[c] // k                      # exact: every stored size is a multiple of 100 then
+    if tr is not None:
+        for c in ("nbbqty", "nboqty"):
+            if c in tr:
+                tr[c] = tr[c] / k
+
+
 def load_day(root: Path, ymd: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """One day's NBBO updates and trades, with sizes in shares."""
     nb = pd.read_parquet(root / f"{ymd}_nbbo.parquet")
     tr = pd.read_parquet(root / f"{ymd}_trades.parquet")
+    fix_sizes(nb, tr, ymd)
     return nb, tr
 
 

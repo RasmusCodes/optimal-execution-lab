@@ -140,6 +140,7 @@ def _write_parquet(df: pd.DataFrame, path: Path) -> None:
     tmp.replace(path)
 
 
+# Stored as pulled; from 2025-11-03 the size columns are 100x too large and clean.load_day corrects them.
 NBBO_SQL = (
     "select sym_root as sym, "
     "(round(extract(epoch from time_m) * 1000000))::bigint * 1000 + coalesce(time_m_nano, 0) as t_ns, "

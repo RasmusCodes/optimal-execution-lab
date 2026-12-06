@@ -236,6 +236,40 @@ penny-jumping from other reasons, and E4's penny-jumpers would add to it. Hidden
 Matched shares of the large events: H8a 56% / 90% / 92%, H8b 22% / 54% / 79%, H8c 97% / 100% / 100% (tick /
 medium / wide; tick-constrained stocks rarely have a spread of 2 ticks).
 
+### Amendment (2026-12-05, committed before E5 is run again on the test days): NBBO sizes
+
+The first run of E5 on the test days stopped with an error before any comparison was computed: every event on the
+test days fell in the large class, so there were no normal-size quotes to compare with. Looking for the cause, I
+counted the test-day events by size class and looked at displayed sizes relative to D; I did not compute or look at
+any outcome (whether or when a quote was stepped ahead of). The cause: from 2025-11-03 the stored NBBO sizes are
+exactly 100 times their earlier scale. That day the consolidated feeds began publishing quote sizes in shares rather
+than round lots, and the WRDS share columns (round lots x 100 until then) appear to have been multiplied by 100
+again. All validation and test days and the last 41 of the 190 training days are affected. The evidence, and what
+else it touched (the TAQ replay), are in reports/RESULTS.md under *Correction (2026-12-05)*. Sizes are now divided
+by 100 from that day where the data are loaded (`src/optexec/data/clean.py`), and `scripts/step_ahead.py` applies
+the same correction.
+
+Nothing in E5's definitions, tests, positive control or decision rule changes. Three inputs do: D, now estimated
+from corrected training days (0 to 23% lower per stock, `results/erratum/sizes_depth.csv`); the test-day sizes
+themselves; and the replay's iceberg - full display that enters x*, which is re-run with corrected sizes before E5
+uses the test days again (central fill rules and without crossing-quote fills, as fixed above). The events of the
+first run are set aside unused, and every test day is extracted again. The positive control runs on simulated
+markets and is unaffected.
+
+The training-day table above came from uncorrected sizes, which made every quote after 2025-11-03 look large.
+Re-run on corrected sizes (exploration, not a test; the simulator rows are unchanged):
+
+| Training days, corrected sizes: excess in percentage points [95% interval] | tick | medium | wide |
+|---|---|---|---|
+| H8a: 5 s after E4's trigger | 3.5 [-0.4, 7.3] | 3.9 [3.0, 5.4] | 5.9 [4.6, 7.9] |
+| H8b: 1 s after a large improvement | 17.1 [6.9, 28.9] | 11.0 [8.1, 12.9] | 3.3 [2.0, 4.1] |
+| H8c: 1 s after a size build-up | 23.2 [16.9, 30.1] | 8.4 [6.5, 10.2] | 7.0 [4.5, 10.8] |
+| Positive control, H8a statistic with `passive`: penny-jumpers / no predators | 72.1 / -1.3 | 92.1 / 2.1 | 90.2 / 0.2 |
+| Encounter rate x, upper bound | 10.2% | 5.8% | 8.7% |
+
+Matched shares of the large events are now 97% to 100% in every test (normal-size quotes after 2025-11-03 had been
+missing as controls). x* depends on the corrected replay and is reported with the test results.
+
 ## Replay assumptions (fixed)
 
 Central case: square-root permanent impact with Y = 0.5 on executed quantity, passive fills included; transient
