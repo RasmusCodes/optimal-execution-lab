@@ -1,6 +1,7 @@
 """Erratum for the NBBO size units (reports/RESULTS.md, "Correction (2026-12-05)").
 
-    python scripts/erratum_sizes.py
+    python scripts/erratum_sizes.py              # parts 1-5 (seconds)
+    python scripts/erratum_sizes.py prebreak     # part 6 (a replay, a few minutes)
 
 From 2025-11-03 the stored NBBO sizes are 100 times their earlier scale (src/optexec/data/clean.py). This script
 records what that changed, from published files and aggregates only:
@@ -13,7 +14,10 @@ records what that changed, from published files and aggregates only:
 4. the published replay-dependent results before the correction (pre-registered hypotheses, H5b, the replay's
    adaptive tuning choice, replay summaries and the exploratory replays) -> results/erratum/sizes_before_summary.json;
 5. the simulator presets' depth targets as published and as the corrected training data give them, with the depth
-   the presets simulate (the presets are not recalibrated) -> results/erratum/sizes_targets.csv.
+   the presets simulate (the presets are not recalibrated) -> results/erratum/sizes_targets.csv;
+6. a check on days the error never touched: the replay of the immediate, passive and TWAP strategies (central model)
+   on the last 15 training days before 2025-11-03 -> results/erratum/prebreak/ (rows, manifest) and
+   results/erratum/sizes_prebreak.csv (mean and median shortfall per group, orders up to 10% of daily volume).
 
 Run after scripts/taq_stats.py and scripts/replay_params.py have been re-run on the corrected sizes.
 """
@@ -109,5 +113,30 @@ def main() -> None:
           "sizes_before_summary.json, sizes_targets.csv")
 
 
+def prebreak(n_days: int = 15, workers: int = 12) -> None:
+    """6. The replay on the last training days before the change, whose stored sizes were never affected."""
+    from optexec.calibrate import replay_params as rp
+    from optexec.data.clean import SIZE_SHARES_FROM
+    from optexec.data.taq import load_manifest
+    from optexec.experiments.replayrun import run
+
+    params = rp.load(ROOT / "results" / "calibration" / "replay_params.json")
+    groups = json.loads((ROOT / "results" / "calibration" / "groups.json").read_text(encoding="utf-8"))
+    man = load_manifest(ROOT / "data" / "taq")
+    days = sorted(d.replace("-", "") for d, e in man.items()
+                  if e["split"] == "train" and d.replace("-", "") < SIZE_SHARES_FROM)[-n_days:]
+    df = run("erratum_prebreak", days, ROOT / "data" / "taq" / "days", params, groups, ["immediate", "passive", "twap"],
+             {"central": {"model": "sqrt", "Y": 0.5}}, OUT / "prebreak", workers=workers)
+    s = (df[df.adv_frac <= 0.10].groupby(["group", "strategy_key"]).is_bps
+         .agg(n="size", mean="mean", median="median").reset_index())
+    s.insert(0, "first_day", days[0])
+    s.insert(1, "last_day", days[-1])
+    s.to_csv(OUT / "sizes_prebreak.csv", index=False, float_format="%.6g")
+    print(f"wrote {OUT}/prebreak/ and sizes_prebreak.csv ({days[0]} .. {days[-1]})")
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["prebreak"]:
+        prebreak()
+    else:
+        main()
