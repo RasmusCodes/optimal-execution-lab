@@ -1,25 +1,25 @@
 """Historical replay venue: a strategy trades against the real TAQ quote and trade sequence of one stock-day.
 
-History cannot show how the market would have reacted to our orders, so the replay makes its assumptions explicit
+History cannot show how the market would have reacted to its orders, so the replay makes its assumptions explicit
 (docs/tutorial/06_measuring_execution.md, "Historical replay"):
 
 Aggressive orders
   * take the displayed size at the far NBBO, then walk a *modelled* hidden book: levels every ``depth_step`` ticks
     with ``level_size`` shares each (TAQ has no depth beyond the touch);
-  * liquidity we consumed stays consumed: the same displayed size cannot be taken twice; it returns with time
+  * liquidity once consumed stays consumed: the same displayed size cannot be taken twice; it returns with time
     constant ``tau`` (or when the historical quote moves to another price);
-  * every later quote and trade price is shifted by our impact, s(t) = I(Q(t)) + sum_k a_k exp(-(t - t_k)/tau),
-    where Q is our cumulative signed executed quantity (passive fills included by default) and I is either the
+  * every later quote and trade price is shifted by own impact, s(t) = I(Q(t)) + sum_k a_k exp(-(t - t_k)/tau),
+    where Q is the cumulative signed executed quantity (passive fills included by default) and I is either the
     square-root law I(Q) = Y sigma_D sqrt(|Q| / V_D) sign(Q) (central case, Y = 0.5; Toth et al. 2011,
     Almgren et al. 2005) or the stock's training-period Kyle lambda, I(Q) = lambda Q (low case); a_k is
     ``transient_frac`` times the distance an aggressive order walked the book.
 Passive orders (conservative fills)
   * only lit prints (not the FINRA TRF) can fill a displayed order;
-  * at the best price, the displayed size when the order arrives is ahead of it; prints at our price eat that queue
+  * at the best price, the displayed size when the order arrives is ahead of it; prints at its price eat that queue
     first; displayed size that disappears without prints is cancellation, assumed to come pro-rata from ahead of
-    and behind us;
-  * a print *through* our price (a sale below our bid) fills us first: we would have been the better price;
-  * a quote that crosses our price (an offer at or below our bid) fills us up to its displayed size.
+    and behind it;
+  * a print *through* its price (a sale below its bid) fills it first: it would have been the better price;
+  * a quote that crosses its price (an offer at or below its bid) fills it up to the quote's displayed size.
 Latency and notification delays are applied as in the simulator.
 """
 from __future__ import annotations
@@ -40,7 +40,7 @@ from .core import View
 class ReplayImpact:
     depth_step: int              # ticks between modelled hidden levels beyond the touch
     level_size: int              # shares per modelled hidden level
-    model: str = "sqrt"          # "sqrt" | "linear" | "none": permanent impact of our executed quantity
+    model: str = "sqrt"          # "sqrt" | "linear" | "none": permanent impact of the executed quantity
     Y: float = 0.5               # square-root law coefficient
     sigma_daily: float = 0.0     # daily volatility, ticks
     daily_volume: float = 1.0    # shares
@@ -48,7 +48,7 @@ class ReplayImpact:
     tau: float = 60.0            # seconds: transient decay and replenishment of consumed liquidity
     transient_frac: float = 0.5  # share of the walk distance that moves the mid (transiently)
     include_passive: bool = True # passive fills move the price too (impact depends on quantity, not order type)
-    cross_fills: bool = True     # an opposite quote at or through our price fills us (else only prints do)
+    cross_fills: bool = True     # an opposite quote at or through the order's price fills it (else only prints do)
 
     def permanent(self, Q: float) -> float:
         if self.model == "sqrt":
@@ -60,7 +60,7 @@ class ReplayImpact:
 
 class ReplayVenue:
     kind = "replay"
-    view_includes_own = False     # the historical book never contains our virtual orders
+    view_includes_own = False     # the historical book never contains the virtual orders
 
     def __init__(self, nbbo, trades, impact: ReplayImpact, tick: float = 0.01, latency: float = 0.004,
                  jitter: float = 0.002, md_delay: float = 0.002, taker_fee: float = 0.003, maker_rebate: float = 0.002,
@@ -89,14 +89,14 @@ class ReplayVenue:
         self._seq = 0
         self.handler = None
         self.orders: dict[int, AgentOrder] = {}
-        self._rest: dict[int, dict] = {}          # cid -> {"ahead": shares, "disp": displayed size at our price}
+        self._rest: dict[int, dict] = {}          # cid -> {"ahead": shares, "disp": displayed size at its price}
         self._next_cid = 1
         self._last_arrive = -math.inf
-        self.Q = 0.0                               # our signed aggressive volume (shares)
+        self.Q = 0.0                               # own signed aggressive volume (shares)
         self._trans: list[tuple[float, float]] = []
         self._consumed: dict[tuple[int, int], tuple[float, float]] = {}
         self._tape: list[tuple] = []               # processed prints: (t, price ticks shifted, qty, sign, lit)
-        self._own: list[tuple] = []                # our fills: (t, price, qty, side)
+        self._own: list[tuple] = []                # own fills: (t, price, qty, side)
         self._vol = 0
         self.rec_dt = record_dt
         self._rec_next = 0.0
@@ -104,7 +104,7 @@ class ReplayVenue:
         self.rec_mid: list[float] = []
         self._advance_quotes(0.0)
 
-    # ------------------------------------------------------------------ prices with our impact
+    # ------------------------------------------------------------------ prices with own impact
     def shift(self, t: float | None = None) -> float:
         t = self.t if t is None else t
         imp = self.impact
@@ -273,7 +273,7 @@ class ReplayVenue:
                 if o.price == near:
                     ahead, d = disp, disp
                 elif (o.price - near) * o.side > 0:
-                    ahead, d = 0, None                     # we improve the market: nothing ahead
+                    ahead, d = 0, None                     # it improves the market: nothing ahead
                 else:
                     ahead, d = self.impact.level_size, None   # behind the best price: unknown queue, assume a level
                 self._rest[cid] = {"ahead": float(ahead), "disp": d}
@@ -304,7 +304,7 @@ class ReplayVenue:
                 if r is None:
                     continue
                 opp, opp_sz = (a, as_) if side == BUY else (b, bs)
-                if self.impact.cross_fills and (opp - o.price) * side <= 0:   # an offer at/below our bid
+                if self.impact.cross_fills and (opp - o.price) * side <= 0:   # an offer at/below its bid
                     avail = int(max(0.0, opp_sz - self._consumed_now(-side, opp)))
                     x = min(o.qty - o.filled, avail)
                     if x > 0:
@@ -386,7 +386,7 @@ class ReplayVenue:
                 break
             self._record_until(t_next)
             self.t = t_next
-            # ties: our own events first, then prints, then the quote update they caused (SIP order)
+            # ties: own events first, then prints, then the quote update they caused (SIP order)
             if t_h == t_next:
                 _, _, kind, payload = heapq.heappop(self._heap)
                 if kind == "new":

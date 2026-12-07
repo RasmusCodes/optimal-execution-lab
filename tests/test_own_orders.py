@@ -17,7 +17,7 @@ from optexec.sim import AgentOrder
 
 
 class StaticVenue:
-    """A frozen book of other traders plus our resting orders; cancels wait for ``confirm``."""
+    """A frozen book of other traders plus own resting orders; cancels wait for ``confirm``."""
     kind = "static"
     tick = 0.01
 
@@ -92,7 +92,7 @@ def test_view_without_own_orders():
     assert (ex.bid, ex.bid_sz) == (100, 300) and ex.bids == [(100, 300), (99, 500)]
     assert ex.asks == full.asks and ex.ask == 110
     assert ex.imbalance == pytest.approx((300 - 400) / 700)
-    assert full.imbalance == pytest.approx((2500 - 400) / 2900)      # our own size is not buying pressure
+    assert full.imbalance == pytest.approx((2500 - 400) / 2900)      # own size is not buying pressure
 
 
 def test_lone_improving_peg_stays_put():
@@ -104,10 +104,10 @@ def test_lone_improving_peg_stays_put():
 
 def test_peg_follows_the_market_away_and_stays_ahead_of_others():
     v, s, ctx = _peg()
-    v.others[BUY][103] = 200                                  # someone bids above us: the price moved away
+    v.others[BUY][103] = 200                                  # someone bids above it: the price moved away
     _checks(v, s, ctx)
     assert [o.price for o in v.live] == [104] and v.n_cancel == 1
-    v.others[BUY][104] = 100                                  # someone joins our price: step one tick inside again
+    v.others[BUY][104] = 100                                  # someone joins its price: step one tick inside again
     _checks(v, s, ctx)
     assert [o.price for o in v.live] == [105] and v.n_cancel == 2
     v.others[BUY][109] = 100                                  # others' spread of one tick: join, never cross
@@ -161,7 +161,7 @@ def test_replay_views_and_queue_estimates_are_not_adjusted():
     ctx = ExecContext(v, Parent(qty=2500, horizon=600.0), Strategy())
     o = ctx.post(100, 200)
     assert ctx.view(1, exclude_own=True) == ctx.view(1)
-    assert ctx.queue_estimate(o) == 300                         # oel-1 subtracted our virtual 200 shares: 100
+    assert ctx.queue_estimate(o) == 300                         # oel-1 subtracted the virtual 200 shares: 100
 
 
 def test_queue_estimate_in_the_simulator_counts_only_others_ahead():

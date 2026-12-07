@@ -69,7 +69,7 @@ DP policy (200,000 paths) equals the value function's prediction within 4 standa
 `rl/env.py` turns one parent order into an episode of $N=10$ decision steps of $T/N$ seconds.
 
 * **State** (features observed after the step's cancels are confirmed): fraction of time left, fraction of the
-  order left, spread in ticks, signed top-of-book imbalance (positive = pressure against us), signed mid move
+  order left, spread in ticks, signed top-of-book imbalance (positive = pressure against the order), signed mid move
   since arrival, far-side depth relative to the step's slice. The tabular agents discretise the first four into
   $10\times9\times3\times3 = 810$ states.
 * **Actions**, for this step's slice $q = \lceil R/\text{steps left}\rceil$: wait; rest $q$ at the near touch

@@ -7,7 +7,7 @@ A hidden *fundamental value* V (in ticks) follows
     V(t) = V0 + sigma * W(t) + lambda_p * U(t),
 
 where W is a standard Brownian motion (sampled on a 0.1 s grid) and U(t) is the cumulative signed volume of
-*uninformed* market orders, ours included. lambda_p is the permanent price impact per share: the market cannot
+*uninformed* market orders, the agent's included. lambda_p is the permanent price impact per share: the market cannot
 tell an uninformed trade from an informed one, so every uninformed share moves the value the market settles on
 (Kyle 1985). Informed trades are a consequence of V, not a cause.
 
@@ -27,7 +27,7 @@ Independent Poisson streams of background orders act on a price-time-priority bo
    coexist with modest volatility (the propagator discussion in the tutorial).
 4. **Informed traders** arrive at rate ``inf_rate``; one buys only if V exceeds the best ask by at least
    ``inf_threshold`` ticks (and sells symmetrically), with a limit at V -/+ threshold. They trade against quotes
-   that V has made stale, which is the adverse-selection risk of a slow resting order (such as ours).
+   that V has made stale, which is the adverse-selection risk of a slow resting order (such as the agent's).
 5. **Clean-up**: every 5 s, background orders more than ``max_depth_ticks`` from their side's best quote are
    cancelled (deterministic; keeps the book finite).
 
@@ -39,7 +39,7 @@ Common random numbers
 Each process has its own random stream and always consumes the same draws per event, whatever the state. Two runs
 with the same seed see identical background arrivals, sizes, distances, lifetimes and fundamental shocks, so the
 difference between two strategies (or between a strategy and no trading) is caused by the strategy alone. This is
-what makes ``impact = mid(with us) - mid(without us)`` an exact causal measurement inside the model.
+what makes ``impact = mid(with order) - mid(without order)`` an exact causal measurement inside the model.
 
 Latency
 -------

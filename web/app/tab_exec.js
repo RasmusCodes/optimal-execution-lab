@@ -1,5 +1,5 @@
 /* Execution lab: one parent order (run_execution) with full detail: price timeline and fills, schedule vs actual,
-   exact impact against the same seed without us, queue position, cost decomposition, metrics, and a replay
+   exact impact against the same seed without the order, queue position, cost decomposition, metrics, and a replay
    of the book snapshots synchronised with a cursor on every chart. */
 import { h, esc, refs, uid, fmt, fmtInt, fmtUsd, fmtPct, fmtDur, fmtClock, isNum, seg, select, field, badge, download, engineErrorText } from './util.js';
 import { plot, theme, layout, axis, alpha, vline, setCursor, chartMessage, priceFmt } from './charts.js';
@@ -80,20 +80,20 @@ export function mount(panel, app) {
           <section class="oel-card">
             <div class="oel-card-head"><h3 class="oel-card-title">Execution timeline</h3>
               <label class="oel-check"><input type="checkbox" id="${ids.showV}" data-r="showV"> hidden value V</label></div>
-            <div class="oel-chart oel-chart-lg" data-r="cTimeline" role="img" aria-label="Best bid and ask over time with our fills; marker size proportional to the fill size"></div>
+            <div class="oel-chart oel-chart-lg" data-r="cTimeline" role="img" aria-label="Best bid and ask over time with own fills; marker size proportional to the fill size"></div>
             <p class="oel-caption">Marker area grows with fill size. Shaded: the 10 minutes observed after the horizon (impact decay and markouts).</p>
           </section>
           <section class="oel-card">
-            <div class="oel-card-head"><h3 class="oel-card-title">Exact impact: the same market with and without us</h3></div>
-            <div class="oel-chart oel-chart-lg" data-r="cImpact" role="img" aria-label="Mid price with our order and without it (same random seed), and the difference in basis points"></div>
-            <p class="oel-caption">Common random numbers: the counterfactual market has the same seed but no parent order, so the gap between the two mids is exactly the impact we caused (lower panel, bps of the arrival mid).</p>
+            <div class="oel-card-head"><h3 class="oel-card-title">Exact impact: the same market with and without the order</h3></div>
+            <div class="oel-chart oel-chart-lg" data-r="cImpact" role="img" aria-label="Mid price with the order and without it (same random seed), and the difference in basis points"></div>
+            <p class="oel-caption">Common random numbers: the counterfactual market has the same seed but no parent order, so the gap between the two mids is exactly the impact the order caused (lower panel, bps of the arrival mid).</p>
           </section>
         </div>
       </div>
       <div class="oel-grid oel-g2">
         <section class="oel-card"><div class="oel-card-head"><h3 class="oel-card-title">Schedule vs actual</h3></div>
           <div class="oel-chart" data-r="cSchedule" role="img" aria-label="Target cumulative schedule and the actual cumulative fill"></div></section>
-        <section class="oel-card"><div class="oel-card-head"><h3 class="oel-card-title">Queue position of our resting orders</h3></div>
+        <section class="oel-card"><div class="oel-card-head"><h3 class="oel-card-title">Queue position of the resting orders</h3></div>
           <div class="oel-chart" data-r="cQueue" role="img" aria-label="Shares ahead of each resting order over time"></div></section>
       </div>
       <div class="oel-grid oel-g2">
@@ -187,7 +187,7 @@ export function mount(panel, app) {
       const predText = pr ? ` Predators: profit ${fmtUsd(pr.pnl, 0)} (marked to the mid at the end), ${fmtInt(pr.volume)} sh traded, ${fmtInt(pr.signal_wakes)} decisions with a large order detected.` : '';
       status(`${stratLabel(strategy)} · ${preset} · seed ${seed} · ${fmtInt(S.R.parent.qty)} sh over ${fmtDur(horizon)} · ${condText(cond)}. Computed in ${fmt(res.ms / 1000, 2)} s in your browser (${fmt(res.bytes / 1024, 0)} KB).${predText}`);
       r.out.hidden = false;
-      r.rsub.textContent = `book every ${bookDt} s; our orders highlighted`;
+      r.rsub.textContent = `book every ${bookDt} s; own orders highlighted`;
       r.rslider.max = String(Math.max(0, S.R.snaps.length - 1));
       renderKpis();
       renderMetrics();
@@ -276,8 +276,8 @@ export function mount(panel, app) {
     const t = theme();
     const D = S.R;
     const traces = [
-      { x: D.tm, y: D.mid, name: 'mid with our order', type: 'scatter', mode: 'lines', line: { color: t.c[0], width: 1.6 }, hovertemplate: '%{y:.3f}<extra>with us</extra>' },
-      { x: D.base.t, y: D.base.mid, name: 'mid without us (same seed)', type: 'scatter', mode: 'lines', line: { color: t.c[1], width: 1.4, dash: 'dash' }, hovertemplate: '%{y:.3f}<extra>without us</extra>' },
+      { x: D.tm, y: D.mid, name: 'mid with the order', type: 'scatter', mode: 'lines', line: { color: t.c[0], width: 1.6 }, hovertemplate: '%{y:.3f}<extra>with order</extra>' },
+      { x: D.base.t, y: D.base.mid, name: 'mid without the order (same seed)', type: 'scatter', mode: 'lines', line: { color: t.c[1], width: 1.4, dash: 'dash' }, hovertemplate: '%{y:.3f}<extra>without order</extra>' },
       { x: D.imp.t, y: D.imp.bps, name: 'impact (bps)', type: 'scatter', mode: 'lines', xaxis: 'x', yaxis: 'y2', line: { color: t.c[2], width: 1.7 }, fill: 'tozeroy', fillcolor: alpha(t.c[2], 0.14), hovertemplate: '%{y:.1f} bps<extra>impact</extra>' },
     ];
     const lay = layout(t, {
@@ -326,8 +326,8 @@ export function mount(panel, app) {
       x.push(null); ya.push(null); yl.push(null); txt.push('');
     }
     const traces = [
-      { x, y: yl, name: 'displayed size at our price', type: 'scatter', mode: 'lines', line: { color: t.faint, width: 1, dash: 'dot' }, connectgaps: false, hovertemplate: '%{y:,.0f} sh<extra>level</extra>' },
-      { x, y: ya, name: 'shares ahead of our order', type: 'scatter', mode: 'lines+markers', line: { color: t.c[0], width: 1.5 }, marker: { size: 3, color: t.c[0] }, connectgaps: false, text: txt, hovertemplate: '%{y:,.0f} sh ahead, %{text}<extra></extra>' },
+      { x, y: yl, name: 'displayed size at the order price', type: 'scatter', mode: 'lines', line: { color: t.faint, width: 1, dash: 'dot' }, connectgaps: false, hovertemplate: '%{y:,.0f} sh<extra>level</extra>' },
+      { x, y: ya, name: 'shares ahead of the order', type: 'scatter', mode: 'lines+markers', line: { color: t.c[0], width: 1.5 }, marker: { size: 3, color: t.c[0] }, connectgaps: false, text: txt, hovertemplate: '%{y:,.0f} sh ahead, %{text}<extra></extra>' },
     ];
     const lay = layout(t, {
       margin: { t: 28 }, xaxis: xMin(t), yaxis: axis(t, { title: { text: 'shares' }, rangemode: 'tozero' }),

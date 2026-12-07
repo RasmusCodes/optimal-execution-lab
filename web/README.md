@@ -42,7 +42,7 @@ Python's `http.server` sends no cache headers, so the browser may reuse stale mo
 | `app/engine.js` | main-thread RPC: `engine.call(fn, ...args)` resolves to the parsed JSON; `callRaw` adds timing and size |
 | `app/util.js` | DOM, formatting, statistics, sortable tables, CSV download, script loading, provenance badges |
 | `app/charts.js` | Plotly loader, theme-aware layouts (colours read from CSS variables at render time), cursor shapes |
-| `app/ladder.js` | order-book ladder (HTML), our orders drawn at their queue position |
+| `app/ladder.js` | order-book ladder (HTML), own orders drawn at their queue position |
 | `app/meta.js` | strategies, presets, market-condition sliders, metric labels |
 | `app/math.js` | Almgren-Chriss, Obizhaeva-Wang (Gaussian elimination), GLFT (closed form + RK4 check), Bertsimas-Lo |
 | `app/tab_*.js` | one module per tab |

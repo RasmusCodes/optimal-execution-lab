@@ -4,7 +4,7 @@
 
 1. oel-1 means: the published oel-1 simulator rows are read from git history (commit d92d2cb) and summarised per
    experiment, preset, condition and strategy -> results/erratum/oel1_means.csv.
-2. Peg diagnostic on TRAINING seeds: the oel-1 target rule (book read with our own order in it) against the corrected
+2. Peg diagnostic on TRAINING seeds: the oel-1 target rule (book read with its own order in it) against the corrected
    rule, counting re-posts up and down -> results/erratum/peg_diagnostic.csv. oel-1's cancel/re-post churn re-priced
    the order from the book without it, so the order also followed falling prices (an unintended two-way peg).
 """
@@ -61,7 +61,7 @@ def _diag(args):
     from optexec.experiments import factory as F
 
     def oel1_price(ctx, improve_min_spread=2):
-        v = ctx.view(1)                                # oel-1: the book WITH our own order
+        v = ctx.view(1)                                # oel-1: the book WITH its own order
         s = ctx.side
         near, far = v.near(s), v.far(s)
         if near is None and far is None:

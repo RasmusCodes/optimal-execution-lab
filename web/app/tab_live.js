@@ -30,12 +30,12 @@ export function mount(panel, app) {
         <div class="oel-card-head"><h3 class="oel-card-title">Order book</h3>
           <label class="oel-check"><input type="checkbox" id="${ids.showV}" data-r="showV" checked> show hidden value V</label></div>
         <div class="oel-ladder" data-r="ladder" role="group"></div>
-        <p class="oel-caption">Ten levels per side. Rows with our orders are tinted; the solid segment inside a depth bar is our order, placed behind the shares queued ahead of it (price-time priority).</p>
+        <p class="oel-caption">Ten levels per side. Rows with your orders are tinted; the solid segment inside a depth bar is your order, placed behind the shares queued ahead of it (price-time priority).</p>
       </section>
       <section class="oel-card">
-        <div class="oel-card-head"><h3 class="oel-card-title">Price, last 5 simulated minutes</h3><span class="oel-card-sub">triangles = our fills</span></div>
-        <div class="oel-chart oel-chart-xl" data-r="chart" role="img" aria-label="Best bid, best ask, mid and hidden value over the last five simulated minutes, with market trades and our fills"></div>
-        <p class="oel-caption">V is the hidden fundamental value: informed traders trade towards it, and uninformed order flow (including ours) moves it through permanent impact.</p>
+        <div class="oel-card-head"><h3 class="oel-card-title">Price, last 5 simulated minutes</h3><span class="oel-card-sub">triangles = your fills</span></div>
+        <div class="oel-chart oel-chart-xl" data-r="chart" role="img" aria-label="Best bid, best ask, mid and hidden value over the last five simulated minutes, with market trades and your fills"></div>
+        <p class="oel-caption">V is the hidden fundamental value: informed traders trade towards it, and uninformed order flow (including yours) moves it through permanent impact.</p>
       </section>
       <section class="oel-card oel-live-ticket">
         <div class="oel-card-head"><h3 class="oel-card-title">Order ticket</h3></div>
@@ -60,7 +60,7 @@ export function mount(panel, app) {
     </div>
     <div class="oel-grid oel-g-live-bottom">
       <section class="oel-card">
-        <div class="oel-card-head"><h3 class="oel-card-title">Our orders</h3><button type="button" class="oel-btn oel-btn-ghost oel-btn-sm" data-r="cancelAll">Cancel all</button></div>
+        <div class="oel-card-head"><h3 class="oel-card-title">Your orders</h3><button type="button" class="oel-btn oel-btn-ghost oel-btn-sm" data-r="cancelAll">Cancel all</button></div>
         <div data-r="own"></div>
         <div class="oel-sec-title" style="margin:12px 0 6px">Activity</div>
         <div class="oel-log" data-r="log" aria-live="polite"></div>
@@ -255,7 +255,7 @@ export function mount(panel, app) {
     if (sig === S.sigOwn) return;
     S.sigOwn = sig;
     if (!rows.length) { r.own.innerHTML = '<p class="oel-hint">No orders yet. A limit order joins the back of the queue at its price; a market order walks the book.</p>'; return; }
-    r.own.innerHTML = `<div class="oel-table-wrap"><table class="oel-table"><thead><tr><th class="l">#</th><th class="l">side</th><th class="l">type</th><th>price</th><th>qty</th><th>filled</th><th class="l">status</th><th title="shares ahead of us at our price / displayed size there">queue ahead</th><th><span class="oel-sr">cancel</span></th></tr></thead><tbody>${
+    r.own.innerHTML = `<div class="oel-table-wrap"><table class="oel-table"><thead><tr><th class="l">#</th><th class="l">side</th><th class="l">type</th><th>price</th><th>qty</th><th>filled</th><th class="l">status</th><th title="shares ahead of you at your price / displayed size there">queue ahead</th><th><span class="oel-sr">cancel</span></th></tr></thead><tbody>${
       rows.map((o) => {
         const lvl = S.book && o.price != null ? levelQty(S.book, o.side, o.price) : null;
         const open = OPEN.has(o.status);
@@ -386,9 +386,9 @@ export function mount(panel, app) {
         text: tr.map((x) => `${x.side > 0 ? 'buy' : 'sell'} ${x.qty}`), hovertemplate: '%{y:.2f} %{text}<extra>trade</extra>',
       });
       traces.push({
-        x: fills.map((f) => X(f.t)), y: fills.map((f) => f.price * tick), name: 'our fills', type: 'scatter', mode: 'markers',
+        x: fills.map((f) => X(f.t)), y: fills.map((f) => f.price * tick), name: 'your fills', type: 'scatter', mode: 'markers',
         marker: { symbol: fills.map((f) => (f.side > 0 ? 'triangle-up' : 'triangle-down')), size: 12, color: t.accent, line: { color: t.surface, width: 1.5 } },
-        text: fills.map((f) => `${f.side > 0 ? 'bought' : 'sold'} ${f.qty} (${f.maker ? 'maker' : 'taker'})`), hovertemplate: '%{y:.2f} %{text}<extra>us</extra>',
+        text: fills.map((f) => `${f.side > 0 ? 'bought' : 'sold'} ${f.qty} (${f.maker ? 'maker' : 'taker'})`), hovertemplate: '%{y:.2f} %{text}<extra>you</extra>',
       });
       const lay = layout(t, {
         margin: { l: 50, r: 10, t: 26, b: 34 },

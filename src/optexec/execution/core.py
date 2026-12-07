@@ -4,7 +4,7 @@ A *parent* order (buy 2,500 shares within 30 minutes) is worked by a *strategy* 
 only sees what a real trader would see:
 
 * the public book at its decision times (``View``), including its own displayed orders, or the book of everybody
-  else (``ctx.view(levels, exclude_own=True)``: our resting orders, as we last know them, taken out), which is what
+  else (``ctx.view(levels, exclude_own=True)``: its resting orders, as it last knows them, taken out), which is what
   strategies peg to and read signals from;
 * its own orders' state as reported by the venue, md_delay after the fact (``AgentOrder.known_*``);
 * a conservative estimate of its queue position from public data (``ExecContext.queue_estimate``).
@@ -83,7 +83,7 @@ class View:
         return (self.bid_sz - self.ask_sz) / s if s > 0 else 0.0
 
     def near(self, side: int) -> int | None:
-        """Best price on our own side (bid for a buyer)."""
+        """Best price on its own side (bid for a buyer)."""
         return self.bid if side == BUY else self.ask
 
     def far(self, side: int) -> int | None:
@@ -113,7 +113,7 @@ class _Adapter:
 class SimVenue:
     """The event-driven simulator as an execution venue."""
     kind = "sim"
-    view_includes_own = True      # our orders rest in the simulated book, so the public view contains them
+    view_includes_own = True      # own orders rest in the simulated book, so the public view contains them
 
     def __init__(self, params: MarketParams, seed: int, record_dt: float = 0.5, book_dt: float | None = None,
                  book_levels: int = 10, log_quotes: bool = False):
@@ -246,10 +246,10 @@ class ExecContext:
         return max(0.0, self.t_end - self.t)
 
     def view(self, levels: int = 5, exclude_own: bool = False) -> View:
-        """The public book. With ``exclude_own`` our own resting orders (as we last know them) are taken out: the
-        book of everybody else. Strategies must peg to and read signals from that book. Read with our order in it, a
+        """The public book. With ``exclude_own`` its own resting orders (as it last knows them) are taken out: the
+        book of everybody else. Strategies must peg to and read signals from that book. Read with the order in it, a
         lone order one tick inside the spread looks like the market's best bid (so "one tick inside" chases itself)
-        and its size looks like buying pressure. (The replay's view never contains our virtual orders.)"""
+        and its size looks like buying pressure. (The replay's view never contains the virtual orders.)"""
         own = self.own_resting() if (exclude_own and getattr(self.venue, "view_includes_own", True)) else {}
         if not own:
             return self.venue.view(levels)
@@ -262,7 +262,7 @@ class ExecContext:
                     asks[0][1] if asks else 0, bids, asks, v.volume)
 
     def own_resting(self) -> dict[int, int]:
-        """Shares in our open limit orders by price (ticks), as we last know them."""
+        """Shares in own open limit orders by price (ticks), as last known."""
         own: dict[int, int] = {}
         for o in self.orders:
             if o.kind == "limit" and o.price is not None and not o.known_done and o.known_remaining > 0:
@@ -295,12 +295,12 @@ class ExecContext:
             self.timeline.append({"t": self.t, "kind": kind, **kw})
 
     def post(self, price: int, qty: int, reason: str = "") -> AgentOrder | None:
-        """Resting limit order on our side of the book (clipped to what is available)."""
+        """Resting limit order on its own side of the book (clipped to what is available)."""
         qty = min(int(qty), self.available())
         if qty <= 0 or self.finished or price is None:
             return None
         o = self.venue.limit(self.side, int(price), qty)
-        # displayed size at our price when we decide: everything there now will be ahead of us
+        # displayed size at that price at decision time: everything there now will be ahead of the order
         self._est[o.cid] = (self.venue.level_qty(self.side, int(price)), self.t)
         self.orders.append(o)
         self._log("post", cid=o.cid, price=int(price), qty=qty, reason=reason)
@@ -338,10 +338,10 @@ class ExecContext:
     def queue_estimate(self, o: AgentOrder) -> int | None:
         """Conservative public-data estimate of the shares ahead of a resting order.
 
-        Start from the displayed size at our price when the order was sent; trades at our price eat the queue
-        from the front; the estimate can never exceed the displayed level minus our own shares (in the replay the
-        displayed level never contains our virtual shares, so nothing is subtracted there). Cancellations ahead of
-        us are therefore only recognised when the level shrinks below the estimate (pessimistic).
+        Start from the displayed size at its price when the order was sent; trades at that price eat the queue
+        from the front; the estimate can never exceed the displayed level minus own shares (in the replay the
+        displayed level never contains the virtual shares, so nothing is subtracted there). Cancellations ahead of
+        it are therefore only recognised when the level shrinks below the estimate (pessimistic).
         """
         if o.known_done or o.cid not in self._est:
             return None

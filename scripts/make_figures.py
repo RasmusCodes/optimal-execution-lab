@@ -189,11 +189,11 @@ def simulator() -> None:
     a1.plot(ts, np.array([s["V"] for s in snaps]) * p.tick, color=C[6], lw=0.8, label="hidden value V")
     fills = [(f["t"], f["price"] * p.tick) for f in res.fills if f["maker"]]
     if fills:
-        a1.plot(*zip(*fills), "v", color=C[2], ms=4, label="our passive fills")
+        a1.plot(*zip(*fills), "v", color=C[2], ms=4, label="passive fills")
     a1.set(ylabel="$", title="A passive buy of 2,000 shares in the tick-constrained preset (seed 3)")
     a1.legend(ncol=4)
-    a2.step(ts, ahead, where="post", color=C[3], label="shares ahead of our order (exact)")
-    a2.step(ts, rem, where="post", color=C[4], label="our resting shares")
+    a2.step(ts, ahead, where="post", color=C[3], label="shares ahead of the order (exact)")
+    a2.step(ts, rem, where="post", color=C[4], label="the order's resting shares")
     a2.set(xlabel="seconds", ylabel="shares")
     a2.legend()
     save(fig, "sim_passive_queue")

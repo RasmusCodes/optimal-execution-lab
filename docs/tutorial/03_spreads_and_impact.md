@@ -11,7 +11,7 @@ $\Delta p_t = u_t + c(q_t - q_{t-1})$ and
 $$\mathrm{cov}(\Delta p_t, \Delta p_{t-1}) = c^2\,\mathrm{cov}(q_t - q_{t-1}, q_{t-1} - q_{t-2}) = -c^2,$$
 so the effective spread is $s = 2c = 2\sqrt{-\mathrm{cov}}$. The estimator needs only trade prices; it recovers a
 known spread on synthetic data within 5% (test). It fails when trades are autocorrelated, which real trade signs
-are (lag-1 autocorrelation 0.47 in our TAQ sample).
+are (lag-1 autocorrelation 0.47 in the TAQ sample).
 
 **Glosten & Milgrom (1985): adverse selection.** The asset is worth $V_H$ or $V_L$; a fraction $\mu$ of traders
 know which. A competitive, risk-neutral dealer sets each quote equal to the expected value *conditional on the

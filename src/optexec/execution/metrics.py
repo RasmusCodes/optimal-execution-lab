@@ -6,11 +6,11 @@ are reported in basis points of the arrival notional X * P0:
     implementation shortfall  IS = s sum q_k (p_k - P0) + fees + s R (P_end - P0)          (Perold 1988)
                                  = spread + drift + fees + opportunity
         spread       s sum q_k (p_k - m_k)        price paid relative to the mid just before each fill
-        drift        s sum q_k (m_k - P0)         how far the mid had moved (by us or the market) when we traded
+        drift        s sum q_k (m_k - P0)         how far the mid had moved (own impact or market) at each fill
         fees         taker fees minus maker rebates
         opportunity  s R (P_end - P0)             unfilled shares R valued at the end mid (0 with cleanup)
-    exact impact (simulator only): mid with us minus mid of the same seed without us
-        impact_cost  s sum q_k (m_k - m_k^cf)     what our own trading added to our prices
+    exact impact (simulator only): mid with the order minus mid of the same seed without it
+        impact_cost  s sum q_k (m_k - m_k^cf)     what own trading added to the fill prices
         timing_cost  s sum q_k (m_k^cf - P0)      what the market would have done anyway
     markout(h)   s (m(t_k + h) - p_k) for passive fills; negative = adverse selection
 """
@@ -111,7 +111,7 @@ def summarize(res, baseline: tuple[np.ndarray, np.ndarray] | None = None) -> dic
 
 
 def impact_path(res, baseline, t_rel: np.ndarray) -> np.ndarray:
-    """Signed impact (bps of P0) at times t0 + t_rel: mid with us minus mid without us."""
+    """Signed impact (bps of P0) at times t0 + t_rel: mid with the order minus mid without it."""
     tb, mb = baseline
     t = res.parent.start + np.asarray(t_rel, dtype=float)
     return res.parent.side * (asof(res.series_t, res.series_mid, t) - asof(tb, mb, t)) / res.arrival_mid * 1e4

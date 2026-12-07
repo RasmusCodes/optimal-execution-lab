@@ -5,8 +5,8 @@
 
 ## Why a simulator
 
-History shows one path of prices and cannot show how the market would have reacted to *our* orders. A simulator
-with explicit order flow can: run the same market with and without our order, change one condition at a time, and
+History shows one path of prices and cannot show how the market would have reacted to *a trader's own* orders. A simulator
+with explicit order flow can: run the same market with and without that order, change one condition at a time, and
 train learning agents on thousands of independent days. Its weakness is that every conclusion is conditional on the
 model, so the model is calibrated to real data and its misses are reported.
 
@@ -14,7 +14,7 @@ model, so the model is calibrated to real data and its misses are reported.
 
 **Hidden value.** In ticks,
 $$V(t) = V_0 + \sigma W(t) + \lambda_p U(t),$$
-$W$ a Brownian motion and $U$ the cumulative signed volume of *uninformed* market orders, ours included: the market
+$W$ a Brownian motion and $U$ the cumulative signed volume of *uninformed* market orders, the trader's included: the market
 cannot tell uninformed from informed flow, so it updates on all of it (Kyle, chapter 3). $V$ is what informed
 traders know and what liquidity providers anchor to.
 
@@ -32,7 +32,7 @@ traders know and what liquidity providers anchor to.
    $P(L\ge l) = l^{-\alpha}$. Split orders make trade signs persistent with slowly decaying autocorrelation
    $C(n)\sim n^{-(\alpha-1)}$ (Lillo, Mike & Farmer 2005).
 4. *Informed traders* arrive at rate $\lambda_I$ and buy only if $V$ exceeds the ask by a threshold (sell
-   symmetrically): they pick off stale quotes, including ours.
+   symmetrically): they pick off stale quotes, including the trader's.
 
 **Why persistence was necessary.** With independent signs and a per-trade impact $g$, the variance that order flow
 adds over a window of length $t$ is $g^2\,r\,\mathbb E[s^2]\,t$ (rate $r$, sizes $s$). For the tick-constrained
@@ -56,7 +56,7 @@ same seed therefore see the same arrivals, sizes, lifetimes and value shocks; an
 strategy. Consequences:
 
 * strategy comparisons are paired and far less noisy than their raw costs;
-* "the same market without us" is one more run, which gives exact causal impact (chapter 6);
+* "the same market without the order" is one more run, which gives exact causal impact (chapter 6);
 * a strategy that never trades leaves the market bit-for-bit unchanged (test).
 
 ## 2.3 Calibration (training period only)
@@ -86,7 +86,7 @@ three times too often, and sign memory beyond lag 5 is about half the measured v
 ## 2.4 What the model leaves out
 
 One venue (no fragmentation, no hidden or midpoint liquidity), no auctions, no news jumps, stationary parameters
-within a day apart from the activity curve, background traders that never learn about our strategy (§2.5 relaxes
+within a day apart from the activity curve, background traders that never learn about the strategy (§2.5 relaxes
 the last point for one kind of trader). Conclusions from the simulator are therefore statements about *this* market,
 checked against the historical replay where possible (RQ5).
 

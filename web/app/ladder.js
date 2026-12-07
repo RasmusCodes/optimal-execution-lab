@@ -1,5 +1,5 @@
-/* Order-book ladder in plain HTML: asks above (highest first), bids below (best first), depth bars, and our
-   resting orders drawn inside the queue at their position (shares ahead of us -> our shares). */
+/* Order-book ladder in plain HTML: asks above (highest first), bids below (best first), depth bars, and own
+   resting orders drawn inside the queue at their position (shares ahead -> own shares). */
 import { esc, fmt, fmtInt, isNum } from './util.js';
 
 /**
@@ -8,7 +8,7 @@ import { esc, fmt, fmtInt, isNum } from './util.js';
  * @property {number} side      +1 buy, -1 sell
  * @property {number} price     ticks
  * @property {number} qty       shares still resting
- * @property {number|null} ahead  shares ahead of us in the queue at our price
+ * @property {number|null} ahead  shares ahead of the order in the queue at its price
  */
 
 /**
@@ -54,7 +54,7 @@ export function renderLadder(el, b) {
   }
   const empty = (cls) => `<div class="oel-lrow oel-lempty ${cls}"><div></div><div class="oel-lb"></div><div class="oel-lp">·</div><div class="oel-la"></div></div>`;
 
-  let html = '<div class="oel-lhead"><div>Ours · queue</div><div>Bid size</div><div>Price</div><div>Ask size</div></div>';
+  let html = '<div class="oel-lhead"><div>Own · queue</div><div>Bid size</div><div>Price</div><div>Ask size</div></div>';
   for (let i = L - 1; i >= 0; i--) html += asks[i] ? row('ask', asks[i], at(-1, asks[i][0]), i === 0) : empty('oel-askrow');
   const bb = bids[0] ? bids[0][0] : null;
   const ba = asks[0] ? asks[0][0] : null;
@@ -68,7 +68,7 @@ export function renderLadder(el, b) {
   for (let i = 0; i < L; i++) html += bids[i] ? row('bid', bids[i], at(1, bids[i][0]), i === 0) : empty('oel-bidrow');
   const deeper = own.filter((o) => !shown.has((o.side > 0 ? 'b' : 'a') + o.price));
   if (deeper.length) {
-    html += `<div class="oel-lfoot">${deeper.length} of our order${deeper.length > 1 ? 's' : ''} rest${deeper.length > 1 ? '' : 's'} deeper than ${L} levels (${deeper.map((o) => `${o.side > 0 ? 'B' : 'S'} ${fmtInt(o.qty)} @ ${px(o.price)}`).join(', ')}).</div>`;
+    html += `<div class="oel-lfoot">${deeper.length} own order${deeper.length > 1 ? 's' : ''} rest${deeper.length > 1 ? '' : 's'} deeper than ${L} levels (${deeper.map((o) => `${o.side > 0 ? 'B' : 'S'} ${fmtInt(o.qty)} @ ${px(o.price)}`).join(', ')}).</div>`;
   }
   el.innerHTML = html;
   el.setAttribute('aria-label', b.label || `Order book: best bid ${bb != null ? px(bb) : 'none'}, best ask ${ba != null ? px(ba) : 'none'}`);

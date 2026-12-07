@@ -156,7 +156,7 @@ export function mount(panel, app) {
         { key: 'sd', label: 'sd', fmt: (v) => fmt(v, 1) },
         { key: 'spread', label: 'spread', fmt: (v) => fmt(v, 1) },
         { key: 'drift', label: 'drift', fmt: (v) => fmt(v, 1) },
-        { key: 'impact', label: 'impact', fmt: (v) => fmt(v, 1), title: 'exact impact cost against the same seed without us' },
+        { key: 'impact', label: 'impact', fmt: (v) => fmt(v, 1), title: 'exact impact cost against the same seed without the order' },
         { key: 'timing', label: 'timing', fmt: (v) => fmt(v, 1) },
         { key: 'fees', label: 'fees', fmt: (v) => fmt(v, 2) },
         { key: 'maker', label: 'maker share', fmt: (v) => fmtPct(v, 0) },

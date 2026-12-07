@@ -49,7 +49,7 @@ class Strategy:
 def passive_price(ctx, improve_min_spread: int = 2) -> int | None:
     """Near-touch price, one tick inside the spread when it is wide enough; never crosses.
 
-    Read from the book of everybody else (our own resting orders excluded): otherwise an order that already sits
+    Read from the book of everybody else (its own resting orders excluded): otherwise an order that already sits
     one tick inside the spread is itself the best bid, the target moves one tick further, and a pegging strategy
     cancels and re-posts every check (corrected in model version oel-2, see reports/RESULTS.md)."""
     v = ctx.view(1, exclude_own=True)
@@ -128,7 +128,7 @@ class PassivePeg(Strategy):
         for o in ctx.open_orders():
             if o.cancel_pending or px is None:
                 continue
-            gap = (px - o.price) * ctx.side          # > 0: the market moved away from us; < 0: it came towards us
+            gap = (px - o.price) * ctx.side          # > 0: the market moved away from the order; < 0: it came towards it
             if gap >= self.repeg_ticks or (self.two_way and -gap >= self.repeg_ticks):
                 ctx.cancel(o)  # re-peg after the cancel is confirmed
         if self._want(ctx) > 0 and px is not None:
@@ -308,7 +308,7 @@ class ImplementationShortfall(AlmgrenChriss):
         if self.aim:
             v = ctx.view(1, exclude_own=True)
             sig = self.sigma * math.sqrt(max(ctx.elapsed, tau))
-            z = ctx.side * (ctx.arrival.mid - v.mid) / max(sig, 1e-9)   # > 0: price moved in our favour
+            z = ctx.side * (ctx.arrival.mid - v.mid) / max(sig, 1e-9)   # > 0: price moved in the order's favour
             frac_done_next = min(1.0, max(0.0, frac_done_next * (1.0 + self.aim * max(-1.0, min(1.0, z)))))
         goal = int(round(frac_done_next * R))
         if self.tactic == "aggressive":
@@ -331,11 +331,11 @@ class AdaptiveMicro(Strategy):
 
     Every ``dt`` seconds it compares filled shares with a linear target and reads the book:
       * well behind schedule (more than ``catchup`` of one decision's quantity) or near the horizon -> cross;
-      * the far side is thin relative to ours (signed imbalance >= ``imb_take``: for a buyer the bid outweighs the
+      * the far side is the thinner one (signed imbalance >= ``imb_take``: for a buyer the bid outweighs the
         ask, so the price is more likely to tick up) -> take the far side now, up to what is due;
-      * otherwise rest at the near touch, one tick inside a wide spread; if the estimated queue ahead of our order
-        exceeds ``max_queue`` shares while we are behind, cancel and cross.
-    The book is read without our own resting orders (their size is not market pressure). The thresholds are tuned
+      * otherwise rest at the near touch, one tick inside a wide spread; if the estimated queue ahead of the order
+        exceeds ``max_queue`` shares while behind schedule, cancel and cross.
+    The book is read without its own resting orders (their size is not market pressure). The thresholds are tuned
     on training seeds only (scripts/train_policies.py adaptive).
     """
     name = "adaptive"
@@ -367,7 +367,7 @@ class AdaptiveMicro(Strategy):
         s = ctx.side
         due = self._target(ctx, ctx.t + self.dt) - ctx.filled
         behind = self._target(ctx, ctx.t) - ctx.filled
-        imb_against = s * v.imbalance             # > 0: book pressure in the direction that hurts us
+        imb_against = s * v.imbalance             # > 0: book pressure in the direction that hurts the order
         endgame = ctx.time_left <= self.endgame * ctx.parent.horizon
         open_ = [o for o in ctx.open_orders() if not o.cancel_pending]
         if behind > self.catchup * self._q_dt or (endgame and behind > 0):

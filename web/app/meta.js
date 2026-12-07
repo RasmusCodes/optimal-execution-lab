@@ -101,8 +101,8 @@ export const METRIC_GROUPS = [
   ['Costs, bps of arrival notional (positive = cost)', [
     ['is_bps', 'Implementation shortfall', 'bps', 'spread + drift + fees + opportunity'],
     ['spread_bps', 'Spread cost', 'bps', 'price paid relative to the mid just before each fill'],
-    ['drift_bps', 'Drift', 'bps', 'how far the mid had moved when we traded = impact + timing'],
-    ['impact_cost_bps', 'Impact cost (exact)', 'bps', 'what our own trading added to our prices: mid with us minus mid of the same seed without us'],
+    ['drift_bps', 'Drift', 'bps', 'how far the mid had moved at each fill = impact + timing'],
+    ['impact_cost_bps', 'Impact cost (exact)', 'bps', 'what own trading added to the fill prices: mid with the order minus mid of the same seed without it'],
     ['timing_cost_bps', 'Timing cost', 'bps', 'what the market would have done anyway'],
     ['fees_bps', 'Fees net of rebates', 'bps', 'taker fees minus maker rebates'],
     ['opportunity_bps', 'Opportunity cost', 'bps', 'unfilled shares valued at the end mid (0 with the cleanup)'],
@@ -127,7 +127,7 @@ export const METRIC_GROUPS = [
     ['vs_vwap_bps', 'vs interval VWAP', 'bps', 'positive = paid more than the market VWAP while working'],
     ['vs_twap_mid_bps', 'vs time-average mid', 'bps', ''],
     ['market_volume', 'Market volume while working', 'sh', ''],
-    ['participation', 'Participation', '%', 'our fills / market volume'],
+    ['participation', 'Participation', '%', 'own fills / market volume'],
     ['end_move_bps', 'Mid move to completion', 'bps', ''],
   ]],
   ['Markouts, bps (positive = favourable)', [
@@ -139,7 +139,7 @@ export const METRIC_GROUPS = [
     ['markout_aggr_60s_bps', 'Aggressive fills, 60 s', 'bps', ''],
     ['markout_aggr_300s_bps', 'Aggressive fills, 300 s', 'bps', ''],
   ]],
-  ['Exact impact: mid with us minus without us', [
+  ['Exact impact: mid with the order minus without it', [
     ['impact_end_bps', 'At the horizon', 'bps', ''],
     ['impact_finish_bps', 'At completion', 'bps', ''],
     ['impact_post5m_bps', '5 min after completion', 'bps', ''],
