@@ -276,3 +276,28 @@ Central case: square-root permanent impact with Y = 0.5 on executed quantity, pa
 book-walk impact (half the walk distance, 60 s decay); conservative passive fills (lit prints only, displayed queue
 ahead, pro-rata cancellations, trade-through and crossing-quote fills). Sensitivity: Kyle-lambda impact, no impact,
 no crossing-quote fills.
+
+## Amendment (2026-12-08, committed before the recalibrated simulator is trained or evaluated): recalibration
+
+The presets were fitted on 2026-12-01 to training-period moments that include the 41 training days whose quote sizes
+were 100 times too large (amendment of 2026-12-05). One targeted moment uses quote sizes, the touch depth, and its
+group targets were 2%, 13% and 8% too high: tick 1,297, medium 386 and wide 202 shares instead of 1,275, 343 and 188.
+Every other moment, the stock groups and the trade-size distributions are unchanged. The presets are refitted to the
+corrected statistics with `scripts/calibrate_presets.py` as it stands (the same targeted moments, damped iteration and
+simulation seeds); the refitted simulator is model version oel-3.
+
+Everything that depends on the presets is then redone with the procedure fixed above:
+- the adaptive thresholds (`scripts/train_policies.py adaptive`: the same grid, 100 training seeds per configuration,
+  the five best re-scored on 200 validation seeds), tabular Q-learning (15,000 training episodes), the DQN (8,000
+  episodes, the checkpoint chosen on validation seeds) and the model-based DP (20,000 episodes);
+- V1, E1-E4 and X1 on the same evaluation seeds, with E4's predators and the iceberg's display cap scaled to the
+  corrected D;
+- E5's simulator rows (the positive control) on the same seeds, and E5's x* from the re-run E4 and replay;
+- the TAQ replay on the test days (`scripts/run_replay.py eval`). Only the learned policies (`rl_q`, `rl_dqn`, `dp`)
+  can change there; every other strategy's replay rows must come out identical, and the comparison checks that.
+
+The replay's own tuning, its sensitivity runs and exploratory variants, and E5's TAQ events do not use the presets
+and are not re-run. Nothing in the hypotheses, tests, multiple-testing corrections or decision rules changes. The
+oel-2 results have been seen, so this is a correction, not a new test: reports/RESULTS.md reports the oel-3 results
+and keeps the oel-2 ones beside them, hypothesis by hypothesis, under *Correction (2026-12-08)*. The oel-2 presets,
+policies and summaries are kept in `results/erratum/recal_before/`.

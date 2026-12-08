@@ -1,0 +1,13 @@
+preset,policy,validation_mean_is_bps,validation_se,selected_checkpoint,selected_config
+tick,rl_q,13.3657,4.17271,,
+tick,dp,12.404,4.36221,,
+tick,rl_dqn,9.04173,3.71865,8000,
+tick,adaptive,35.2963,3.40141,,"{""catchup"": 2.0, ""dt"": 15.0, ""imb_take"": Infinity, ""max_queue"": 500}"
+medium,rl_q,82.2501,6.59361,,
+medium,dp,84.2534,7.07799,,
+medium,rl_dqn,63.7345,6.42467,8000,
+medium,adaptive,98.6106,4.18122,,"{""catchup"": 2.0, ""dt"": 15.0, ""imb_take"": Infinity, ""max_queue"": Infinity}"
+wide,rl_q,35.0377,6.10223,,
+wide,dp,57.3988,7.05311,,
+wide,rl_dqn,28.1782,5.98411,5000,
+wide,adaptive,60.0984,4.4829,,"{""catchup"": 2.0, ""dt"": 15.0, ""imb_take"": Infinity, ""max_queue"": 2000}"
