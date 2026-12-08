@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "optexec"
-version = "0.2.0"
+version = "0.3.0"
 description = "Optimal execution laboratory: order-book simulator, execution algorithms, stochastic control, dynamic programming and reinforcement learning, calibrated to TAQ data for illiquid US stocks."
 readme = "README.md"
 license = "MIT"
