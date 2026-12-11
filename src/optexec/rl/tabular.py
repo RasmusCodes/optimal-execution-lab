@@ -99,9 +99,13 @@ class TabularQ:
 
 
 def run_episode(env: ExecEnv, seed: int, act) -> list[tuple]:
-    """One episode; ``act(features, step) -> action``. Returns transitions (f, a, r, f2, done)."""
+    """One episode; ``act(features, step) -> action``. Returns transitions (f, a, r, f2, done), none at all when
+    the arrival price is undefined (book empty on both sides at the start, ``env.valid`` False): such an episode has
+    no shortfall, so it is skipped rather than fed to a learner as NaN rewards."""
     f = env.reset(seed)
     out = []
+    if not getattr(env, "valid", True):
+        return out
     for k in range(env.cfg.n_steps):
         a = int(act(f, k))
         f2, r, done, _ = env.step(a)
@@ -128,7 +132,8 @@ def train_online(env: ExecEnv, seeds, eps_start: float = 1.0, eps_end: float = 0
             return int(rng.integers(N_ACTIONS)) if rng.random() < eps else tq.policy(f)
 
         tr = run_episode(env, sd, act)
-        block.append(sum(t[2] for t in tr))
+        if tr:                                   # empty: undefined arrival price, episode skipped
+            block.append(sum(t[2] for t in tr))
         for f, a, r, f2, done in tr:
             s, s2 = tq.state(f), tq.state(f2) if not done else None
             n = tq.N[s + (a,)] + 1
@@ -191,8 +196,14 @@ def model_dp(transitions: list[tuple], cfg: EnvConfig) -> TabularQ:
 
 
 def rollout_returns(tq_or_policy, env: ExecEnv, seeds) -> np.ndarray:
+    """Episode returns (= -shortfall in bps) of a fixed policy; seeds with an undefined arrival price are left out."""
     pol = tq_or_policy.policy if hasattr(tq_or_policy, "policy") else tq_or_policy
-    return np.array([sum(t[2] for t in run_episode(env, sd, lambda f, k: pol(f))) for sd in seeds])
+    out = []
+    for sd in seeds:
+        tr = run_episode(env, sd, lambda f, k: pol(f))
+        if tr:
+            out.append(sum(t[2] for t in tr))
+    return np.array(out)
 
 
 __all__ = ["q_learning_mdp", "TabularQ", "run_episode", "train_online", "batch_q", "model_dp", "rollout_returns",

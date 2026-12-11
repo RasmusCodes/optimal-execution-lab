@@ -208,20 +208,21 @@ def train_dqn(env, seeds, agent: DQN | None = None, eps_start: float = 1.0, eps_
     for i, sd in enumerate(seeds):
         eps = eps_end + (eps_start - eps_end) * max(0.0, 1.0 - i / (0.6 * len(seeds)))
         f = env.reset(sd)
-        ret = 0.0
-        for k in range(env.cfg.n_steps):
-            a = agent.act(f, eps)
-            f2, r, done, _ = env.step(a)
-            agent.remember(f, a, r, f2, done)
-            ret += r
-            for _ in range(updates_per_step):
-                lo = agent.train_step()
-                if lo is not None:
-                    losses.append(lo)
-            f = f2
-            if done:
-                break
-        block.append(ret)
+        if getattr(env, "valid", True):          # undefined arrival price (empty book at the start): skip
+            ret = 0.0
+            for k in range(env.cfg.n_steps):
+                a = agent.act(f, eps)
+                f2, r, done, _ = env.step(a)
+                agent.remember(f, a, r, f2, done)
+                ret += r
+                for _ in range(updates_per_step):
+                    lo = agent.train_step()
+                    if lo is not None:
+                        losses.append(lo)
+                f = f2
+                if done:
+                    break
+            block.append(ret)
         if (i + 1) % log_every == 0:
             curve.append((i + 1, float(np.mean(block)), eps, float(np.mean(losses[-500:])) if losses else math.nan))
             block = []

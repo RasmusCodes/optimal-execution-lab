@@ -108,3 +108,42 @@ def test_dqn_learns_a_contextual_bandit():
     test = rng.uniform(-1, 1, (300, 6))
     acc = np.mean([agent.policy(f) == (1 if f[3] > 0 else 3) for f in test])
     assert acc > 0.9
+
+
+class _EmptyBookEnv:
+    """Stand-in for ExecEnv: every third seed has an undefined arrival price, and stepping such an episode yields
+    NaN rewards, as the real environment does when the book is empty on both sides at the start."""
+
+    def __init__(self, n_steps: int = 4):
+        self.cfg = EnvConfig(n_steps=n_steps)
+
+    def _f(self) -> np.ndarray:
+        n = self.cfg.n_steps
+        return np.array([(n - self.k) / n, 1.0 - self.k / n, 1.0, 0.0, 0.0, 1.0])
+
+    def reset(self, seed: int) -> np.ndarray:
+        self.valid = seed % 3 != 0
+        self.k = 0
+        return self._f()
+
+    def step(self, a: int):
+        r = -float(a + 1) if self.valid else float("nan")
+        self.k += 1
+        done = self.k >= self.cfg.n_steps
+        return (np.zeros(6) if done else self._f()), r, done, {}
+
+
+def test_undefined_arrival_episodes_are_skipped():
+    from optexec.rl.tabular import rollout_returns, run_episode, train_online
+
+    env = _EmptyBookEnv()
+    assert run_episode(env, 3, lambda f, k: 0) == []
+    assert len(run_episode(env, 4, lambda f, k: 0)) == 4
+    ret = rollout_returns(lambda f: 1, env, range(12))
+    assert len(ret) == 8 and np.all(ret == -8.0)
+    tq, curve = train_online(env, range(60), log_every=20, seed=1)
+    assert np.isfinite(tq.Q).all() and all(np.isfinite(r) for _, r, _ in curve)
+    agent, curve = dqn.train_dqn(_EmptyBookEnv(10), range(240), log_every=40, seed=1)   # learns after 1,000 steps
+    assert agent.updates > 0
+    assert all(np.isfinite(r) and np.isfinite(lo) for _, r, _, lo in curve[-2:])
+    assert all(np.isfinite(p).all() for p in agent.net.params)

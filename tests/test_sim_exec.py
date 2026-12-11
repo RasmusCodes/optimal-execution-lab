@@ -93,6 +93,7 @@ def test_env_rewards_sum_to_engine_shortfall():
     actions = [1, 2, 0, 3, 4]
     env = ExecEnv(P, cfg)
     env.reset(21)
+    assert env.valid
     total = 0.0
     for a in actions:
         _, r, done, _ = env.step(a)

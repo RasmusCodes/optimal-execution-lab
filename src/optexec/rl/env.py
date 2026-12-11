@@ -108,6 +108,9 @@ class ExecEnv:
         self.venue.attach(self.ctx)
         self.ctx.arrival = self.venue.view()
         self.P0 = self.ctx.arrival.mid
+        # False when the book is empty on both sides at the start (rare in thin presets): no arrival price, so no
+        # shortfall; training and validation skip such episodes, as the experiments' analyses drop such runs
+        self.valid = math.isfinite(self.P0)
         self.k = 0
         self._nf = 0
         self.m_j = self.P0
