@@ -301,3 +301,12 @@ and are not re-run. Nothing in the hypotheses, tests, multiple-testing correctio
 oel-2 results have been seen, so this is a correction, not a new test: reports/RESULTS.md reports the oel-3 results
 and keeps the oel-2 ones beside them, hypothesis by hypothesis, under *Correction (2026-12-08)*. The oel-2 presets,
 policies and summaries are kept in `results/erratum/recal_before/`.
+
+*Note (2026-12-11, committed before anything on oel-3 is evaluated).* In the refitted medium preset the simulated
+book is occasionally empty on both sides when the parent order arrives, so the arrival price, and with it the
+shortfall, is undefined: 3 of the 15,000 Q-learning training seeds (1 of the DQN's 8,000) and 7 of the DP's 20,000;
+none of the validation seeds, and none in tick or wide (`results/erratum/recal_empty_book.csv`). The first training
+run passed those episodes to the learners as undefined rewards, which corrupted the medium Q-table, DQN and DP. The
+learners now skip such episodes, as the experiments' analyses already drop such runs, and the three medium policies
+were retrained with otherwise unchanged settings. The skip changes nothing when the arrival price is defined, so the
+tick and wide policies and all adaptive thresholds of the first training run stand.

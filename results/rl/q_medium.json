@@ -1,160 +1,160 @@
 {
  "preset": "medium",
  "episodes": 15000,
- "seconds": 31100.8,
+ "seconds": 1462.0,
  "curve": [
   {
    "episodes": 500,
-   "mean_return_bps": -99.4766123835602,
+   "mean_return_bps": -99.82049205038919,
    "epsilon": 0.954852380952381
   },
   {
    "episodes": 1000,
-   "mean_return_bps": -103.16447573486829,
+   "mean_return_bps": -103.92911626148154,
    "epsilon": 0.9096142857142857
   },
   {
    "episodes": 1500,
-   "mean_return_bps": -102.86636729061637,
+   "mean_return_bps": -102.67540770315713,
    "epsilon": 0.8643761904761905
   },
   {
    "episodes": 2000,
-   "mean_return_bps": -100.21208658493052,
+   "mean_return_bps": -101.21485955252274,
    "epsilon": 0.8191380952380953
   },
   {
    "episodes": 2500,
-   "mean_return_bps": -97.67244445525125,
+   "mean_return_bps": -96.4418585177899,
    "epsilon": 0.7739
   },
   {
    "episodes": 3000,
-   "mean_return_bps": -102.95735016410133,
+   "mean_return_bps": -100.91544707928762,
    "epsilon": 0.7286619047619047
   },
   {
    "episodes": 3500,
-   "mean_return_bps": -93.70371600358189,
+   "mean_return_bps": -94.54908831463531,
    "epsilon": 0.6834238095238095
   },
   {
    "episodes": 4000,
-   "mean_return_bps": -101.09786790712734,
+   "mean_return_bps": -101.1660457425761,
    "epsilon": 0.6381857142857144
   },
   {
    "episodes": 4500,
-   "mean_return_bps": -99.1059970649018,
+   "mean_return_bps": -100.34291937875815,
    "epsilon": 0.5929476190476191
   },
   {
    "episodes": 5000,
-   "mean_return_bps": -98.37463208951263,
+   "mean_return_bps": -98.21832688765609,
    "epsilon": 0.5477095238095238
   },
   {
    "episodes": 5500,
-   "mean_return_bps": -96.91062959063743,
+   "mean_return_bps": -98.72751577975036,
    "epsilon": 0.5024714285714286
   },
   {
    "episodes": 6000,
-   "mean_return_bps": -96.3383822501701,
+   "mean_return_bps": -95.6532734797969,
    "epsilon": 0.45723333333333327
   },
   {
    "episodes": 6500,
-   "mean_return_bps": -99.21026866101784,
+   "mean_return_bps": -100.35955980702106,
    "epsilon": 0.4119952380952381
   },
   {
    "episodes": 7000,
-   "mean_return_bps": -96.08618021388801,
+   "mean_return_bps": -95.34866294504872,
    "epsilon": 0.36675714285714284
   },
   {
    "episodes": 7500,
-   "mean_return_bps": -92.36215212839221,
+   "mean_return_bps": -96.18527416290067,
    "epsilon": 0.32151904761904765
   },
   {
    "episodes": 8000,
-   "mean_return_bps": -93.47936392943919,
+   "mean_return_bps": -96.11803532073752,
    "epsilon": 0.27628095238095235
   },
   {
    "episodes": 8500,
-   "mean_return_bps": -91.66533948783385,
+   "mean_return_bps": -88.24382914892628,
    "epsilon": 0.23104285714285716
   },
   {
    "episodes": 9000,
-   "mean_return_bps": -92.43591131395942,
+   "mean_return_bps": -91.29667007923106,
    "epsilon": 0.18580476190476192
   },
   {
    "episodes": 9500,
-   "mean_return_bps": -87.99038892203652,
+   "mean_return_bps": -85.7395941200429,
    "epsilon": 0.14056666666666673
   },
   {
    "episodes": 10000,
-   "mean_return_bps": -90.87901200746018,
+   "mean_return_bps": -93.26439107775478,
    "epsilon": 0.09532857142857143
   },
   {
    "episodes": 10500,
-   "mean_return_bps": -86.49429164995868,
+   "mean_return_bps": -81.98804406411354,
    "epsilon": 0.05009047619047624
   },
   {
    "episodes": 11000,
-   "mean_return_bps": -87.27044990840392,
+   "mean_return_bps": -88.67735823329942,
    "epsilon": 0.05
   },
   {
    "episodes": 11500,
-   "mean_return_bps": -89.83201663976212,
+   "mean_return_bps": -86.4088161209312,
    "epsilon": 0.05
   },
   {
    "episodes": 12000,
-   "mean_return_bps": -78.85457423960104,
+   "mean_return_bps": -76.67521290804352,
    "epsilon": 0.05
   },
   {
    "episodes": 12500,
-   "mean_return_bps": -85.06791282960823,
+   "mean_return_bps": -82.76647770656722,
    "epsilon": 0.05
   },
   {
    "episodes": 13000,
-   "mean_return_bps": -75.0006705584998,
+   "mean_return_bps": -78.12072875568381,
    "epsilon": 0.05
   },
   {
    "episodes": 13500,
-   "mean_return_bps": -85.49008216551252,
+   "mean_return_bps": -85.2145016392706,
    "epsilon": 0.05
   },
   {
    "episodes": 14000,
-   "mean_return_bps": -82.52208785244363,
+   "mean_return_bps": -80.31553510212137,
    "epsilon": 0.05
   },
   {
    "episodes": 14500,
-   "mean_return_bps": -77.46122277085405,
+   "mean_return_bps": -76.71245905330127,
    "epsilon": 0.05
   },
   {
    "episodes": 15000,
-   "mean_return_bps": -93.47368593634852,
+   "mean_return_bps": -89.32509228446393,
    "epsilon": 0.05
   }
  ],
- "visited_share": 0.47703703703703704,
- "validation_mean_is_bps": 82.2501038341747,
- "validation_se": 6.5936069800600245
+ "visited_share": 0.4039506172839506,
+ "validation_mean_is_bps": 79.80528121036961,
+ "validation_se": 6.000598624356585
 }

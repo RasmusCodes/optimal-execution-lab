@@ -3,10 +3,16 @@
 
     python scripts/erratum_recalibration.py before   # snapshot the oel-2 presets, policies and summaries (run once,
                                                       # before scripts/calibrate_presets.py refits the presets)
+    python scripts/erratum_recalibration.py before-replay   # oel-2 test-day replay summaries (run once, before
+                                                             # scripts/run_replay.py eval runs with the oel-3 policies)
+    python scripts/erratum_recalibration.py empty-book   # count training/validation seeds whose simulated book is
+                                                          # empty on both sides at the start -> recal_empty_book.csv
     python scripts/erratum_recalibration.py after    # compare with the oel-3 re-run -> results/erratum/recal_*
 
 `after` reads results/summary/, so it runs after the re-runs and scripts/export_results.py; the report chain then
-runs again so that reports/RESULTS.md can show the comparison (README, "Reproducing everything").
+runs again so that reports/RESULTS.md can show the comparison (README, "Reproducing everything"). The replay
+snapshot lets the report's NBBO-size correction keep describing that correction with the replay it produced (the
+learned policies' replay rows change with the recalibration).
 """
 from __future__ import annotations
 
@@ -54,6 +60,80 @@ def before() -> None:
         shutil.copy2(RES / "summary" / f, BEFORE / f)
     pd.DataFrame(_policies()).to_csv(BEFORE / "policies.csv", index=False, float_format="%.6g")
     print("snapshot ->", BEFORE)
+
+
+def replay_summary(d: pd.DataFrame) -> pd.DataFrame:
+    """Per group, variant and strategy, for all orders and orders up to 10% of daily volume: the columns of
+    results/erratum/sizes_before.csv plus the median shortfall."""
+    out = []
+    for scope, sub in (("all", d), ("small", d[d.adv_frac <= 0.10])):
+        s = sub.groupby(["group", "variant", "strategy_key"]).agg(
+            n=("is_bps", "size"), is_bps=("is_bps", "mean"), is_bps_median=("is_bps", "median"),
+            done=("completion_before_cleanup", "mean"), fills_queue=("fills_queue", "sum"),
+            fills_through=("fills_through", "sum"), fills_cross=("fills_cross", "sum")).reset_index()
+        s.insert(0, "orders", scope)
+        out.append(s)
+    return pd.concat(out, ignore_index=True)
+
+
+def before_replay() -> None:
+    out = BEFORE / "replay_test.csv"
+    if not BEFORE.exists() or out.exists():
+        sys.exit(f"needs {BEFORE} and no {out.name} in it: the replay snapshot is taken once, after `before`")
+    src = RES / "replay" / "test"
+    man = json.loads((src / "manifest.json").read_text(encoding="utf-8"))
+    if man.get("model_version") != "oel-2":
+        sys.exit(f"the test-day replay in {src} is not the oel-2 run (model {man.get('model_version')})")
+    s = replay_summary(pd.read_csv(src / "rows.csv.gz"))
+    s.insert(0, "experiment", "replay_test")
+    s.to_csv(out, index=False, float_format="%.6g")
+    shutil.copy2(src / "manifest.json", BEFORE / "replay_test_manifest.json")
+    print("replay snapshot ->", out)
+
+
+# seed ranges of scripts/train_policies.py: Q-learning trains on the first 15,000 training seeds and the DQN on the
+# first 8,000; the DP's transitions come from 20,000 seeds of their own; validation uses 200 seeds
+EMPTY_RANGES = {"qlearn": (1_000_000, 15_000), "dqn": (1_000_000, 8_000), "dp": (1_500_000, 20_000),
+                "validation": (2_000_000, 200)}
+
+
+def _empty_task(args) -> tuple[str, list[int]]:
+    preset, lo, hi = args
+    sys.path.insert(0, str(ROOT / "src"))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from train_policies import env_cfg
+
+    from optexec.experiments import factory as F
+    from optexec.rl.env import ExecEnv
+
+    env = ExecEnv(F.presets()[preset], env_cfg(preset))
+    bad = []
+    for sd in range(lo, hi):
+        env.reset(sd)
+        if not env.valid:
+            bad.append(sd)
+    return preset, bad
+
+
+def empty_book(workers: int = 6) -> None:
+    """Seeds whose simulated book is empty on both sides when the parent order arrives (no arrival price): the RL
+    training and validation skip them (`ExecEnv.valid`)."""
+    from multiprocessing import get_context
+
+    spans = {"qlearn": EMPTY_RANGES["qlearn"], "dp": EMPTY_RANGES["dp"], "validation": EMPTY_RANGES["validation"]}
+    tasks = [(p, lo, min(lo + 250, s0 + n)) for p in PRESETS for s0, n in spans.values() for lo in range(s0, s0 + n, 250)]
+    bad = {p: [] for p in PRESETS}
+    with get_context("spawn").Pool(workers) as pool:
+        for p, b in pool.imap_unordered(_empty_task, tasks):
+            bad[p] += b
+    rows = []
+    for p in PRESETS:
+        for name, (s0, n) in EMPTY_RANGES.items():
+            hit = sorted(s for s in bad[p] if s0 <= s < s0 + n)
+            rows.append({"preset": p, "seeds": name, "first_seed": s0, "n_seeds": n, "n_empty": len(hit),
+                         "empty_seeds": " ".join(map(str, hit))})
+    pd.DataFrame(rows).to_csv(OUT / "recal_empty_book.csv", index=False)
+    print(pd.DataFrame(rows)[["preset", "seeds", "n_seeds", "n_empty"]].to_string(index=False))
 
 
 def _preset_rows(doc_b: dict, doc_a: dict) -> pd.DataFrame:
@@ -129,4 +209,4 @@ def after() -> None:
 
 
 if __name__ == "__main__":
-    {"before": before, "after": after}[sys.argv[1]]()
+    {"before": before, "before-replay": before_replay, "empty-book": empty_book, "after": after}[sys.argv[1]]()
