@@ -164,6 +164,12 @@ def _hyp_rows(name: str) -> pd.DataFrame:
     return m
 
 
+def _mean_tau(s: dict) -> dict | None:
+    """H5a: mean Kendall tau of each preset's E3 conditions against its base ranking."""
+    t = pd.DataFrame(s.get("H5a_taus") or [])
+    return {p: float(v) for p, v in t.groupby("preset").tau.mean().items()} if len(t) else None
+
+
 def after() -> None:
     if not BEFORE.exists():
         sys.exit("no snapshot: run `before` first (before refitting the presets)")
@@ -197,6 +203,9 @@ def after() -> None:
         "replay_other_max_abs_change_bps": float(st.loc[replay_other, "diff_bps"].abs().max()),
         "E5_decision": {"before": s_b.get("E5", {}).get("decision"), "after": s_a.get("E5", {}).get("decision")},
         "H5b": {"before": s_b.get("H5b"), "after": s_a.get("H5b")},
+        # the two simulator hypotheses outside the Holm families: impact exponent and ranking stability
+        "H2b": {"before": s_b.get("H2b_power_law"), "after": s_a.get("H2b_power_law")},
+        "H5a": {"before": _mean_tau(s_b), "after": _mean_tau(s_a)},
     }
     pres.to_csv(OUT / "recal_presets.csv", index=False)
     fit.to_csv(OUT / "recal_fit.csv", index=False, float_format="%.6g")

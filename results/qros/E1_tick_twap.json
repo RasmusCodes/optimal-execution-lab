@@ -11,11 +11,11 @@
     ],
     "notes": "shortfall in bps of arrival notional; positive = cost",
     "model": "twap",
-    "model_version": "oel-2"
+    "model_version": "oel-3"
   },
   "code": {
     "language": "python",
-    "commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
+    "commit": "b173164470b4f636f34006f58ee96586b4f0fe29",
     "dirty": true,
     "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
     "entry_point": "scripts/run_experiments.py",
@@ -38,26 +38,26 @@
       "role": "calibration",
       "dataset": "simulator-presets",
       "path": "../calibration/presets.json",
-      "sha256": "88ec9adedf8fdc1800b90517ba0eb51ebb4834a6665df6fee6cd2df51c1c727a",
+      "sha256": "6f5c54b257181f877654442e97aa9c62a313da3d89278daa145c0d8782516ec8",
       "source": "TAQ training-period aggregates"
     }
   ],
   "results": {
     "metrics": {
-      "mean_is_bps": 16.37050828561477,
-      "mean_spread_bps": -1.8299548975725088,
-      "mean_drift_bps": 18.565198519546474,
-      "mean_fees_bps": -0.3647353363592004,
-      "mean_impact_cost_bps": 14.318398292445403,
-      "mean_timing_cost_bps": 4.24680022710107,
-      "mean_maker_share": 0.6486649546424761,
-      "mean_passive_fill_rate": 0.5633435741407776,
-      "mean_completion_before_cleanup": 0.9622318569903949,
-      "mean_markout_passive_60s_bps": 3.382372630829938,
-      "sd_is_bps": 46.75146449453099,
+      "mean_is_bps": 15.309980292485386,
+      "mean_spread_bps": -1.9973118923331992,
+      "mean_drift_bps": 17.743020483390804,
+      "mean_fees_bps": -0.4357282985722168,
+      "mean_impact_cost_bps": 13.842174302642139,
+      "mean_timing_cost_bps": 3.9008461807486636,
+      "mean_maker_share": 0.6581420090715048,
+      "mean_passive_fill_rate": 0.576664487827257,
+      "mean_completion_before_cleanup": 0.9635765741728923,
+      "mean_markout_passive_60s_bps": 4.023187067843049,
+      "sd_is_bps": 46.227917697400095,
       "n_runs": 400.0
     }
   },
-  "started_at": "2026-12-05T13:58:33Z",
-  "finished_at": "2026-12-05T13:58:34Z"
+  "started_at": "2026-12-14T16:05:38Z",
+  "finished_at": "2026-12-14T16:05:39Z"
 }

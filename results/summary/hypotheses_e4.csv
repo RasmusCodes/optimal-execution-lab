@@ -1,31 +1,31 @@
 id,description,n,mean_diff,ci_lo,ci_hi,p,direction,sign_as_predicted,p_holm,material,verdict
-H7a-pj-tick,"passive with penny-jumpers - without, tick",200,2.72108,1.60335,4.05932,0.0001,pos,True,0.003,True,supported
-H7b-pj-tick,"(passive - twap) with penny-jumpers - without, tick",200,2.86429,1.64919,4.23412,0.0001,pos,True,0.003,True,supported
-H7c-pj-tick,"passive - twap with penny-jumpers, tick",200,0.593414,-4.28166,5.54565,0.8172,pos,True,1,False,not significant
-H7d-pj-tick,"passive_iceberg - passive with penny-jumpers, tick",200,-5.98342,-7.87247,-4.22686,0.0001,neg,True,0.003,True,supported
-H7e-pj-tick,"penny-jumpers' profit per run ($, marked to mid), passive runs, tick",200,-2.1906,-3.40296,-1.09177,0.0004,pos,False,0.003,True,contradicted
-H7a-pj-medium,"passive with penny-jumpers - without, medium",200,26.5988,23.4891,29.8697,0.0001,pos,True,0.003,True,supported
-H7b-pj-medium,"(passive - twap) with penny-jumpers - without, medium",200,15.9619,12.8105,19.2446,0.0001,pos,True,0.003,True,supported
-H7c-pj-medium,"passive - twap with penny-jumpers, medium",200,17.6199,13.1359,22.2625,0.0001,pos,True,0.003,True,supported
-H7d-pj-medium,"passive_iceberg - passive with penny-jumpers, medium",200,-37.9504,-43.1354,-32.9912,0.0001,neg,True,0.003,True,supported
-H7e-pj-medium,"penny-jumpers' profit per run ($, marked to mid), passive runs, medium",200,0.79665,0.296408,1.22331,0.0027,pos,True,0.0135,True,supported
-H7a-pj-wide,"passive with penny-jumpers - without, wide",200,57.0914,54.2122,59.8842,0.0001,pos,True,0.003,True,supported
-H7b-pj-wide,"(passive - twap) with penny-jumpers - without, wide",200,56.5524,53.6424,59.3593,0.0001,pos,True,0.003,True,supported
-H7c-pj-wide,"passive - twap with penny-jumpers, wide",200,46.3331,40.8464,51.9429,0.0001,pos,True,0.003,True,supported
-H7d-pj-wide,"passive_iceberg - passive with penny-jumpers, wide",200,-75.6356,-80.262,-71.0421,0.0001,neg,True,0.003,True,supported
-H7e-pj-wide,"penny-jumpers' profit per run ($, marked to mid), passive runs, wide",200,2.75245,1.43253,4.05881,0.0001,pos,True,0.003,True,supported
-H7a-fr-tick,"passive with front-runners - without, tick",200,66.3782,62.134,70.8698,0.0001,pos,True,0.003,True,supported
-H7b-fr-tick,"(passive - twap) with front-runners - without, tick",200,54.2418,49.1394,59.4487,0.0001,pos,True,0.003,True,supported
-H7c-fr-tick,"passive - twap with front-runners, tick",200,51.9709,45.4585,58.5533,0.0001,pos,True,0.003,True,supported
-H7d-fr-tick,"passive_iceberg - passive with front-runners, tick",200,-63.2801,-68.0172,-58.7942,0.0001,neg,True,0.003,True,supported
-H7e-fr-tick,"front-runners' profit per run ($, marked to mid), passive runs, tick",200,-104.011,-138.186,-70.972,0.0001,pos,False,0.003,True,contradicted
-H7a-fr-medium,"passive with front-runners - without, medium",200,48.6495,39.5452,57.2425,0.0001,pos,True,0.003,True,supported
-H7b-fr-medium,"(passive - twap) with front-runners - without, medium",200,2.05717,-7.26664,11.3872,0.6735,pos,True,1,False,not significant
-H7c-fr-medium,"passive - twap with front-runners, medium",200,3.71512,-6.51326,13.7378,0.4665,pos,True,1,False,not significant
-H7d-fr-medium,"passive_iceberg - passive with front-runners, medium",200,-88.3953,-97.1882,-79.4911,0.0001,neg,True,0.003,True,supported
-H7e-fr-medium,"front-runners' profit per run ($, marked to mid), passive runs, medium",200,-25.972,-44.4247,-8.54718,0.005,pos,False,0.02,True,contradicted
-H7a-fr-wide,"passive with front-runners - without, wide",200,39.7621,35.7323,43.8245,0.0001,pos,True,0.003,True,supported
-H7b-fr-wide,"(passive - twap) with front-runners - without, wide",200,45.7155,41.8508,49.5331,0.0001,pos,True,0.003,True,supported
-H7c-fr-wide,"passive - twap with front-runners, wide",200,35.4961,29.3833,41.5111,0.0001,pos,True,0.003,True,supported
-H7d-fr-wide,"passive_iceberg - passive with front-runners, wide",200,-76.026,-80.7178,-71.5705,0.0001,neg,True,0.003,True,supported
-H7e-fr-wide,"front-runners' profit per run ($, marked to mid), passive runs, wide",200,-311.562,-352.616,-270.078,0.0001,pos,False,0.003,True,contradicted
+H7a-pj-tick,"passive with penny-jumpers - without, tick",200,1.9518,1.12232,2.91789,0.0001,pos,True,0.003,False,supported
+H7b-pj-tick,"(passive - twap) with penny-jumpers - without, tick",200,2.59487,1.55311,3.73855,0.0001,pos,True,0.003,True,supported
+H7c-pj-tick,"passive - twap with penny-jumpers, tick",200,1.53406,-3.37198,6.45234,0.5498,pos,True,1,False,not significant
+H7d-pj-tick,"passive_iceberg - passive with penny-jumpers, tick",200,-5.23586,-6.89712,-3.66409,0.0001,neg,True,0.003,True,supported
+H7e-pj-tick,"penny-jumpers' profit per run ($, marked to mid), passive runs, tick",200,-1.87265,-3.31651,-0.64889,0.0073,pos,False,0.0292,True,contradicted
+H7a-pj-medium,"passive with penny-jumpers - without, medium",200,36.1534,31.7605,40.8056,0.0001,pos,True,0.003,True,supported
+H7b-pj-medium,"(passive - twap) with penny-jumpers - without, medium",200,20.4695,16.3303,24.8106,0.0001,pos,True,0.003,True,supported
+H7c-pj-medium,"passive - twap with penny-jumpers, medium",200,18.07,12.6484,23.3961,0.0001,pos,True,0.003,True,supported
+H7d-pj-medium,"passive_iceberg - passive with penny-jumpers, medium",200,-45.4381,-51.9494,-39.2411,0.0001,neg,True,0.003,True,supported
+H7e-pj-medium,"penny-jumpers' profit per run ($, marked to mid), passive runs, medium",200,0.48125,0.158835,0.788,0.0031,pos,True,0.0186,True,supported
+H7a-pj-wide,"passive with penny-jumpers - without, wide",200,61.4528,57.9663,65.0561,0.0001,pos,True,0.003,True,supported
+H7b-pj-wide,"(passive - twap) with penny-jumpers - without, wide",200,60.8382,57.2829,64.4735,0.0001,pos,True,0.003,True,supported
+H7c-pj-wide,"passive - twap with penny-jumpers, wide",200,56.1495,50.5565,61.9552,0.0001,pos,True,0.003,True,supported
+H7d-pj-wide,"passive_iceberg - passive with penny-jumpers, wide",200,-79.6606,-84.7443,-74.7291,0.0001,neg,True,0.003,True,supported
+H7e-pj-wide,"penny-jumpers' profit per run ($, marked to mid), passive runs, wide",200,4.76125,3.04229,6.43045,0.0001,pos,True,0.003,True,supported
+H7a-fr-tick,"passive with front-runners - without, tick",200,63.7561,59.9628,67.5381,0.0001,pos,True,0.003,True,supported
+H7b-fr-tick,"(passive - twap) with front-runners - without, tick",200,49.3532,44.3744,54.2383,0.0001,pos,True,0.003,True,supported
+H7c-fr-tick,"passive - twap with front-runners, tick",200,48.2924,40.9454,55.5604,0.0001,pos,True,0.003,True,supported
+H7d-fr-tick,"passive_iceberg - passive with front-runners, tick",200,-61.2612,-65.1055,-57.3427,0.0001,neg,True,0.003,True,supported
+H7e-fr-tick,"front-runners' profit per run ($, marked to mid), passive runs, tick",200,-105.224,-139.466,-71.4222,0.0001,pos,False,0.003,True,contradicted
+H7a-fr-medium,"passive with front-runners - without, medium",200,59.9829,54.2584,65.9321,0.0001,pos,True,0.003,True,supported
+H7b-fr-medium,"(passive - twap) with front-runners - without, medium",200,4.98029,-2.98451,12.8733,0.2141,pos,True,0.6423,False,not significant
+H7c-fr-medium,"passive - twap with front-runners, medium",200,2.58081,-6.29028,11.7147,0.5719,pos,True,1,False,not significant
+H7d-fr-medium,"passive_iceberg - passive with front-runners, medium",200,-92.4498,-98.7705,-85.9968,0.0001,neg,True,0.003,True,supported
+H7e-fr-medium,"front-runners' profit per run ($, marked to mid), passive runs, medium",200,-24.1319,-41.3115,-8.05682,0.0038,pos,False,0.019,True,contradicted
+H7a-fr-wide,"passive with front-runners - without, wide",200,39.1574,34.3488,44.8392,0.0001,pos,True,0.003,True,supported
+H7b-fr-wide,"(passive - twap) with front-runners - without, wide",200,45.8155,41.117,51.6029,0.0001,pos,True,0.003,True,supported
+H7c-fr-wide,"passive - twap with front-runners, wide",200,41.1268,34.6443,48.574,0.0001,pos,True,0.003,True,supported
+H7d-fr-wide,"passive_iceberg - passive with front-runners, wide",200,-77.8432,-85.5157,-71.8648,0.0001,neg,True,0.003,True,supported
+H7e-fr-wide,"front-runners' profit per run ($, marked to mid), passive runs, wide",200,-393.221,-437.763,-350.526,0.0001,pos,False,0.003,True,contradicted

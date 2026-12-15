@@ -179,6 +179,22 @@ export async function mount(panel, app) {
 
   // ---------------------------------------------------------------------------------------------- correction notice
   const notes = [];
+  const rc = rep.headline && rep.headline.correction_recal;
+  const rcOK = rc && rc.depth_target && rc.E1_passive
+    && PRESETS.every((p) => rc.depth_target[p.key] && rc.E1_passive[p.key] && isNum(rc.E1_passive[p.key].oel3));
+  if (rcOK) {
+    const err = PRESETS.map((p) => rc.depth_target[p.key].before / rc.depth_target[p.key].after - 1);
+    const vc = rc.verdicts_changed || [];
+    const oc = rc.other_verdicts_changed || [];
+    let vtxt = vc.length
+      ? `${vc.length} of ${rc.n_hypotheses} Holm-tested verdicts changed (${vc.map((v) => `${esc(v.id)}: ${esc(v.verdict_before)} -> ${esc(v.verdict_after)}`).join(', ')})`
+      : 'no Holm-tested verdict changed';
+    if (oc.length) {
+      const parts = oc.map((v) => `${esc(String(v.id).replace(/^H2b-/, ''))} (${esc(v.verdict_before)} -> ${esc(v.verdict_after)})`);
+      vtxt += `, and so did H2b's concavity reading in ${parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0]}`;
+    }
+    notes.push(`<b>Correction (2026-12-08): simulator recalibrated (model oel-3).</b> After the NBBO size correction the simulator's touch-depth targets were ${fmt(100 * Math.min(...err), 0)}-${fmt(100 * Math.max(...err), 0)}% too high, so, as pre-registered, the presets were refitted, the learned policies retrained and every simulator experiment and the replay of the learned policies run again on the same seeds and days: ${vtxt}. In E1 the passive peg now costs ${PRESETS.map((p) => `${fmt(rc.E1_passive[p.key].oel3, 1)} bps in ${esc(p.key)} (oel-2: ${fmt(rc.E1_passive[p.key].oel2, 1)})`).join(', ')}.`);
+  }
   const cs = rep.headline && rep.headline.correction_sizes && rep.headline.correction_sizes.replay_means_small_central;
   if (cs && PRESETS.every((p) => isNum(cs.before[`${p.key}/passive`]) && isNum(cs.after[`${p.key}/passive`]))) {
     const r10 = rep.headline.replay_up_to_10pct_adv || {};
@@ -186,13 +202,13 @@ export async function mount(panel, app) {
     const medTxt = medOK && PRESETS.every((p) => r10[p.key].best_median === 'passive')
       ? ` By median it is still the cheapest strategy in every group (${PRESETS.map((p) => fmt(r10[p.key].medians.passive, 1)).join(' / ')} bps), but no longer by mean.`
       : '';
-    notes.push(`<b>Correction (2026-12-05): NBBO size units.</b> From 2025-11-03 the TAQ quote sizes used here were 100 times too large (the consolidated feeds switched from round lots to shares that day). The replay was re-run with corrected sizes: for orders up to 10% of daily volume the passive peg costs ${PRESETS.map((p) => `${fmt(cs.after[`${p.key}/passive`], 1)} bps in ${esc(p.key)} (was ${fmt(cs.before[`${p.key}/passive`], 1)})`).join(', ')} on average.${medTxt} The simulator results are unchanged.`);
+    notes.push(`<b>Correction (2026-12-05): NBBO size units.</b> From 2025-11-03 the TAQ quote sizes used here were 100 times too large (the consolidated feeds switched from round lots to shares that day). The replay was re-run with corrected sizes: for orders up to 10% of daily volume the passive peg costs ${PRESETS.map((p) => `${fmt(cs.after[`${p.key}/passive`], 1)} bps in ${esc(p.key)} (was ${fmt(cs.before[`${p.key}/passive`], 1)})`).join(', ')} on average.${medTxt} ${rcOK ? 'This correction left the simulator unchanged; the recalibration above then refitted it to the corrected depth.' : 'The simulator results are unchanged.'}`);
   }
   const corr = rep.headline && rep.headline.correction_oel2 && rep.headline.correction_oel2.E1;
   if (corr) {
     const pp = PRESETS.map((p) => corr[`${p.key}/passive`]).filter(Boolean);
     if (pp.length === PRESETS.length) {
-      notes.push(`<b>Correction (2026-12-03, model oel-2).</b> The first published simulator results contained a bug: the strategies read their own resting orders as part of the market, so the passive peg cancelled and re-posted itself every few seconds. Corrected, the simulated passive peg costs ${PRESETS.map((p, i) => `${fmt(pp[i].oel2, 1)} bps in ${esc(p.key)} (was ${fmt(pp[i].oel1, 1)})`).join(', ')}. The TAQ replay never contained that bug for the passive peg.`);
+      notes.push(`<b>Correction (2026-12-03, model oel-2).</b> The first published simulator results contained a bug: the strategies read their own resting orders as part of the market, so the passive peg cancelled and re-posted itself every few seconds. Corrected (oel-2), the simulated passive peg cost ${PRESETS.map((p, i) => `${fmt(pp[i].oel2, 1)} bps in ${esc(p.key)} (was ${fmt(pp[i].oel1, 1)})`).join(', ')}. The TAQ replay never contained that bug for the passive peg.`);
     }
   }
   if (notes.length) {

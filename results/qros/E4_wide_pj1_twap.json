@@ -11,11 +11,11 @@
     ],
     "notes": "shortfall in bps of arrival notional; positive = cost",
     "model": "twap",
-    "model_version": "oel-2"
+    "model_version": "oel-3"
   },
   "code": {
     "language": "python",
-    "commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
+    "commit": "b173164470b4f636f34006f58ee96586b4f0fe29",
     "dirty": true,
     "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
     "entry_point": "scripts/run_experiments.py",
@@ -38,27 +38,27 @@
       "role": "calibration",
       "dataset": "simulator-presets",
       "path": "../calibration/presets.json",
-      "sha256": "88ec9adedf8fdc1800b90517ba0eb51ebb4834a6665df6fee6cd2df51c1c727a",
+      "sha256": "6f5c54b257181f877654442e97aa9c62a313da3d89278daa145c0d8782516ec8",
       "source": "TAQ training-period aggregates"
     }
   ],
   "results": {
     "metrics": {
-      "mean_is_bps": 28.50429394060714,
-      "mean_spread_bps": 6.811556280170617,
-      "mean_drift_bps": 21.441531492925577,
-      "mean_fees_bps": 0.2512061675109443,
-      "mean_impact_cost_bps": 22.242853313057314,
-      "mean_timing_cost_bps": -0.8013218201317318,
-      "mean_maker_share": 0.4525851938895417,
-      "mean_passive_fill_rate": 0.3455515099209158,
-      "mean_completion_before_cleanup": 0.9385634547591069,
-      "mean_markout_passive_60s_bps": 27.82297075410946,
-      "sd_is_bps": 62.07918067148804,
-      "mean_pred_pnl": 3.6847499999999997,
+      "mean_is_bps": 29.545461139522768,
+      "mean_spread_bps": 6.427678629796521,
+      "mean_drift_bps": 22.893436083323635,
+      "mean_fees_bps": 0.22434642640260669,
+      "mean_impact_cost_bps": 21.709551291818862,
+      "mean_timing_cost_bps": 1.1838847915047763,
+      "mean_maker_share": 0.4683460634547591,
+      "mean_passive_fill_rate": 0.36064457102916647,
+      "mean_completion_before_cleanup": 0.9391891891891891,
+      "mean_markout_passive_60s_bps": 28.110088505143285,
+      "sd_is_bps": 59.97294105688348,
+      "mean_pred_pnl": 4.8538,
       "n_runs": 200.0
     }
   },
-  "started_at": "2026-12-05T14:00:36Z",
-  "finished_at": "2026-12-05T14:00:37Z"
+  "started_at": "2026-12-14T16:06:49Z",
+  "finished_at": "2026-12-14T16:06:49Z"
 }

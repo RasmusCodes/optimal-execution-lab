@@ -58,26 +58,49 @@ def calibration() -> None:
             f"noise market orders {p['mo_rate']:.4f}/s per side", f"run exponent alpha {p['mo_run_alpha']:.2f}",
             f"informed {p['inf_rate']:.4f}/s", f"sigma {p['sigma']:.4f} ticks/sqrt(s)",
             f"permanent impact {p['perm_impact']:.2e} ticks/share", f"order lifetime {1 / p['cancel_rate'][0]:.0f} s"]) + ".", ""]
+    def ratio(g, k):
+        f = doc["fit"][g]
+        return f["simulated_fresh_seeds"][k] / f["targets"][k]
+
+    def pct(xs):
+        lo, hi = min(xs), max(xs)
+        return f"{lo:.0%}" if round(lo, 2) == round(hi, 2) else f"{lo:.0%}-{hi:.0%}"
+
+    med = doc["fit"]["medium"]
     L += ["## Known misses", "",
-          "- The immediate (1-second) price response is smaller than in TAQ for the tick and medium groups: real "
-          "quotes are revised more aggressively right after trades.",
-          "- One-tick spreads are rarer than in TAQ (medium group: almost never vs 13% of the time).",
-          "- The wide group revises its best quotes about three times as often as TAQ shows.",
-          "- Trade-sign memory beyond lag 5 is about half the measured value (Pareto runs capture lag 1 exactly, "
-          "the tail only partly).", ""]
+          f"- The immediate (1-second) price response is {ratio('tick', 'resp_1s_ticks'):.0%} (tick) and "
+          f"{ratio('medium', 'resp_1s_ticks'):.0%} (medium) of TAQ's: real quotes are revised more aggressively right "
+          "after trades.",
+          f"- One-tick spreads are rarer than in TAQ (medium group: {med['simulated_fresh_seeds']['p_spread1']:.1%} "
+          f"vs {med['targets']['p_spread1']:.0%} of the time).",
+          f"- The wide group revises its best quotes {ratio('wide', 'quote_rate_min'):.1f} times as often as TAQ shows.",
+          f"- Trade-sign autocorrelation at lag 5 is {pct([ratio(g, 'sign_ac5') for g in doc['fit']])} of the measured "
+          "value (Pareto runs capture lag 1, the tail only partly).", ""]
     tf = ROOT / "results" / "erratum" / "sizes_targets.csv"
     if tf.exists():
         t = pd.read_csv(tf).set_index("group")
+        refit = all(abs(doc["fit"][g]["targets"]["depth"] - r.target_corrected) < 0.5 for g, r in t.iterrows())
         L += ["## Touch-depth targets after the size correction (2026-12-05)", "",
               "From 2025-11-03 the TAQ quote sizes used for the targets above were 100 times too large (the "
               "consolidated feeds switched from round lots to shares that day; see docs/DATA.md and the correction "
               "in reports/RESULTS.md), which affected the last 41 of the 190 training days. Corrected, the depth "
-              "targets are lower; the presets were not recalibrated (the gap is well inside the liquidity range E3 "
-              "tests), so the tables above show the targets as fitted.", "",
-              "| Group | Target as fitted (shares) | Corrected target | Simulated | Simulated / corrected |",
-              "|---|---:|---:|---:|---:|"]
-        L += [f"| {g} | {fmt(r.target_published)} | {fmt(r.target_corrected)} | {fmt(r.simulated_fresh_seeds)} | "
-              f"{fmt(r.simulated_fresh_seeds / r.target_corrected)} |" for g, r in t.iterrows()]
+              "targets are lower."]
+        if refit:
+            L[-1] += (" The presets were refitted to the corrected targets by the unchanged procedure (amendment of "
+                      "2026-12-08 to the pre-registration; model oel-3), and the tables above show that refit. The "
+                      "presets as first fitted (model oel-2) are kept in `results/erratum/recal_before/presets.json`.")
+            L += ["", "| Group | Target as first fitted (shares) | Corrected target | Simulated, oel-2 presets | "
+                  "Simulated, oel-3 presets | oel-3 / corrected |", "|---|---:|---:|---:|---:|---:|"]
+            L += [f"| {g} | {fmt(r.target_published)} | {fmt(r.target_corrected)} | {fmt(r.simulated_fresh_seeds)} | "
+                  f"{fmt(doc['fit'][g]['simulated_fresh_seeds']['depth'])} | {fmt(ratio(g, 'depth'))} |"
+                  for g, r in t.iterrows()]
+        else:
+            L[-1] += (" The presets were not recalibrated (the gap is well inside the liquidity range E3 tests), so "
+                      "the tables above show the targets as fitted.")
+            L += ["", "| Group | Target as fitted (shares) | Corrected target | Simulated | Simulated / corrected |",
+                  "|---|---:|---:|---:|---:|"]
+            L += [f"| {g} | {fmt(r.target_published)} | {fmt(r.target_corrected)} | {fmt(r.simulated_fresh_seeds)} | "
+                  f"{fmt(r.simulated_fresh_seeds / r.target_corrected)} |" for g, r in t.iterrows()]
         L.append("")
     REP.mkdir(parents=True, exist_ok=True)
     (REP / "CALIBRATION.md").write_text("\n".join(L), encoding="utf-8")

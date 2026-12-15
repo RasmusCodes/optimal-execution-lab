@@ -1,0 +1,13 @@
+preset,policy,validation_mean_is_bps_before,validation_se_before,selected_checkpoint_before,selected_config_before,validation_mean_is_bps_after,validation_se_after,selected_checkpoint_after,selected_config_after
+medium,adaptive,98.6106,4.18122,,"{""catchup"": 2.0, ""dt"": 15.0, ""imb_take"": Infinity, ""max_queue"": Infinity}",100.24,4.14914,,"{""catchup"": 2.0, ""dt"": 15.0, ""imb_take"": Infinity, ""max_queue"": 2000}"
+medium,dp,84.2534,7.07799,,,91.5904,6.50283,,
+medium,rl_dqn,63.7345,6.42467,8000,,62.2753,6.37442,5000,
+medium,rl_q,82.2501,6.59361,,,79.8053,6.0006,,
+tick,adaptive,35.2963,3.40141,,"{""catchup"": 2.0, ""dt"": 15.0, ""imb_take"": Infinity, ""max_queue"": 500}",34.832,3.42709,,"{""catchup"": 2.0, ""dt"": 15.0, ""imb_take"": Infinity, ""max_queue"": 500}"
+tick,dp,12.404,4.36221,,,13.2129,4.39416,,
+tick,rl_dqn,9.04173,3.71865,8000,,7.8523,4.01213,6000,
+tick,rl_q,13.3657,4.17271,,,14.7321,4.25305,,
+wide,adaptive,60.0984,4.4829,,"{""catchup"": 2.0, ""dt"": 15.0, ""imb_take"": Infinity, ""max_queue"": 2000}",59.2499,4.26149,,"{""catchup"": 2.0, ""dt"": 15.0, ""imb_take"": Infinity, ""max_queue"": 500}"
+wide,dp,57.3988,7.05311,,,38.9785,6.42617,,
+wide,rl_dqn,28.1782,5.98411,5000,,32.2229,5.58076,3000,
+wide,rl_q,35.0377,6.10223,,,34.3401,5.75338,,

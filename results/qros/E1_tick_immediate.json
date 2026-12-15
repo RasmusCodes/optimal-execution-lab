@@ -11,11 +11,11 @@
     ],
     "notes": "shortfall in bps of arrival notional; positive = cost",
     "model": "immediate",
-    "model_version": "oel-2"
+    "model_version": "oel-3"
   },
   "code": {
     "language": "python",
-    "commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
+    "commit": "b173164470b4f636f34006f58ee96586b4f0fe29",
     "dirty": true,
     "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
     "entry_point": "scripts/run_experiments.py",
@@ -38,26 +38,26 @@
       "role": "calibration",
       "dataset": "simulator-presets",
       "path": "../calibration/presets.json",
-      "sha256": "88ec9adedf8fdc1800b90517ba0eb51ebb4834a6665df6fee6cd2df51c1c727a",
+      "sha256": "6f5c54b257181f877654442e97aa9c62a313da3d89278daa145c0d8782516ec8",
       "source": "TAQ training-period aggregates"
     }
   ],
   "results": {
     "metrics": {
-      "mean_is_bps": 57.91974889084358,
-      "mean_spread_bps": 30.689850015679717,
-      "mean_drift_bps": 22.73176510415287,
-      "mean_fees_bps": 4.498133771010988,
-      "mean_impact_cost_bps": 22.69914016752131,
-      "mean_timing_cost_bps": 0.03262493663156281,
+      "mean_is_bps": 57.419074405233786,
+      "mean_spread_bps": 30.400983443283113,
+      "mean_drift_bps": 22.51998369276685,
+      "mean_fees_bps": 4.498107269183816,
+      "mean_impact_cost_bps": 22.529475302268175,
+      "mean_timing_cost_bps": -0.009491609501325096,
       "mean_maker_share": 0.0,
       "mean_passive_fill_rate": NaN,
       "mean_completion_before_cleanup": 1.0,
       "mean_markout_passive_60s_bps": NaN,
-      "sd_is_bps": 12.02267934134834,
+      "sd_is_bps": 11.988177109043159,
       "n_runs": 400.0
     }
   },
-  "started_at": "2026-12-05T13:58:28Z",
-  "finished_at": "2026-12-05T13:58:29Z"
+  "started_at": "2026-12-14T16:05:36Z",
+  "finished_at": "2026-12-14T16:05:37Z"
 }

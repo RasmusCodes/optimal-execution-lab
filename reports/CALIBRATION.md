@@ -8,75 +8,75 @@ Targets are medians across each group's stocks of per-stock medians over **train
 
 | Moment | TAQ target | Simulated | Ratio | Role |
 |---|---:|---:|---:|---|
-| time-weighted spread (ticks) | 1.10 | 1.21 | 1.10 | targeted |
-| touch depth (shares) | 1,297 | 1,330 | 1.03 | targeted |
-| lit trades per second | 0.257 | 0.254 | 0.991 | targeted |
-| 5-minute mid sd (ticks) | 1.75 | 1.67 | 0.954 | targeted |
-| 60-s response per trade (ticks) | 0.258 | 0.232 | 0.897 | targeted |
-| trade-sign autocorrelation, lag 1 | 0.551 | 0.538 | 0.976 | targeted |
-| 1-minute mid sd (ticks) | 0.787 | 0.692 | 0.880 | check |
-| share of time at a one-tick spread | 0.946 | 0.812 | 0.859 | check |
-| NBBO updates per minute | 27.96 | 21.00 | 0.751 | check |
-| 1-s response per trade (ticks) | 0.220 | 0.082 | 0.372 | check |
-| 300-s response per trade (ticks) | 0.255 | 0.385 | 1.51 | check |
-| mean trade size (shares) | 80.18 | 75.62 | 0.943 | check |
-| trade-sign autocorrelation, lag 5 | 0.306 | 0.181 | 0.590 | check |
+| time-weighted spread (ticks) | 1.10 | 1.22 | 1.11 | targeted |
+| touch depth (shares) | 1,275 | 1,312 | 1.03 | targeted |
+| lit trades per second | 0.257 | 0.255 | 0.996 | targeted |
+| 5-minute mid sd (ticks) | 1.75 | 1.68 | 0.957 | targeted |
+| 60-s response per trade (ticks) | 0.258 | 0.220 | 0.853 | targeted |
+| trade-sign autocorrelation, lag 1 | 0.551 | 0.540 | 0.980 | targeted |
+| 1-minute mid sd (ticks) | 0.787 | 0.713 | 0.906 | check |
+| share of time at a one-tick spread | 0.946 | 0.808 | 0.855 | check |
+| NBBO updates per minute | 27.96 | 20.94 | 0.749 | check |
+| 1-s response per trade (ticks) | 0.220 | 0.082 | 0.370 | check |
+| 300-s response per trade (ticks) | 0.255 | 0.394 | 1.55 | check |
+| mean trade size (shares) | 80.18 | 75.33 | 0.940 | check |
+| trade-sign autocorrelation, lag 5 | 0.306 | 0.181 | 0.591 | check |
 
-Fitted parameters: price $6.67, provider band 0.00 ticks, limit orders 0.134/s per side, noise market orders 0.0998/s per side, run exponent alpha 1.95, informed 0.0100/s, sigma 0.0241 ticks/sqrt(s), permanent impact 7.39e-04 ticks/share, order lifetime 180 s.
+Fitted parameters: price $6.67, provider band 0.00 ticks, limit orders 0.133/s per side, noise market orders 0.1000/s per side, run exponent alpha 1.95, informed 0.0100/s, sigma 0.0243 ticks/sqrt(s), permanent impact 7.29e-04 ticks/share, order lifetime 180 s.
 
 ## medium (9 stocks: BOOM, FBLA, HIT, INGM, NAVI, NVEE, SMHI, TH, TKNO)
 
 | Moment | TAQ target | Simulated | Ratio | Role |
 |---|---:|---:|---:|---|
 | time-weighted spread (ticks) | 3.49 | 3.40 | 0.976 | targeted |
-| touch depth (shares) | 386 | 386 | 0.999 | targeted |
-| lit trades per second | 0.070 | 0.070 | 1.00 | targeted |
-| 5-minute mid sd (ticks) | 2.69 | 2.82 | 1.05 | targeted |
-| 60-s response per trade (ticks) | 0.394 | 0.403 | 1.02 | targeted |
-| trade-sign autocorrelation, lag 1 | 0.508 | 0.508 | 1.00 | targeted |
-| 1-minute mid sd (ticks) | 1.20 | 1.18 | 0.987 | check |
-| share of time at a one-tick spread | 0.127 | 0.001 | 0.005 | check |
-| NBBO updates per minute | 10.13 | 10.01 | 0.988 | check |
-| 1-s response per trade (ticks) | 0.299 | 0.140 | 0.469 | check |
-| 300-s response per trade (ticks) | 0.448 | 0.507 | 1.13 | check |
-| mean trade size (shares) | 49.62 | 55.22 | 1.11 | check |
-| trade-sign autocorrelation, lag 5 | 0.244 | 0.157 | 0.643 | check |
+| touch depth (shares) | 343 | 346 | 1.01 | targeted |
+| lit trades per second | 0.070 | 0.069 | 0.994 | targeted |
+| 5-minute mid sd (ticks) | 2.69 | 2.75 | 1.02 | targeted |
+| 60-s response per trade (ticks) | 0.394 | 0.377 | 0.956 | targeted |
+| trade-sign autocorrelation, lag 1 | 0.508 | 0.511 | 1.01 | targeted |
+| 1-minute mid sd (ticks) | 1.20 | 1.18 | 0.983 | check |
+| share of time at a one-tick spread | 0.127 | 0.002 | 0.018 | check |
+| NBBO updates per minute | 10.13 | 9.09 | 0.897 | check |
+| 1-s response per trade (ticks) | 0.299 | 0.142 | 0.476 | check |
+| 300-s response per trade (ticks) | 0.448 | 0.435 | 0.970 | check |
+| mean trade size (shares) | 49.62 | 53.66 | 1.08 | check |
+| trade-sign autocorrelation, lag 5 | 0.244 | 0.150 | 0.615 | check |
 
-Fitted parameters: price $7.48, provider band 1.68 ticks, limit orders 0.088/s per side, noise market orders 0.0278/s per side, run exponent alpha 1.95, informed 0.0028/s, sigma 0.1454 ticks/sqrt(s), permanent impact 2.11e-03 ticks/share, order lifetime 180 s.
+Fitted parameters: price $7.48, provider band 1.48 ticks, limit orders 0.066/s per side, noise market orders 0.0282/s per side, run exponent alpha 1.92, informed 0.0028/s, sigma 0.1427 ticks/sqrt(s), permanent impact 2.17e-03 ticks/share, order lifetime 180 s.
 
 ## wide (16 stocks: CCSI, CECO, CLFD, FCCO, FNLC, GHM, INBX, LOB, MBWM, MBX, RBB, RCMT, RM, TPC, USM, VATE)
 
 | Moment | TAQ target | Simulated | Ratio | Role |
 |---|---:|---:|---:|---|
-| time-weighted spread (ticks) | 21.60 | 21.30 | 0.986 | targeted |
-| touch depth (shares) | 202 | 195 | 0.965 | targeted |
-| lit trades per second | 0.064 | 0.064 | 1.000 | targeted |
-| 5-minute mid sd (ticks) | 11.19 | 12.07 | 1.08 | targeted |
-| 60-s response per trade (ticks) | 1.53 | 1.87 | 1.22 | targeted |
-| trade-sign autocorrelation, lag 1 | 0.441 | 0.440 | 0.998 | targeted |
-| 1-minute mid sd (ticks) | 5.55 | 5.67 | 1.02 | check |
+| time-weighted spread (ticks) | 21.60 | 20.95 | 0.970 | targeted |
+| touch depth (shares) | 188 | 183 | 0.974 | targeted |
+| lit trades per second | 0.064 | 0.064 | 1.00 | targeted |
+| 5-minute mid sd (ticks) | 11.19 | 11.18 | 1.000 | targeted |
+| 60-s response per trade (ticks) | 1.53 | 1.62 | 1.06 | targeted |
+| trade-sign autocorrelation, lag 1 | 0.441 | 0.443 | 1.00 | targeted |
+| 1-minute mid sd (ticks) | 5.55 | 5.78 | 1.04 | check |
 | share of time at a one-tick spread | 0.000 | 0.000 | 0.000 | check |
-| NBBO updates per minute | 4.66 | 13.27 | 2.85 | check |
-| 1-s response per trade (ticks) | 0.968 | 0.780 | 0.806 | check |
-| 300-s response per trade (ticks) | 1.81 | 2.02 | 1.12 | check |
-| mean trade size (shares) | 29.79 | 45.05 | 1.51 | check |
-| trade-sign autocorrelation, lag 5 | 0.225 | 0.124 | 0.550 | check |
+| NBBO updates per minute | 4.66 | 11.36 | 2.44 | check |
+| 1-s response per trade (ticks) | 0.968 | 0.788 | 0.815 | check |
+| 300-s response per trade (ticks) | 1.81 | 1.65 | 0.916 | check |
+| mean trade size (shares) | 29.79 | 44.00 | 1.48 | check |
+| trade-sign autocorrelation, lag 5 | 0.225 | 0.116 | 0.514 | check |
 
-Fitted parameters: price $29.37, provider band 13.64 ticks, limit orders 0.230/s per side, noise market orders 0.0287/s per side, run exponent alpha 1.97, informed 0.0029/s, sigma 0.5555 ticks/sqrt(s), permanent impact 1.41e-02 ticks/share, order lifetime 180 s.
+Fitted parameters: price $29.37, provider band 11.25 ticks, limit orders 0.125/s per side, noise market orders 0.0288/s per side, run exponent alpha 1.96, informed 0.0029/s, sigma 0.5323 ticks/sqrt(s), permanent impact 1.42e-02 ticks/share, order lifetime 180 s.
 
 ## Known misses
 
-- The immediate (1-second) price response is smaller than in TAQ for the tick and medium groups: real quotes are revised more aggressively right after trades.
-- One-tick spreads are rarer than in TAQ (medium group: almost never vs 13% of the time).
-- The wide group revises its best quotes about three times as often as TAQ shows.
-- Trade-sign memory beyond lag 5 is about half the measured value (Pareto runs capture lag 1 exactly, the tail only partly).
+- The immediate (1-second) price response is 37% (tick) and 48% (medium) of TAQ's: real quotes are revised more aggressively right after trades.
+- One-tick spreads are rarer than in TAQ (medium group: 0.2% vs 13% of the time).
+- The wide group revises its best quotes 2.4 times as often as TAQ shows.
+- Trade-sign autocorrelation at lag 5 is 51%-61% of the measured value (Pareto runs capture lag 1, the tail only partly).
 
 ## Touch-depth targets after the size correction (2026-12-05)
 
-From 2025-11-03 the TAQ quote sizes used for the targets above were 100 times too large (the consolidated feeds switched from round lots to shares that day; see docs/DATA.md and the correction in reports/RESULTS.md), which affected the last 41 of the 190 training days. Corrected, the depth targets are lower; the presets were not recalibrated (the gap is well inside the liquidity range E3 tests), so the tables above show the targets as fitted.
+From 2025-11-03 the TAQ quote sizes used for the targets above were 100 times too large (the consolidated feeds switched from round lots to shares that day; see docs/DATA.md and the correction in reports/RESULTS.md), which affected the last 41 of the 190 training days. Corrected, the depth targets are lower. The presets were refitted to the corrected targets by the unchanged procedure (amendment of 2026-12-08 to the pre-registration; model oel-3), and the tables above show that refit. The presets as first fitted (model oel-2) are kept in `results/erratum/recal_before/presets.json`.
 
-| Group | Target as fitted (shares) | Corrected target | Simulated | Simulated / corrected |
-|---|---:|---:|---:|---:|
-| tick | 1,297 | 1,275 | 1,330 | 1.04 |
-| medium | 386 | 343 | 386 | 1.12 |
-| wide | 202 | 188 | 195 | 1.04 |
+| Group | Target as first fitted (shares) | Corrected target | Simulated, oel-2 presets | Simulated, oel-3 presets | oel-3 / corrected |
+|---|---:|---:|---:|---:|---:|
+| tick | 1,297 | 1,275 | 1,330 | 1,312 | 1.03 |
+| medium | 386 | 343 | 386 | 346 | 1.01 |
+| wide | 202 | 188 | 195 | 183 | 0.974 |

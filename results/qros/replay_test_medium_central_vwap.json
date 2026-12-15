@@ -10,11 +10,11 @@
       "taq"
     ],
     "model": "vwap",
-    "model_version": "oel-2"
+    "model_version": "oel-3"
   },
   "code": {
     "language": "python",
-    "commit": "786187a8e9c03202a34d3c0918ac00b6ae97c758",
+    "commit": "b173164470b4f636f34006f58ee96586b4f0fe29",
     "dirty": true,
     "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
     "entry_point": "scripts/run_replay.py",
@@ -63,6 +63,6 @@
       "2026-11-25"
     ]
   },
-  "started_at": "2026-12-06T05:50:56Z",
-  "finished_at": "2026-12-06T05:50:57Z"
+  "started_at": "2026-12-14T16:07:16Z",
+  "finished_at": "2026-12-14T16:07:17Z"
 }

@@ -11,11 +11,11 @@
     ],
     "notes": "shortfall in bps of arrival notional; positive = cost",
     "model": "is",
-    "model_version": "oel-2"
+    "model_version": "oel-3"
   },
   "code": {
     "language": "python",
-    "commit": "45bc85c73a8df62d0be347bcd6c46a0b0aab4c47",
+    "commit": "b173164470b4f636f34006f58ee96586b4f0fe29",
     "dirty": true,
     "repo": "https://github.com/RasmusCodes/optimal-execution-lab",
     "entry_point": "scripts/run_experiments.py",
@@ -38,27 +38,27 @@
       "role": "calibration",
       "dataset": "simulator-presets",
       "path": "../calibration/presets.json",
-      "sha256": "88ec9adedf8fdc1800b90517ba0eb51ebb4834a6665df6fee6cd2df51c1c727a",
+      "sha256": "6f5c54b257181f877654442e97aa9c62a313da3d89278daa145c0d8782516ec8",
       "source": "TAQ training-period aggregates"
     }
   ],
   "results": {
     "metrics": {
-      "mean_is_bps": 22.070176822736304,
-      "mean_spread_bps": -0.0532359938129936,
-      "mean_drift_bps": 22.799781706102163,
-      "mean_fees_bps": -0.6763688895528661,
-      "mean_impact_cost_bps": 20.50794539086639,
-      "mean_timing_cost_bps": 2.2918363152357757,
-      "mean_maker_share": 0.6901847652081109,
-      "mean_passive_fill_rate": 0.6310738584376075,
-      "mean_completion_before_cleanup": 0.9626867662753468,
-      "mean_markout_passive_60s_bps": 0.020196573051871704,
-      "sd_is_bps": 61.77780025509742,
-      "mean_pred_pnl": -212.26416499999993,
+      "mean_is_bps": 20.744537631730893,
+      "mean_spread_bps": -0.9006874601269048,
+      "mean_drift_bps": 22.449667192708972,
+      "mean_fees_bps": -0.8044421008511746,
+      "mean_impact_cost_bps": 19.984131010276396,
+      "mean_timing_cost_bps": 2.46553618243258,
+      "mean_maker_share": 0.7073252401280683,
+      "mean_passive_fill_rate": 0.6520573375079741,
+      "mean_completion_before_cleanup": 0.9624006136606189,
+      "mean_markout_passive_60s_bps": 0.07767894181623987,
+      "sd_is_bps": 58.450655009857336,
+      "mean_pred_pnl": -199.38984499999992,
       "n_runs": 200.0
     }
   },
-  "started_at": "2026-12-05T14:00:17Z",
-  "finished_at": "2026-12-05T14:00:18Z"
+  "started_at": "2026-12-14T16:06:37Z",
+  "finished_at": "2026-12-14T16:06:37Z"
 }

@@ -518,15 +518,42 @@ def x_section(E1: pd.DataFrame | None, X1: pd.DataFrame | None, XR: pd.DataFrame
     return L
 
 
+def oel2_snapshot() -> dict | None:
+    """The oel-2 results kept by scripts/erratum_recalibration.py before the simulator was recalibrated (oel-3), so
+    that the two earlier corrections keep describing their own change. None if there is no snapshot."""
+    B = RES / "erratum" / "recal_before"
+    if not (B / "strategies.csv").exists():
+        return None
+    rp, rm = B / "replay_test.csv", B / "replay_test_manifest.json"
+    return {"strategies": pd.read_csv(B / "strategies.csv"), "hypotheses": pd.read_csv(B / "hypotheses.csv"),
+            "summary": json.loads((B / "summary.json").read_text(encoding="utf-8")),
+            "replay": pd.read_csv(rp) if rp.exists() else None,
+            "replay_manifest": json.loads(rm.read_text(encoding="utf-8")) if rm.exists() else None}
+
+
 def correction_section(E1: pd.DataFrame | None, RT: pd.DataFrame | None, tdf: pd.DataFrame | None,
-                       summary: dict) -> tuple[list[str], list[str]]:
-    """oel-1 -> oel-2: what changed, why, and by how much. Returns (notice for the top, full section)."""
+                       summary: dict, snap: dict | None = None) -> tuple[list[str], list[str]]:
+    """oel-1 -> oel-2: what changed, why, and by how much. Returns (notice for the top, full section). With the oel-2
+    snapshot the oel-2 side comes from it (the current results are oel-3), and the replay is compared with the oel-2
+    replay from before the NBBO size correction, which changed it separately."""
     ER = RES / "erratum"
     if not (ER / "oel1_means.csv").exists() or E1 is None:
         return [], []
     old = pd.read_csv(ER / "oel1_means.csv")
     o1 = old[old.experiment == "E1"].set_index(["preset", "strategy_key"])["mean"]
-    n1 = E1.groupby(["preset", "strategy_key"]).is_bps.mean()
+    if snap is not None:
+        s = snap["strategies"]
+        n1 = s[s.experiment == "E1"].rename(columns={"scope": "preset", "strategy": "strategy_key"}).set_index(
+            ["preset", "strategy_key"])["mean_is_bps"]
+        tdf = snap["hypotheses"]
+    else:
+        n1 = E1.groupby(["preset", "strategy_key"]).is_bps.mean()
+    if (ER / "sizes_before.csv").exists():
+        sb = pd.read_csv(ER / "sizes_before.csv")
+        rn = sb[(sb.experiment == "replay_test") & (sb.orders == "all")].set_index(
+            ["group", "variant", "strategy_key"]).is_bps
+    else:
+        rn = RT.groupby(["group", "variant", "strategy_key"]).is_bps.mean() if RT is not None else None
     L = ["## Correction (2026-12-03): model version oel-2", "",
          "The first published results (model oel-1) contained a bug in the execution strategies. In the simulator the strategy's "
          "resting orders are part of the public book, and `passive_price` read that book: an order alone one tick "
@@ -571,10 +598,10 @@ def correction_section(E1: pd.DataFrame | None, RT: pd.DataFrame | None, tdf: pd
                 o = oh.loc[r.id]
                 L.append(f"| {r.id} | {f1(o.mean_diff, 2)} | {o.verdict} | {f1(r.mean_diff, 2)} | {r.verdict} |")
         L.append("")
-    if RT is not None:
+    if rn is not None:
         ro = old[old.experiment == "replay_test"].set_index(["preset", "cond", "strategy_key"])["mean"]
-        rn = RT.groupby(["group", "variant", "strategy_key"]).is_bps.mean()
-        L += ["**TAQ replay means before and after** (central model, bps; only the adaptive strategy could change):", "",
+        L += ["**TAQ replay means before and after** (central model, all orders, bps; only the adaptive strategy could "
+              "change; both runs before the NBBO size correction):", "",
               "| Group | Adaptive oel-1 | Adaptive oel-2 | Without imbalance oel-1 | Without imbalance oel-2 | "
               "Largest change, other strategies |", "|---|---:|---:|---:|---:|---:|"]
         allchg = []
@@ -592,8 +619,8 @@ def correction_section(E1: pd.DataFrame | None, RT: pd.DataFrame | None, tdf: pd
     summary["correction_oel2"] = {"E1": chg}
     pa = {pr: (o1.get((pr, "passive"), np.nan), n1.get((pr, "passive"), np.nan)) for pr in PRESETS}
     notice = ["> **Correction (2026-12-03, model oel-2).** The first published simulator results contained a bug: the "
-              "strategies read their own resting orders as part of the market. Corrected, the simulated passive peg "
-              "costs " + ", ".join(f"{f1(b)} bps in {pr} (was {f1(a)})" for pr, (a, b) in pa.items()) +
+              "strategies read their own resting orders as part of the market. Corrected (oel-2), the simulated passive "
+              "peg cost " + ", ".join(f"{f1(b)} bps in {pr} (was {f1(a)})" for pr, (a, b) in pa.items()) +
               "; that correction left the TAQ replay results for passive pegging unchanged (the size correction above "
               "changed them). See [Correction](#correction-2026-12-03-model-version-oel-2).", ""]
     return notice, L
@@ -608,9 +635,11 @@ def _thresholds(c: dict) -> str:
     return f"step {v('dt')} s, catch-up {v('catchup')}, imbalance take {v('imb_take')}, queue limit {v('max_queue')}"
 
 
-def sizes_section(RT: pd.DataFrame | None, tdf: pd.DataFrame | None, summary: dict) -> tuple[list[str], list[str]]:
+def sizes_section(RT: pd.DataFrame | None, tdf: pd.DataFrame | None, summary: dict,
+                  snap: dict | None = None) -> tuple[list[str], list[str]]:
     """The NBBO size-unit correction of 2026-12-05: evidence, what it touched, the replay before and after.
-    Returns (notice for the top, full section)."""
+    Returns (notice for the top, full section). With the oel-2 snapshot, "after" is the oel-2 replay that this
+    correction produced (the recalibration later changed the learned policies' replay rows)."""
     ER = RES / "erratum"
     if not (ER / "sizes_before_summary.json").exists() or RT is None:
         return [], []
@@ -619,7 +648,30 @@ def sizes_section(RT: pd.DataFrame | None, tdf: pd.DataFrame | None, summary: di
     dep = pd.read_csv(ER / "sizes_depth.csv")
     tg = pd.read_csv(ER / "sizes_targets.csv").set_index("group")
     old = pd.read_csv(ER / "sizes_before.csv")
-    commit = str(json.loads((RES / "replay" / "test" / "manifest.json").read_text(encoding="utf-8"))["git_commit"])[:7]
+    snap = snap or {}
+    man = snap.get("replay_manifest") or json.loads((RES / "replay" / "test" / "manifest.json").read_text(encoding="utf-8"))
+    commit = str(man["git_commit"])[:7]
+    recal = MODEL_VERSION not in ("oel-1", "oel-2")
+    kinds = ["fills_queue", "fills_through", "fills_cross"]
+    c = RT[RT.variant == "central"]
+    if snap.get("replay") is not None:
+        rp = snap["replay"]
+        rp = rp[(rp.experiment == "replay_test") & (rp.variant == "central")]
+        sm = rp[rp.orders == "small"].set_index(["group", "strategy_key"])
+        new, newmed = sm.is_bps, sm.is_bps_median
+        al = rp[rp.orders == "all"].set_index(["group", "strategy_key"])
+        fills_after = {g: (al.loc[(g, "passive"), kinds].to_numpy(dtype=float), int(al.loc[(g, "passive"), "n"]))
+                       for g in PRESETS}
+    else:
+        new = c[c.adv_frac <= 0.10].groupby(["group", "strategy_key"]).is_bps.mean()
+        newmed = c[c.adv_frac <= 0.10].groupby(["group", "strategy_key"]).is_bps.median()
+        fills_after = {}
+        for g in PRESETS:
+            nb = c[(c.group == g) & (c.strategy_key == "passive")]
+            fills_after[g] = (nb[kinds].sum().to_numpy(dtype=float), len(nb))
+    if snap.get("hypotheses") is not None:
+        tdf = snap["hypotheses"]
+    h5b = snap["summary"].get("H5b") if snap.get("summary") else summary.get("H5b")
     pre, post = brk[brk.divisor == 1], brk[brk.divisor == 100]
     dep["drop"] = 1 - dep.D_after / dep.D_before
     hit = dep[dep["drop"] > 0]
@@ -663,10 +715,13 @@ def sizes_section(RT: pd.DataFrame | None, tdf: pd.DataFrame | None, summary: di
          "- *The simulator's depth targets* (group medians over training stock-days) were "
          + ", ".join(f"{err[g]:.0%} too high ({g}: {f1(tg.target_published[g], 0)} instead of "
                      f"{f1(tg.target_corrected[g], 0)} shares)" for g in PRESETS)
-         + "; the presets simulate " + ", ".join(f"{sim_err[g]:+.0%}" for g in PRESETS)
-         + " against the corrected targets. The simulator was **not** recalibrated: these errors are well inside the "
-         "liquidity range E3 tests (limit-order rate x 0.5 and x 2), so V1 and E1-E4 stand as published (listed "
-         "under *Deviations*).",
+         + "; the oel-2 presets simulate " + ", ".join(f"{sim_err[g]:+.0%}" for g in PRESETS)
+         + " against the corrected targets. "
+         + ("The simulator was not recalibrated at first (these errors are well inside the liquidity range E3 tests, "
+            "limit-order rate x 0.5 and x 2); it was refitted to the corrected targets afterwards, see "
+            "[Correction (2026-12-08)](#correction-2026-12-08-simulator-recalibrated-model-oel-3)." if recal else
+            "The simulator was **not** recalibrated: these errors are well inside the liquidity range E3 tests "
+            "(limit-order rate x 0.5 and x 2), so V1 and E1-E4 stand as published (listed under *Deviations*)."),
          "- *Not touched:* prices, spreads, volatility, volume, trade sizes and signs, response functions and the "
          "imbalance ratio behind H3a: every per-stock-day statistic other than the two depth columns is identical "
          "before and after.", "",
@@ -679,12 +734,11 @@ def sizes_section(RT: pd.DataFrame | None, tdf: pd.DataFrame | None, summary: di
     L += [f"| {g} | {_thresholds(B['adaptive_replay_selected'][g])} | {_thresholds(tun[g])} |" for g in PRESETS]
     L.append("")
     # replay means before and after
-    c = RT[RT.variant == "central"]
-    new = c[c.adv_frac <= 0.10].groupby(["group", "strategy_key"]).is_bps.mean()
     o = old[(old.experiment == "replay_test") & (old.orders == "small") & (old.variant == "central")]
     o = o.set_index(["group", "strategy_key"]).is_bps
     strats = new.groupby(level=1).mean().sort_values().index.tolist()
-    L += ["**TAQ replay means before and after** (central model, orders up to 10% of daily volume, bps):", "",
+    L += ["**TAQ replay means before and after** (central model, orders up to 10% of daily volume, bps"
+          + ("; the learned policies as trained on the oel-2 simulator" if recal else "") + "):", "",
           "| Strategy | " + " | ".join(f"{g} before | {g} after" for g in PRESETS) + " |", "|---|" + "---:|" * 6]
     for s in strats:
         L.append(f"| {NAMES.get(s, s)} | " + " | ".join(f"{f1(o.get((g, s)))} | {f1(new.get((g, s)))}" for g in PRESETS)
@@ -699,7 +753,6 @@ def sizes_section(RT: pd.DataFrame | None, tdf: pd.DataFrame | None, summary: di
         pbi = pb.set_index(["group", "strategy_key"])
         ndays = int(json.loads((ER / "prebreak" / "manifest.json").read_text(encoding="utf-8"))["n_days"])
         ss = ["immediate", "passive", "twap"]
-        newmed = c[c.adv_frac <= 0.10].groupby(["group", "strategy_key"]).is_bps.median()
         pubmed = {g: B.get("replay_up_to_10pct_adv", {}).get(g, {}).get("medians", {}) for g in PRESETS}
         L += [f"**Check on days the error never touched.** The same replay of three strategies on the last {ndays} "
               f"training days before the change ({d0} .. {d1}; central model, all three starts, orders up to 10% of "
@@ -723,7 +776,6 @@ def sizes_section(RT: pd.DataFrame | None, tdf: pd.DataFrame | None, summary: di
         prebreak = {"days": [d0, d1], "n_days": ndays, "same_rank_as_corrected": same_new,
                     "same_rank_as_published": same_pub}
     # passive fills by kind
-    kinds = ["fills_queue", "fills_through", "fills_cross"]
     L += ["**Where the passive peg's fills came from** (central model, all orders; shares filled passively from the "
           "queue / by trade-throughs / by crossing quotes, and shares filled passively per order):", "",
           "| Group | Before | After |", "|---|---|---|"]
@@ -731,12 +783,11 @@ def sizes_section(RT: pd.DataFrame | None, tdf: pd.DataFrame | None, summary: di
     for g in PRESETS:
         ob = old[(old.experiment == "replay_test") & (old.orders == "all") & (old.variant == "central")
                  & (old.group == g) & (old.strategy_key == "passive")].iloc[0]
-        nb = c[(c.group == g) & (c.strategy_key == "passive")]
         a = np.array([ob[k] for k in kinds], dtype=float)
-        b = nb[kinds].sum().to_numpy(dtype=float)
-        fills[g] = {"before": dict(zip(kinds, (a / ob.n).round(3))), "after": dict(zip(kinds, (b / len(nb)).round(3)))}
+        b, nn = fills_after[g]
+        fills[g] = {"before": dict(zip(kinds, (a / ob.n).round(3))), "after": dict(zip(kinds, (b / nn).round(3)))}
         L.append(f"| {g} | {' / '.join(f'{x:.0%}' for x in a / a.sum())}; {f1(a.sum() / ob.n)} per order | "
-                 f"{' / '.join(f'{x:.0%}' for x in b / b.sum())}; {f1(b.sum() / len(nb))} per order |")
+                 f"{' / '.join(f'{x:.0%}' for x in b / b.sum())}; {f1(b.sum() / nn)} per order |")
     L.append("")
     # pre-registered hypotheses that read the replay, and any verdict that changed
     oh = pd.DataFrame(B["hypotheses"]).set_index("id")
@@ -749,9 +800,9 @@ def sizes_section(RT: pd.DataFrame | None, tdf: pd.DataFrame | None, summary: di
         L += [f"| {r.id} | {f1(oh.loc[r.id, 'mean_diff'], 2)} | {oh.loc[r.id, 'verdict']} | {f1(r.mean_diff, 2)} | "
               f"{r.verdict} |" for r in rows]
         L.append("")
-    if "H5b" in summary:
+    if h5b:
         L += ["**H5b** (Kendall tau between the simulator's and the replay's ranking of classical strategies): "
-              + ", ".join(f"{g} {B['H5b'][g]:.2f} before, {summary['H5b'][g]:.2f} after" for g in PRESETS) + ".", ""]
+              + ", ".join(f"{g} {B['H5b'][g]:.2f} before, {h5b[g]:.2f} after" for g in PRESETS) + ".", ""]
     # exploratory replays
     rows = []
     for key, lab, s in (("exploratory_iceberg", "Iceberg - full display", "passive_iceberg"),
@@ -777,8 +828,192 @@ def sizes_section(RT: pd.DataFrame | None, tdf: pd.DataFrame | None, summary: di
               "times too large (the consolidated feeds switched from round lots to shares that day). The TAQ replay "
               "was re-run with corrected sizes: for orders up to 10% of daily volume the passive peg costs "
               + ", ".join(f"{f1(b)} bps in {g} (was {f1(a)})" for g, (a, b) in pas.items())
-              + ". The simulator results are unchanged. See "
-              "[Correction](#correction-2026-12-05-nbbo-size-units).", ""]
+              + (". This correction left the simulator results unchanged; the recalibration above then refitted the "
+                 "simulator to the corrected depth. See " if recal else ". The simulator results are unchanged. See ")
+              + "[Correction](#correction-2026-12-05-nbbo-size-units).", ""]
+    return notice, L
+
+
+MOMENTS = {"spread_ticks": "time-weighted spread (ticks)", "depth": "touch depth (shares)",
+           "trade_rate": "lit trades per second", "sd_5m_ticks": "5-minute mid sd (ticks)",
+           "resp_60s_ticks": "60-s response per trade (ticks)", "sign_ac1": "trade-sign autocorrelation, lag 1",
+           "sd_1m_ticks": "1-minute mid sd (ticks)", "p_spread1": "share of time at a one-tick spread",
+           "quote_rate_min": "NBBO updates per minute", "resp_1s_ticks": "1-s response per trade (ticks)",
+           "resp_300s_ticks": "300-s response per trade (ticks)", "mean_trade_size": "mean trade size (shares)",
+           "sign_ac5": "trade-sign autocorrelation, lag 5"}  # as in CALIBRATION.md (scripts/make_reports.py)
+EMPTY_LABELS = {"qlearn": "Q-learning training seeds", "dqn": "DQN training seeds", "dp": "DP seeds",
+                "validation": "validation seeds"}
+
+
+def _num(x) -> str:
+    x = float(x)
+    return f1(x, 0) if abs(x) >= 100 else (f1(x, 2) if abs(x) >= 1 else f"{x:.3f}")
+
+
+def _param(s: str) -> str:
+    v = json.loads(s)
+    if isinstance(v, list):
+        return "[" + ", ".join(f"{x:.3g}" if isinstance(x, float) else str(x) for x in v) + "]"
+    return f"{v:.4g}" if isinstance(v, float) else str(v)
+
+
+def recal_section(summary: dict) -> tuple[list[str], list[str]]:
+    """oel-2 -> oel-3 (amendment of 2026-12-08): presets refitted to the size-corrected depth targets, policies
+    retrained, everything on the simulator run again. Reads results/erratum/recal_* (scripts/erratum_recalibration.py
+    after). Returns (notice for the top, full section)."""
+    ER = RES / "erratum"
+    if not (ER / "recal_summary.json").exists():
+        return [], []
+    S = json.loads((ER / "recal_summary.json").read_text(encoding="utf-8"))
+    fit = pd.read_csv(ER / "recal_fit.csv")
+    par = pd.read_csv(ER / "recal_presets.csv")
+    pol = pd.read_csv(ER / "recal_policies.csv")
+    hyp = pd.read_csv(ER / "recal_hypotheses.csv")
+    st = pd.read_csv(ER / "recal_strategies.csv")
+    dtg = S["depth_target"]
+    L = ["## Correction (2026-12-08): simulator recalibrated (model oel-3)", "",
+         "The NBBO size correction (next section) lowered the training-period touch depth that the simulator's "
+         "presets had been fitted to: the group targets were "
+         + ", ".join(f"{dtg[g]['before'] / dtg[g]['after'] - 1:.0%} too high ({g}: {f1(dtg[g]['before'], 0)} instead "
+                     f"of {f1(dtg[g]['after'], 0)} shares)" for g in PRESETS)
+         + ". As fixed in an amendment to the pre-registration (2026-12-08, committed before any of this was run), "
+         "the presets were refitted to the corrected statistics by the unchanged procedure (model oel-3), the adaptive "
+         "thresholds were re-tuned and the learned policies retrained on training seeds, and V1, E1-E4, X1, E5's "
+         "simulator rows and the test-day replay were run again on the same seeds and days. Everything else in this "
+         "report (the replay's own tuning, its sensitivity runs, the exploratory replays, E5's test-day events) does "
+         "not use the simulator and was not re-run. The oel-2 results are superseded; they stay in the git history, "
+         "with their summaries in `results/erratum/recal_before/` (comparison: `scripts/erratum_recalibration.py`, "
+         "`results/erratum/recal_*`).", "",
+         "**The refit** (each moment: the training-period target and the simulator on fresh seeds; *targeted* "
+         "moments are fitted, the others are checks, as in [CALIBRATION.md](CALIBRATION.md)):", "",
+         "| Preset | Moment | Role | Target, oel-2 | Simulated, oel-2 | Target, oel-3 | Simulated, oel-3 |",
+         "|---|---|---|---:|---:|---:|---:|"]
+    from optexec.calibrate.presets import TARGETED
+    L += [f"| {r.preset} | {MOMENTS.get(r.moment, r.moment)} | {'targeted' if r.moment in TARGETED else 'check'} | "
+          f"{_num(r.target_before)} | {_num(r.sim_before)} | {_num(r.target_after)} | {_num(r.sim_after)} |"
+          for r in fit.itertuples()]
+    chg = par[par.before != par.after]
+    L += ["", "Parameters that changed:", "", "| Preset | Parameter | oel-2 | oel-3 |", "|---|---|---|---|"]
+    L += [f"| {r.preset} | `{r.parameter}` | {_param(r.before)} | {_param(r.after)} |" for r in chg.itertuples()]
+    L += ["", "**Policies retrained** (mean shortfall on the 200 validation seeds, bps; the DQN's checkpoint and the "
+          "adaptive thresholds are chosen on them):", "",
+          "| Preset | Policy | oel-2 | oel-3 | Choice, oel-2 -> oel-3 |", "|---|---|---:|---:|---|"]
+    for r in pol.itertuples():
+        ch = ""
+        if r.policy == "rl_dqn":
+            ch = f"checkpoint {int(r.selected_checkpoint_before):,} -> {int(r.selected_checkpoint_after):,} episodes"
+        elif r.policy == "adaptive":
+            a, b = json.loads(r.selected_config_before), json.loads(r.selected_config_after)
+            ch = "same thresholds" if a == b else f"{_thresholds(a)} -> {_thresholds(b)}"
+        L.append(f"| {r.preset} | {NAMES.get(r.policy, r.policy)} | {f1(r.validation_mean_is_bps_before)} | "
+                 f"{f1(r.validation_mean_is_bps_after)} | {ch} |")
+    L.append("")
+    eb_file = ER / "recal_empty_book.csv"
+    empty = None
+    if eb_file.exists():
+        eb = pd.read_csv(eb_file)
+        hit = [g for g in PRESETS if eb[eb.preset == g].n_empty.sum() > 0]
+        none = [g for g in PRESETS if g not in hit]
+        empty = {g: {r.seeds: int(r.n_empty) for r in eb[eb.preset == g].itertuples()} for g in PRESETS}
+        if hit:
+            parts = []
+            for g in hit:
+                e = eb[eb.preset == g].set_index("seeds")
+                parts.append(f"{g}: " + ", ".join(f"{int(e.loc[k, 'n_empty']):,} of the {int(e.loc[k, 'n_seeds']):,} "
+                                                  f"{EMPTY_LABELS[k]}" for k in EMPTY_LABELS))
+            L += ["In a few training episodes the refitted market's book was empty on both sides when the order arrived "
+                  "(" + "; ".join(parts) + (f"; none in {_and(none)}" if none else "") + "): no arrival price, so no "
+                  "shortfall. Training and validation skip such episodes (`ExecEnv.valid`), as the experiments' "
+                  "analyses drop such runs; a first training run that passed them to the learners as undefined rewards "
+                  "was discarded before anything was evaluated (dated note in the amendment).", ""]
+    changed = hyp[hyp.verdict_changed.astype(bool)]
+    L += [f"**Pre-registered hypotheses, oel-2 and oel-3** (the {len(hyp)} Holm-tested ones; verdicts that changed in "
+          "bold; H2b, H5a and H5b follow below):", "",
+          "| ID | oel-2 mean diff | oel-2 verdict | oel-3 mean diff | oel-3 verdict |", "|---|---:|---|---:|---|"]
+    for r in hyp.itertuples():
+        b = "**" if bool(r.verdict_changed) else ""
+        L.append(f"| {r.id} | {f1(r.mean_diff_before, 2)} | {b}{r.verdict_before}{b} | {f1(r.mean_diff_after, 2)} | "
+                 f"{b}{r.verdict_after}{b} |")
+    e1 = st[st.experiment == "E1"]
+    pb = e1.pivot(index="strategy", columns="scope", values="mean_is_bps_before")
+    pa = e1.pivot(index="strategy", columns="scope", values="mean_is_bps_after")
+    L += ["", "**E1 means, oel-2 and oel-3** (bps, 400 evaluation seeds per preset):", "",
+          "| Strategy | " + " | ".join(f"{g} oel-2 | {g} oel-3" for g in PRESETS) + " |", "|---|" + "---:|" * 6]
+    for s in pa.mean(axis=1).sort_values().index:
+        L.append(f"| {NAMES.get(s, s)} | " + " | ".join(f"{f1(pb.loc[s, g])} | {f1(pa.loc[s, g])}" for g in PRESETS)
+                 + " |")
+    sim = st[st.experiment.isin(["V1", "E1", "E2", "E3", "E4", "X1"])].dropna(subset=["diff_bps"])
+    big = sim.loc[sim.diff_bps.abs().idxmax()]
+    L += ["", f"Across all {len(sim)} simulator means (V1, E1-E4 and X1, by strategy and preset, E2 and E3 pooled over "
+          f"their conditions) the median absolute change is {f1(sim.diff_bps.abs().median())} bps and the largest "
+          f"{f1(big.diff_bps)} bps ({big.experiment}, {big.scope}, {NAMES.get(big.strategy, big.strategy)}).", ""]
+    rl = st[(st.experiment == "replay_test") & st.strategy.isin(LEARNED)].copy()
+    rl["group"] = rl.scope.str.split("/").str[0]
+    rb, ra = (rl.set_index(["group", "strategy"])[c] for c in ("mean_is_bps_before", "mean_is_bps_after"))
+    L += ["**TAQ replay of the learned policies** (central model, all orders, bps). Every other strategy's replay mean "
+          f"is unchanged (largest difference {S['replay_other_max_abs_change_bps']:.4f} bps), as required:", "",
+          "| Group | " + " | ".join(f"{NAMES[s]} oel-2 | oel-3" for s in LEARNED) + " |", "|---|" + "---:|" * 6]
+    L += [f"| {g} | " + " | ".join(f"{f1(rb.get((g, s)))} | {f1(ra.get((g, s)))}" for s in LEARNED) + " |"
+          for g in PRESETS]
+    L.append("")
+    dec = {k: pd.DataFrame(S["E5_decision"][k] or []) for k in ("before", "after")}
+    if all(len(d) for d in dec.values()):
+        db, da = (d[d.fills == "central"].set_index("group") for d in (dec["before"], dec["after"]))
+        L += ["**E5's iceberg decision** (central fill rules): x\\* = the share of large displays that would have to "
+              "meet a penny-jumper for hiding to pay, "
+              + ", ".join(f"{g} {_pp(db.loc[g, 'x_star'])}% -> {_pp(da.loc[g, 'x_star'])}%" for g in PRESETS)
+              + "; favoured: " + ", ".join(f"{g} {da.loc[g, 'favoured']}"
+                                           + ("" if da.loc[g, "favoured"] == db.loc[g, "favoured"] else
+                                              f" (was {db.loc[g, 'favoured']})") for g in PRESETS) + ".", ""]
+    h = S.get("H5b") or {}
+    if h.get("before") and h.get("after"):
+        L += ["**H5b** (Kendall tau between the simulator's and the replay's ranking of classical strategies): "
+              + ", ".join(f"{g} {h['before'][g]:.2f} -> {h['after'][g]:.2f}" for g in PRESETS) + ".", ""]
+    # H2b and H5a are pre-registered but outside the Holm families above: report their verdicts here as well
+    other_changed = []
+    h2 = S.get("H2b") or {}
+    if h2.get("before") and h2.get("after"):
+        parts = []
+        for g in PRESETS:
+            b, a = h2["before"][g], h2["after"][g]
+            cb, ca = bool(b["delta_hi"] < 1), bool(a["delta_hi"] < 1)  # concave: the 95% interval lies below 1
+            if cb == ca:
+                note = "concave both times" if ca else "not concave either time"
+            else:
+                note = "**now concave**" if ca else "**no longer concave**"
+                other_changed.append({"id": f"H2b-{g}", "verdict_before": "concave" if cb else "not concave",
+                                      "verdict_after": "concave" if ca else "not concave"})
+            parts.append(f"{g} {b['delta']:.2f} -> {a['delta']:.2f} ({note})")
+        L += ["**H2b** (exponent of the power law fitted to the aggressive TWAP's exact impact against order size; "
+              "concave if its 95% interval lies below 1): " + ", ".join(parts) + ".", ""]
+    h5 = S.get("H5a") or {}
+    if h5.get("before") and h5.get("after"):
+        stable = all(h5[k][g] > 0.5 for k in ("before", "after") for g in PRESETS)
+        L += ["**H5a** (mean Kendall tau between each E3 condition's ranking and the base ranking; stable above 0.5): "
+              + ", ".join(f"{g} {h5['before'][g]:.2f} -> {h5['after'][g]:.2f}" for g in PRESETS)
+              + ("; stable in every preset both times." if stable else "."), ""]
+    summary["correction_recal"] = {"depth_target": dtg, "verdicts_changed": changed[["id", "verdict_before",
+                                                                                      "verdict_after"]].to_dict("records"),
+                                   "other_verdicts_changed": other_changed,
+                                   "empty_book_seeds": empty, "sim_median_abs_change_bps": float(sim.diff_bps.abs().median()),
+                                   "sim_max_abs_change_bps": float(sim.diff_bps.abs().max())}
+    pas = {g: (pb.loc["passive", g], pa.loc["passive", g]) for g in PRESETS}
+    summary["correction_recal"]["E1_passive"] = {g: {"oel2": float(a), "oel3": float(b)} for g, (a, b) in pas.items()}
+    summary["correction_recal"]["n_hypotheses"] = int(len(hyp))
+    vc = ("no Holm-tested verdict changed" if not len(changed) else
+          f"{len(changed)} of {len(hyp)} Holm-tested verdicts changed ("
+          + ", ".join(f"{r.id}: {r.verdict_before} -> {r.verdict_after}" for r in changed.itertuples()) + ")")
+    if other_changed:
+        vc += (", and so did H2b's concavity reading in "
+               + _and([f"{c['id'][4:]} ({c['verdict_before']} -> {c['verdict_after']})" for c in other_changed]))
+    err = [dtg[g]["before"] / dtg[g]["after"] - 1 for g in PRESETS]
+    notice = ["> **Correction (2026-12-08): simulator recalibrated (model oel-3).** After the NBBO size correction the "
+              f"simulator's touch-depth targets were {min(err):.0%}-{max(err):.0%} too high, so, as pre-registered, the "
+              "presets were refitted, the "
+              "learned policies retrained and every simulator experiment and the replay of the learned policies run "
+              f"again on the same seeds and days: {vc}. In E1 the passive peg now costs "
+              + ", ".join(f"{f1(b)} bps in {g} (oel-2: {f1(a)})" for g, (a, b) in pas.items())
+              + ". See [Correction](#correction-2026-12-08-simulator-recalibrated-model-oel-3).", ""]
     return notice, L
 
 
@@ -1110,10 +1345,12 @@ def main() -> None:
     out += e5_section(summary)
     if X1 is not None or XR is not None or XI is not None:
         out += x_section(E1, X1, XR, RT, summary, E4=E4, XI=XI)
-    notice_s, corr_s = sizes_section(RT, tdf_main, summary)
-    notice, corr = correction_section(E1, RT, tdf_main, summary)
-    out[notice_at:notice_at] = notice_s + notice
-    out += corr_s + corr
+    snap = oel2_snapshot()
+    notice_r, corr_r = recal_section(summary)
+    notice_s, corr_s = sizes_section(RT, tdf_main, summary, snap)
+    notice, corr = correction_section(E1, RT, tdf_main, summary, snap)
+    out[notice_at:notice_at] = notice_r + notice_s + notice
+    out += corr_r + corr_s + corr
     off = []
     for pr in PRESETS:
         f = RES / "tuning" / f"adaptive_{pr}.json"
@@ -1127,8 +1364,18 @@ def main() -> None:
                     "sensitivity and both exploratory replays) was run a second time on the same days after the NBBO "
                     "size units were corrected (*Correction (2026-12-05)*); the first results are superseded and kept "
                     "in the git history (commit 9c3a01a).",
-                    "- **Simulator not recalibrated after the size correction:** its depth targets were too high by "
-                    + ", ".join(f"{e[g]:.0%} ({g})" for g in PRESETS) + "; V1 and E1-E4 were not re-run.",
+                    *(["- **Simulator recalibrated after the size correction** (amendment of 2026-12-08): its depth "
+                       "targets had been too high by " + ", ".join(f"{e[g]:.0%} ({g})" for g in PRESETS) + "; the "
+                       "presets were refitted (model oel-3), the policies retrained, and V1, E1-E4, X1, E5's simulator "
+                       "rows and the replay run again on the same seeds and days. The oel-2 results are superseded "
+                       "(summaries in `results/erratum/recal_before/`).",
+                       "- **Episodes without an arrival price** (simulated book empty on both sides at the start; "
+                       "medium preset only) are skipped when the learned policies are trained and validated (dated note "
+                       "of 2026-12-11 in the amendment); a first oel-3 training run that included them was discarded "
+                       "before anything was evaluated."]
+                      if MODEL_VERSION not in ("oel-1", "oel-2") else
+                      ["- **Simulator not recalibrated after the size correction:** its depth targets were too high by "
+                       + ", ".join(f"{e[g]:.0%} ({g})" for g in PRESETS) + "; V1 and E1-E4 were not re-run."]),
                     "- **E5's first run on the test days** stopped with an error before any comparison was computed "
                     "(every event fell in the large class because of the size error); after the correction and an "
                     "amendment to the E5 pre-registration, the test days were extracted again from scratch."]

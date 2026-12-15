@@ -1,0 +1,50 @@
+id,mean_diff_before,ci_lo_before,ci_hi_before,p_holm_before,verdict_before,mean_diff_after,ci_lo_after,ci_hi_after,p_holm_after,verdict_after,verdict_changed,family
+H1a,-55.651,-58.725,-52.543,0.0019,supported,-52.575,-55.653,-49.4671,0.0019,supported,False,H1-H5
+H1b,15.2114,11.1322,19.268,0.0019,supported,12.5113,8.49501,16.5235,0.0019,supported,False,H1-H5
+H1c,22.2935,18.3095,26.3387,0.0019,supported,25.0261,20.5205,29.7234,0.0019,supported,False,H1-H5
+H2a,81.4649,76.7695,86.2078,0.0019,supported,70.0652,65.9864,74.2123,0.0019,supported,False,H1-H5
+H3b-replay-medium,-2.27772,-2.55388,-1.98773,0.003,supported,-2.27772,-2.55388,-1.98773,0.003,supported,False,H1-H5
+H3b-replay-tick,-1.28797,-1.49871,-1.10031,0.003,supported,-1.28797,-1.49871,-1.10031,0.003,supported,False,H1-H5
+H3b-replay-wide,-0.808368,-1.02082,-0.611917,0.003,supported,-0.808368,-1.02082,-0.611917,0.003,supported,False,H1-H5
+H3b-sim-medium,0,0,0,1,not significant,0,0,0,1,not significant,False,H1-H5
+H3b-sim-tick,0,0,0,1,not significant,0,0,0,1,not significant,False,H1-H5
+H3b-sim-wide,0,0,0,1,not significant,0,0,0,1,not significant,False,H1-H5
+H4a-medium,5.81448,1.62242,9.91528,0.04,contradicted,4.96336,1.18732,8.6426,0.0712,not significant,True,H1-H5
+H4a-tick,-1.83863,-3.38825,-0.29799,0.1379,not significant,0.84301,-0.81514,2.56903,1,not significant,False,H1-H5
+H4a-wide,-1.86061,-4.71893,0.983567,1,not significant,-1.08347,-3.70627,1.45375,1,not significant,False,H1-H5
+H4b-medium,-12.9154,-16.2116,-9.76347,0.0019,supported,-13.4269,-17.0048,-9.97298,0.0019,supported,False,H1-H5
+H4b-tick,-4.87368,-6.26194,-3.47463,0.0019,supported,-5.92645,-7.3643,-4.4963,0.0019,supported,False,H1-H5
+H4b-wide,-9.15907,-11.9086,-6.43065,0.0019,supported,-3.78428,-6.07277,-1.53663,0.0117,supported,False,H1-H5
+H4c-medium,-0.789902,-2.72656,1.18679,1,not significant,-0.0119335,-2.25409,2.10014,1,not significant,False,H1-H5
+H4c-tick,-2.11039,-3.50476,-0.681415,0.0369,supported,-3.52104,-4.96476,-2.04491,0.0019,supported,False,H1-H5
+H4c-wide,1.36071,-3.28518,6.0178,1,not significant,1.68859,-2.70331,5.94695,1,not significant,False,H1-H5
+H7a-fr-medium,48.6495,39.5452,57.2425,0.003,supported,59.9829,54.2584,65.9321,0.003,supported,False,H7 (E4)
+H7a-fr-tick,66.3782,62.134,70.8698,0.003,supported,63.7561,59.9628,67.5381,0.003,supported,False,H7 (E4)
+H7a-fr-wide,39.7621,35.7323,43.8245,0.003,supported,39.1574,34.3488,44.8392,0.003,supported,False,H7 (E4)
+H7a-pj-medium,26.5988,23.4891,29.8697,0.003,supported,36.1534,31.7605,40.8056,0.003,supported,False,H7 (E4)
+H7a-pj-tick,2.72108,1.60335,4.05932,0.003,supported,1.9518,1.12232,2.91789,0.003,supported,False,H7 (E4)
+H7a-pj-wide,57.0914,54.2122,59.8842,0.003,supported,61.4528,57.9663,65.0561,0.003,supported,False,H7 (E4)
+H7b-fr-medium,2.05717,-7.26664,11.3872,1,not significant,4.98029,-2.98451,12.8733,0.6423,not significant,False,H7 (E4)
+H7b-fr-tick,54.2418,49.1394,59.4487,0.003,supported,49.3532,44.3744,54.2383,0.003,supported,False,H7 (E4)
+H7b-fr-wide,45.7155,41.8508,49.5331,0.003,supported,45.8155,41.117,51.6029,0.003,supported,False,H7 (E4)
+H7b-pj-medium,15.9619,12.8105,19.2446,0.003,supported,20.4695,16.3303,24.8106,0.003,supported,False,H7 (E4)
+H7b-pj-tick,2.86429,1.64919,4.23412,0.003,supported,2.59487,1.55311,3.73855,0.003,supported,False,H7 (E4)
+H7b-pj-wide,56.5524,53.6424,59.3593,0.003,supported,60.8382,57.2829,64.4735,0.003,supported,False,H7 (E4)
+H7c-fr-medium,3.71512,-6.51326,13.7378,1,not significant,2.58081,-6.29028,11.7147,1,not significant,False,H7 (E4)
+H7c-fr-tick,51.9709,45.4585,58.5533,0.003,supported,48.2924,40.9454,55.5604,0.003,supported,False,H7 (E4)
+H7c-fr-wide,35.4961,29.3833,41.5111,0.003,supported,41.1268,34.6443,48.574,0.003,supported,False,H7 (E4)
+H7c-pj-medium,17.6199,13.1359,22.2625,0.003,supported,18.07,12.6484,23.3961,0.003,supported,False,H7 (E4)
+H7c-pj-tick,0.593414,-4.28166,5.54565,1,not significant,1.53406,-3.37198,6.45234,1,not significant,False,H7 (E4)
+H7c-pj-wide,46.3331,40.8464,51.9429,0.003,supported,56.1495,50.5565,61.9552,0.003,supported,False,H7 (E4)
+H7d-fr-medium,-88.3953,-97.1882,-79.4911,0.003,supported,-92.4498,-98.7705,-85.9968,0.003,supported,False,H7 (E4)
+H7d-fr-tick,-63.2801,-68.0172,-58.7942,0.003,supported,-61.2612,-65.1055,-57.3427,0.003,supported,False,H7 (E4)
+H7d-fr-wide,-76.026,-80.7178,-71.5705,0.003,supported,-77.8432,-85.5157,-71.8648,0.003,supported,False,H7 (E4)
+H7d-pj-medium,-37.9504,-43.1354,-32.9912,0.003,supported,-45.4381,-51.9494,-39.2411,0.003,supported,False,H7 (E4)
+H7d-pj-tick,-5.98342,-7.87247,-4.22686,0.003,supported,-5.23586,-6.89712,-3.66409,0.003,supported,False,H7 (E4)
+H7d-pj-wide,-75.6356,-80.262,-71.0421,0.003,supported,-79.6606,-84.7443,-74.7291,0.003,supported,False,H7 (E4)
+H7e-fr-medium,-25.972,-44.4247,-8.54718,0.02,contradicted,-24.1319,-41.3115,-8.05682,0.019,contradicted,False,H7 (E4)
+H7e-fr-tick,-104.011,-138.186,-70.972,0.003,contradicted,-105.224,-139.466,-71.4222,0.003,contradicted,False,H7 (E4)
+H7e-fr-wide,-311.562,-352.616,-270.078,0.003,contradicted,-393.221,-437.763,-350.526,0.003,contradicted,False,H7 (E4)
+H7e-pj-medium,0.79665,0.296408,1.22331,0.0135,supported,0.48125,0.158835,0.788,0.0186,supported,False,H7 (E4)
+H7e-pj-tick,-2.1906,-3.40296,-1.09177,0.003,contradicted,-1.87265,-3.31651,-0.64889,0.0292,contradicted,False,H7 (E4)
+H7e-pj-wide,2.75245,1.43253,4.05881,0.003,supported,4.76125,3.04229,6.43045,0.003,supported,False,H7 (E4)

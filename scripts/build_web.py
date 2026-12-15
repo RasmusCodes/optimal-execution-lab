@@ -149,7 +149,7 @@ def data() -> None:
         s = json.loads(summ.read_text(encoding="utf-8"))
         rep["headline"] = {k: s[k] for k in ("replay_up_to_10pct_adv", "sim_base", "validation_choice", "H2b_power_law",
                                              "H5b", "exploratory_two_way_peg", "exploratory_iceberg", "correction_oel2",
-                                             "correction_sizes", "E4_reading", "E5") if k in s}
+                                             "correction_sizes", "correction_recal", "E4_reading", "E5") if k in s}
         write("hypotheses.json", {"rows": s.get("hypotheses", []), "e4": s.get("hypotheses_e4", []),
                                   "e5": s.get("E5", {}).get("tests", []),
                                   "kind": "pre-registered tests (docs/PREREGISTRATION.md; E4 and E5 from its addenda)"})

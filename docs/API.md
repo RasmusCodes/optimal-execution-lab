@@ -27,15 +27,15 @@ print(summarize(res, base))                            # shortfall, decompositio
 | `optexec.execution.metrics` | `summarize` (one parent order), `impact_path`, `risk_adjusted`, `certainty_equivalent` |
 | `optexec.theory.*` | closed forms and numerical checks: `almgren_chriss`, `propagator` (incl. Obizhaeva-Wang), `cartea_jaimungal`, `glft`, `bertsimas_lo`, `microstructure` (Roll, Glosten-Milgrom, Kyle, power-law fits) |
 | `optexec.mdp` | `FiniteMDP`, `value_iteration`, `policy_iteration`, `lp_solve`, `backward_induction` |
-| `optexec.rl` | `env.ExecEnv`, `env.PolicyStrategy`, `tabular.{train_online, batch_q, model_dp, TabularQ}`, `dqn.{MLP, Adam, DQN, train_dqn, grad_check}` |
+| `optexec.rl` | `env.ExecEnv` (`valid` is False when the book is empty at the start: no arrival price, episode skipped), `env.PolicyStrategy`, `tabular.{train_online, batch_q, model_dp, TabularQ}`, `dqn.{MLP, Adam, DQN, train_dqn, grad_check}` |
 | `optexec.webapi` | JSON-in/JSON-out functions used by the browser terminal (run unchanged in Pyodide) |
 
 Writing a strategy: subclass `Strategy` and implement `start(ctx)`, `on_wake(ctx, tag)`, optionally `on_fill` and
 `on_update`. Use only `ctx.view()`, `ctx.post`, `ctx.take`, `ctx.cancel`, `ctx.wake_in`, `ctx.queue_estimate`,
 `ctx.filled`, `ctx.remaining`, `ctx.available()`; the same class then runs in the simulator and in the replay.
 In the simulator the public book contains your own resting orders; in the replay it never does. Price decisions
-should read `ctx.view(levels, exclude_own=True)`, the book of everybody else, which is the same in both venues (model
-version oel-2; reading your own orders made the passive peg chase itself, see the correction in
+should read `ctx.view(levels, exclude_own=True)`, the book of everybody else, which is the same in both venues (since
+model version oel-2; reading your own orders made the passive peg chase itself, see the correction in
 [reports/RESULTS.md](../reports/RESULTS.md)).
 
 ## Command line
