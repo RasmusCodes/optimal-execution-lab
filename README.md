@@ -183,6 +183,8 @@ python scripts/erratum_sizes.py                                            # the
 python scripts/erratum_sizes.py prebreak                                   # its check on days the error never touched
 python scripts/erratum_recalibration.py empty-book                         # seeds without an arrival price (RL training)
 python scripts/results_report.py                                           # replay summaries that E5's decision rule reads
+python scripts/step_ahead.py taq --split train && python scripts/step_ahead.py sim --seeds train   # E5 exploration sample
+python scripts/step_ahead.py report --split train                          # its descriptive results (training days)
 python scripts/step_ahead.py taq --split test && python scripts/step_ahead.py sim --seeds eval   # E5 events
 python scripts/step_ahead.py report --split test                           # E5 tests, positive control, decision
 python scripts/results_report.py && python scripts/make_reports.py calibration

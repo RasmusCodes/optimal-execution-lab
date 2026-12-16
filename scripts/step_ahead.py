@@ -5,6 +5,7 @@ quotes? An event study on the TAQ NBBO of the 30 stocks, with E4's simulated mar
     python scripts/step_ahead.py taq --split test       # the pre-registered sample (run once)
     python scripts/step_ahead.py sim --seeds eval       # E4's markets with a quote log: seeds 1-200 (train: 1e6..)
     python scripts/step_ahead.py report --split test    # tests, robustness, curves -> results/empirical/
+    python scripts/step_ahead.py report --split train   # the same on the exploration sample (sim --seeds train)
 
 Event tables are derived from licensed TAQ and stay in data/derived/; only aggregates are written to results/.
 Definitions are in src/optexec/data/stepahead.py.
