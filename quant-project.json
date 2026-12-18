@@ -18,7 +18,7 @@
   "language": "python",
   "python": ">=3.12",
   "entry_points": {
-    "cli": "python -m optexec {info|run|compare}",
+    "cli": "python -m optexec {info|run|compare|sql}",
     "tests": "python -m pytest -q -m 'not slow'",
     "experiments": "python scripts/run_experiments.py {V1|E1|E2|E3|E4|X1}",
     "replay": "python scripts/run_replay.py {tune|eval|sens|x2way|xiceberg}",
@@ -38,7 +38,8 @@
       "optexec.execution.metrics.summarize",
       "optexec.theory.{almgren_chriss, propagator, cartea_jaimungal, glft, bertsimas_lo, microstructure}",
       "optexec.mdp, optexec.rl.{env, tabular, dqn}",
-      "optexec.webapi (JSON in/out; also runs in Pyodide)"
+      "optexec.webapi (JSON in/out; also runs in Pyodide)",
+      "optexec.sql.{connect, query, tables} (DuckDB views over the results and local TAQ files; optional)"
     ],
     "docs": "docs/API.md"
   },

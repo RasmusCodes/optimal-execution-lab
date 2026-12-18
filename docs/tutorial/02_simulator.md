@@ -80,8 +80,8 @@ fixed-point iteration (method of moments with common random numbers) adjusts one
 Untargeted moments are kept back as checks: 1-minute volatility, share of one-tick spreads, quote-update rate,
 1-second and 300-second responses, mean trade size and the lag-5 sign autocorrelation. The fit, on fresh seeds
 never used in the iteration, is in `reports/CALIBRATION.md`. Known misses: the immediate (1 s) response is too small
-in the tick and medium presets, one-tick spreads are rarer than in TAQ, the wide preset revises its quotes about
-three times too often, and sign memory beyond lag 5 is about half the measured value.
+in the tick and medium presets, one-tick spreads are rarer than in TAQ, the wide preset revises its best quotes
+2.4 times as often as TAQ shows, and the lag-5 sign autocorrelation is 51–61% of the measured value.
 
 ## 2.4 What the model leaves out
 

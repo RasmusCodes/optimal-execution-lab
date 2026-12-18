@@ -153,6 +153,7 @@ python -m pytest -q -m "not slow"                  # about 1 minute; no market d
 python -m optexec run --preset wide --strategy is --seed 1
 python -m optexec compare --preset tick --strategies twap,passive,immediate,rl_dqn --seeds 1-20
 python -m optexec compare --preset wide --strategies passive,passive_iceberg,twap --seeds 1-20 --cond '{"pj": 1}'
+python -m optexec sql "SELECT experiment, count(*) AS orders FROM sim_rows GROUP BY ALL"   # DuckDB views (pip install duckdb)
 ```
 
 `--cond '{"pj": 1}'` adds the E4 penny-jumpers, `'{"pred": 1}'` the front-runners (in Windows PowerShell 5.1 write
@@ -205,12 +206,13 @@ times are in each run's `manifest.json`.
 
 ```
 src/optexec/        package (lob, sim, execution, theory, mdp, rl, data, calibrate, experiments, webapi, integrations)
-tests/              80 tests: differential order book, known-answer theory checks, MDP/RL, simulator and engine
-                    invariants, own-order handling, predators, TAQ size units, the E5 step-ahead detector
+tests/              91 tests: differential order book, known-answer theory checks, MDP/RL, simulator and engine
+                    invariants, own-order handling, predators, TAQ size units, the E5 step-ahead detector, the
+                    statistics (against SciPy) and the DuckDB views
 scripts/            data pull, calibration, training, experiments, reports, exports, web build
 docs/tutorial/      nine chapters of derivations; docs/figures/ their figures
 docs/               PREREGISTRATION.md, DATA.md, API.md
-results/            calibration, empirical aggregates, learned policies, experiment rows (CSV/Parquet), summaries, qros manifests
+results/            calibration, empirical aggregates, learned policies, experiment rows (gzipped CSV), summaries, qros manifests
 reports/            RESULTS.md, CALIBRATION.md, figures
 web/                the browser terminal (vanilla JS modules, Plotly, Pyodide)
 schemas/            JSON schema of a result row

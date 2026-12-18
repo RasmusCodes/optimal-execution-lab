@@ -3,6 +3,7 @@
     info                                   version, presets, strategies
     run --preset wide --strategy is --seed 1 [--qty N] [--horizon S] [--json out.json]
     compare --preset tick --strategies twap,passive,immediate --seeds 1-20 [--csv out.csv]
+    sql "SELECT ..." [--format table|csv|json] | sql --list   (DuckDB views over the results; pip install duckdb)
 
 --cond takes market conditions as JSON: multipliers {"vol": 2, "liq": 0.5, "inf": 3, "act": 1.5}, latency in seconds
 {"latency": 0.05}, {"no_season": true}, and the E4 strategic counterparties: {"pj": 1} (penny-jumpers) or
@@ -52,6 +53,11 @@ def main(argv=None) -> int:
     c.add_argument("--horizon", type=float, default=1800.0)
     c.add_argument("--cond", default="{}")
     c.add_argument("--csv", default=None)
+    q = sub.add_parser("sql", help="SQL over the results and local TAQ files (DuckDB views, see optexec.sql)")
+    q.add_argument("query", nargs="?", help="one SQL statement; --list shows the views")
+    q.add_argument("--list", action="store_true", help="list the views and what they hold")
+    q.add_argument("--format", default="table", choices=["table", "csv", "json"])
+    q.add_argument("--root", default=None, help="project folder (default: this checkout, or $OPTEXEC_ROOT)")
     a = ap.parse_args(argv)
     if a.cmd == "info":
         p = json.loads(webapi.presets())
@@ -77,6 +83,24 @@ def main(argv=None) -> int:
         if a.json:
             with open(a.json, "w", encoding="utf-8") as fh:
                 json.dump(res, fh)
+        return 0
+    if a.cmd == "sql":
+        from pathlib import Path
+
+        from . import sql
+
+        root = Path(a.root) if a.root else None
+        if a.list or not a.query:
+            for name, (_, what) in sql.tables(root).items():
+                print(f"{name:22s} {what}")
+            return 0
+        df = sql.query(a.query, root)
+        if a.format == "csv":
+            sys.stdout.write(df.to_csv(index=False, lineterminator="\n"))
+        elif a.format == "json":
+            sys.stdout.write(df.to_json(orient="records", date_format="iso") + "\n")
+        else:
+            print(df.to_string(index=False, max_rows=200))
         return 0
     if a.cmd == "compare":
         res = json.loads(webapi.compare(a.preset, a.cond, json.dumps(a.strategies.split(",")),

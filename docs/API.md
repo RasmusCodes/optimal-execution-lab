@@ -52,13 +52,43 @@ python -m optexec compare --preset wide --strategies passive,passive_iceberg,twa
 intensity m). With predators on, `run` prints their profit and `compare` adds their mean profit per strategy. (In
 Windows PowerShell 5.1, pass the JSON as `'{\"pred\": 1}'`.)
 
+## SQL over the results (DuckDB)
+
+`optexec.sql` puts DuckDB views over the files that already exist; nothing is copied and no database file is
+written. It needs DuckDB (`pip install "optexec[sql]"`, or `pip install duckdb`).
+
+```bash
+python -m optexec sql --list
+python -m optexec sql "SELECT experiment, preset, strategy_key, count(*) AS n, avg(is_bps) AS mean_bps FROM sim_rows WHERE experiment = 'E1' GROUP BY ALL ORDER BY ALL"
+python -m optexec sql "SELECT \"group\", strategy_key, median(is_bps) AS med FROM replay_rows WHERE run = 'test' AND variant = 'central' GROUP BY ALL ORDER BY ALL" --format csv
+```
+
+| View | Source |
+|---|---|
+| `sim_rows` | `results/sim/<experiment>/rows.csv.gz`, with an `experiment` column (V1, E1-E4, X1) |
+| `replay_rows` | `results/replay/<run>/rows.csv.gz`, with a `run` column (test, test_sensitivity, x_passive_2way, x_passive_iceberg) |
+| `strategies`, `hypotheses`, `hypotheses_e4` | `results/summary/*.csv` |
+| `stock_summary`, `imbalance_bins`, `imbalance_oos` | `results/empirical/*.csv` |
+| `step_ahead_tests`, `step_ahead_curves`, `step_ahead_robustness`, `step_ahead_sim` | `results/empirical/<name>_{train,test}.csv`, with a `split` column |
+| `taq_quotes`, `taq_trades` | local only: `data/taq/days/*_{nbbo,trades}.parquet` with a `date` column; NBBO sizes divided by 100 from 2025-11-03 as `load_day` does, otherwise raw (not cleaned) |
+| `taq_universe`, `stock_day_stats`, `replay_rows_full` | local only: `data/taq/eligible.parquet`, `data/derived/stock_day_stats.parquet`, `data/derived/replay_replay_*_full.parquet` |
+
+From Python, `optexec.sql.connect()` returns a DuckDB connection with these views and `optexec.sql.query(sql)` a
+pandas DataFrame. The `data/` views exist only where TAQ has been pulled (licensed data, never committed); DuckDB
+reads just the columns and row groups a query touches, so the 82 million quotes can be aggregated in seconds:
+
+```sql
+SELECT sym, date, median(asksz) AS ask_depth, count(*) AS updates
+FROM taq_quotes WHERE ask > bid AND bid > 0 GROUP BY ALL ORDER BY sym, date;
+```
+
 ## Output files
 
 | File | Format | Content |
 |---|---|---|
-| `results/sim/<exp>/rows.{parquet,csv}` | one row per parent order | metrics of `summarize` + `preset`, `cond`, `strategy_key`, `seed`, `c_*` condition fields ([schema](../schemas/execution_result.schema.json)); in E4 also `pred_pnl` (predator profit in $, marked to the mid at the end), `pred_volume`, `pred_inv_end`, `pred_signal_wakes` |
+| `results/sim/<exp>/rows.csv.gz` | one row per parent order (a run also writes `rows.parquet` and `rows.csv`, kept local) | metrics of `summarize` + `preset`, `cond`, `strategy_key`, `seed`, `c_*` condition fields ([schema](../schemas/execution_result.schema.json)); in E4 also `pred_pnl` (predator profit in $, marked to the mid at the end), `pred_volume`, `pred_inv_end`, `pred_signal_wakes` |
 | `results/sim/<exp>/manifest.json` | JSON | experiment id, package and model version, git commit, start/finish time, presets, conditions, strategies, seed range, data provenance |
-| `results/replay/<name>/rows.{parquet,csv}` | one row per (stock, day, start, strategy, variant) | relative metrics only (absolute prices from licensed quotes are kept out of the repository) |
+| `results/replay/<name>/rows.csv.gz` | one row per (stock, day, start, strategy, variant) | relative metrics only (absolute prices from licensed quotes are kept out of the repository) |
 | `results/summary/summary.json` | JSON | hypothesis tests (with Holm-adjusted p), validation choices, power-law fits, rank correlations |
 | `results/summary/hypotheses.csv` | CSV | the hypothesis table |
 | `results/summary/hypotheses_e4.csv` | CSV | the E4 family H7a-H7e (30 tests, Holm-corrected together) |
