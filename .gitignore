@@ -19,3 +19,9 @@ dist-py/
 # full experiment rows: Parquet and plain CSV stay local; rows.csv.gz is published
 /results/**/rows.parquet
 /results/**/rows.csv
+
+# npm tarballs unpacked by scripts/build_terminal.py (verified against web/vendor.lock.json), and the optional
+# Node type check (cd web && npm install && npm run typecheck)
+/web/.vendor-cache/
+/web/node_modules/
+/web/package-lock.json

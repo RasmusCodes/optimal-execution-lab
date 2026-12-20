@@ -1,0 +1,19 @@
+{
+  "name": "optimal-execution-lab-terminal",
+  "private": true,
+  "version": "0.3.0",
+  "description": "Browser terminal of optimal-execution-lab (React + TypeScript). The canonical build is scripts/build_terminal.py, which needs no Node; with Node the same sources type-check with `npm run typecheck`.",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1"
+  }
+}

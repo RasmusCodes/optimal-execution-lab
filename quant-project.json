@@ -25,7 +25,8 @@
     "step_ahead": "python scripts/step_ahead.py {taq --split test|sim --seeds eval|report --split test}",
     "erratum": "python scripts/erratum_oel2.py && python scripts/erratum_sizes.py && python scripts/erratum_sizes.py prebreak && python scripts/erratum_recalibration.py {before|before-replay|empty-book|after}",
     "reports": "python scripts/results_report.py && python scripts/make_reports.py calibration",
-    "web_assets": "python scripts/build_web.py"
+    "web_assets": "python scripts/build_web.py",
+    "web_terminal": "python scripts/build_terminal.py [--test|--verify|--check] (React + TypeScript; needs mini-racer, not Node)"
   },
   "api": {
     "python": [

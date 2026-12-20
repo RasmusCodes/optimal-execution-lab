@@ -1,12 +1,15 @@
-/* Theory computed in JavaScript (no Python needed): Almgren-Chriss, Obizhaeva-Wang (discrete and continuous),
+/* Theory computed in the browser (no Python needed): Almgren-Chriss, Obizhaeva-Wang (discrete and continuous),
    Gueant-Lehalle-Fernandez-Tapia limit-order liquidation, Bertsimas-Lo backward recursion, plus the linear algebra
-   used to check them (Thomas algorithm, Gaussian elimination with partial pivoting, RK4). */
+   used to check them (Thomas algorithm, Gaussian elimination with partial pivoting, RK4). web/tests/math.test.ts
+   checks every function against the Python package (optexec.theory). */
 
-/**
- * Discrete Almgren-Chriss optimum (holdings x_0..x_N) and its expected cost / variance.
- * @param {{X:number, T:number, N:number, sigma:number, eta:number, gamma:number, lambda:number, eps?:number}} p
- */
-export function acSolve(p) {
+export interface ACParams { X: number; T: number; N: number; sigma: number; eta: number; gamma: number; lambda: number; eps?: number }
+export type ACSolution =
+  | { ok: false; tau: number; etaT: number }
+  | { ok: true; tau: number; etaT: number; kt2: number; kappa: number; t: number[]; x: number[]; n: number[]; E: number; V: number; U: number };
+
+/** Discrete Almgren-Chriss optimum (holdings x_0..x_N) and its expected cost / variance. */
+export function acSolve(p: ACParams): ACSolution {
   const { X, T, N, sigma, eta, gamma, lambda } = p;
   const eps = p.eps || 0;
   const tau = T / N;
@@ -26,11 +29,11 @@ export function acSolve(p) {
 }
 
 /** Same optimum from the first-order conditions, a tridiagonal system solved by the Thomas algorithm. */
-export function acTridiagonal(X, N, kt2tau2) {
+export function acTridiagonal(X: number, N: number, kt2tau2: number): number[] {
   const m = N - 1;
   if (m <= 0) return [X, 0];
   const b = 2 + kt2tau2;
-  const cp = new Array(m), dp = new Array(m);
+  const cp = new Array<number>(m), dp = new Array<number>(m);
   cp[0] = -1 / b;
   dp[0] = X / b;
   for (let i = 1; i < m; i++) {
@@ -38,17 +41,17 @@ export function acTridiagonal(X, N, kt2tau2) {
     cp[i] = -1 / den;
     dp[i] = dp[i - 1] / den;
   }
-  const x = new Array(m);
+  const x = new Array<number>(m);
   x[m - 1] = dp[m - 1];
   for (let i = m - 2; i >= 0; i--) x[i] = dp[i] - cp[i] * x[i + 1];
   return [X, ...x, 0];
 }
 
 /** Efficient frontier: (lambda, E, V) over a lambda grid spanning urgencies kappa*T from 0.01 to 40. */
-export function acFrontier(p, n = 70) {
+export function acFrontier(p: ACParams, n = 70): Array<{ lambda: number; E: number; V: number }> {
   const tau = p.T / p.N;
   const etaT = p.eta - 0.5 * p.gamma * tau;
-  const out = [];
+  const out: Array<{ lambda: number; E: number; V: number }> = [];
   for (let i = 0; i < n; i++) {
     const kT = 10 ** (-2 + (Math.log10(40) + 2) * (i / (n - 1)));
     const lam = ((kT / p.T) ** 2 * etaT) / (p.sigma * p.sigma);
@@ -61,7 +64,7 @@ export function acFrontier(p, n = 70) {
 }
 
 /** Solve A x = b by Gaussian elimination with partial pivoting (A is copied). */
-export function solveLinear(A, b) {
+export function solveLinear(A: number[][], b: number[]): number[] {
   const n = b.length;
   const M = A.map((row, i) => [...row, b[i]]);
   for (let c = 0; c < n; c++) {
@@ -75,7 +78,7 @@ export function solveLinear(A, b) {
       for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
     }
   }
-  const x = new Array(n).fill(0);
+  const x = new Array<number>(n).fill(0);
   for (let r = n - 1; r >= 0; r--) {
     let s = M[r][n];
     for (let k = r + 1; k < n; k++) s -= M[r][k] * x[k];
@@ -84,17 +87,21 @@ export function solveLinear(A, b) {
   return x;
 }
 
+export interface OWSolution {
+  t: number[]; n: number[]; cost: number; costTwap: number; costBlock: number; costCont: number; block: number; rate: number; foc: number;
+}
+
 /**
  * Obizhaeva-Wang with propagator G(t) = exp(-rho t)/q: optimal trades on an N-point grid over [0, T]
  * (Gamma n = mu 1, sum n = X) and the continuous-time optimum (blocks X/(rho T + 2) at both ends).
  */
-export function owSolve({ X, T, N, rho, q }) {
+export function owSolve({ X, T, N, rho, q }: { X: number; T: number; N: number; rho: number; q: number }): OWSolution {
   const t = Array.from({ length: N }, (_, k) => (N === 1 ? 0 : (k * T) / (N - 1)));
   const G = t.map((a) => t.map((b) => Math.exp(-rho * Math.abs(a - b)) / q));
   const z = solveLinear(G, t.map(() => 1));
   const sz = z.reduce((s, v) => s + v, 0);
   const n = z.map((v) => (X * v) / sz);
-  const quad = (v) => 0.5 * v.reduce((s, vi, i) => s + vi * G[i].reduce((u, g, j) => u + g * v[j], 0), 0);
+  const quad = (v: number[]): number => 0.5 * v.reduce((s, vi, i) => s + vi * G[i].reduce((u, g, j) => u + g * v[j], 0), 0);
   const twap = t.map(() => X / N);
   const D = rho * T + 2;
   // first-order condition check: (Gamma n)_k should be the same constant for every k
@@ -103,8 +110,10 @@ export function owSolve({ X, T, N, rho, q }) {
   return { t, n, cost: quad(n), costTwap: quad(twap), costBlock: (X * X) / (2 * q), costCont: (X * X) / (q * D), block: X / D, rate: (rho * X) / D, foc };
 }
 
+export interface GLFTParams { Q: number; k: number; b: number; sigma: number; A: number; gamma: number }
+
 /** GLFT constants alpha = k gamma sigma^2 / 2 and eta = A (1 + gamma/k)^-(1 + k/gamma). */
-export function glftConsts({ sigma, A, k, gamma }) {
+export function glftConsts({ sigma, A, k, gamma }: { sigma: number; A: number; k: number; gamma: number }): { alpha: number; eta: number } {
   const alpha = 0.5 * k * gamma * sigma * sigma;
   const eta = A * Math.exp(-(1 + k / gamma) * Math.log1p(gamma / k));
   return { alpha, eta };
@@ -115,7 +124,7 @@ export function glftConsts({ sigma, A, k, gamma }) {
  * (alpha > 0), or sum_j exp(-k b (q-j)) (eta tau)^j / j! when alpha = 0. Falls back to RK4 when the closed form
  * is numerically ill-conditioned (alpha tiny relative to eta).
  */
-export function glftW(par, taus) {
+export function glftW(par: GLFTParams, taus: number[]): { W: number[][]; method: string; alpha: number; eta: number; cmax?: number } {
   const { Q, k, b } = par;
   const { alpha, eta } = glftConsts(par);
   const wT = Array.from({ length: Q + 1 }, (_, q) => Math.exp(-k * b * q));
@@ -128,10 +137,10 @@ export function glftW(par, taus) {
     return { W, method: 'closed form (α = 0)', alpha, eta };
   }
   const a = Array.from({ length: Q + 1 }, (_, j) => alpha * j * j);
-  const c = [[1]];
+  const c: number[][] = [[1]];
   let cmax = 1;
   for (let q = 1; q <= Q; q++) {
-    const row = new Array(q + 1).fill(0);
+    const row = new Array<number>(q + 1).fill(0);
     let s = 0;
     for (let j = 0; j < q; j++) { row[j] = (eta * c[q - 1][j]) / (a[q] - a[j]); s += row[j]; }
     row[q] = wT[q] - s;
@@ -144,18 +153,18 @@ export function glftW(par, taus) {
 }
 
 /** Independent check: integrate dw_q/dtau = -alpha q^2 w_q + eta w_{q-1} from tau = 0 with RK4. */
-export function glftRK4(par, taus) {
+export function glftRK4(par: GLFTParams, taus: number[]): number[][] {
   const { Q, k, b } = par;
   const { alpha, eta } = glftConsts(par);
-  const f = (w) => w.map((v, q) => (q === 0 ? 0 : -alpha * q * q * v + eta * w[q - 1]));
+  const f = (w: number[]): number[] => w.map((v, q) => (q === 0 ? 0 : -alpha * q * q * v + eta * w[q - 1]));
   const tmax = Math.max(...taus);
   let steps = Math.min(200000, Math.max(4000, Math.ceil(20 * alpha * Q * Q * tmax), Math.ceil(20 * eta * tmax)));
   const seg = Math.max(1, taus.length - 1);   // uniform grids: land exactly on every output point
   steps = Math.ceil(steps / seg) * seg;
   const hstep = tmax / steps;
   let w = Array.from({ length: Q + 1 }, (_, q) => Math.exp(-k * b * q));
-  const order = taus.map((x, i) => [x, i]).sort((p1, p2) => p1[0] - p2[0]);
-  const out = new Array(taus.length);
+  const order = taus.map((x, i): [number, number] => [x, i]).sort((p1, p2) => p1[0] - p2[0]);
+  const out = new Array<number[]>(taus.length);
   let tau = 0, oi = 0;
   while (oi < order.length && order[oi][0] <= 1e-15) { out[order[oi][1]] = w.slice(); oi++; }
   for (let s = 0; s < steps && oi < order.length; s++) {
@@ -172,15 +181,15 @@ export function glftRK4(par, taus) {
 }
 
 /** Optimal ask distance delta*(q) for q = 1..Q from one w vector. */
-export function glftQuotes(w, par) {
+export function glftQuotes(w: number[], par: { gamma: number; k: number }): number[] {
   const c = Math.log1p(par.gamma / par.k) / par.gamma;
   return w.slice(1).map((v, i) => Math.log(v / w[i]) / par.k + c);
 }
 
 /** Bertsimas-Lo without information: a_T = theta, a_t = theta - theta^2/(4 a_{t+1}); trade share 1 - theta/(2 a_{t+1}). */
-export function blRecursion(T, theta = 1) {
-  const a = new Array(T + 2).fill(0);
-  const share = new Array(T + 1).fill(1);
+export function blRecursion(T: number, theta = 1): Array<{ t: number; left: number; a: number; aClosed: number; share: number }> {
+  const a = new Array<number>(T + 2).fill(0);
+  const share = new Array<number>(T + 1).fill(1);
   a[T] = theta;
   for (let t = T - 1; t >= 1; t--) {
     a[t] = theta - (theta * theta) / (4 * a[t + 1]);

@@ -31,8 +31,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: JavaScript syntax and JSON checks (Node is preinstalled on the runner)
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install mini-racer==0.14.1
+      - name: Type check, terminal tests (theory vs Python reference values, formatting) and the committed bundle, without Node
+        run: python scripts/build_terminal.py --test --verify
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Same type check with Node and npm
+        working-directory: web
+        run: |
+          npm install --no-audit --no-fund --no-package-lock
+          npm run typecheck
+      - name: JavaScript syntax and JSON checks
         run: |
           node --version
-          for f in web/app/*.js; do node --check "$f"; done
-          for f in web/data/*.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"; done
+          for f in web/app/*.js web/vendor/*.js; do node --check "$f"; done
+          for f in web/data/*.json web/tests/golden.json web/vendor.lock.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"; done

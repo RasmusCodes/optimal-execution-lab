@@ -137,7 +137,7 @@ Two strategy variants were examined after results had been seen; they are marked
 | **Dynamic programming and RL** (`mdp.py`, `rl/`) | value / policy iteration and LP, backward induction, the execution MDP (rewards telescope exactly to shortfall), tabular Q-learning, fitted Q-iteration, model-based DP, a Double DQN with hand-written backpropagation |
 | **Metrics** (`execution/metrics.py`) | shortfall and its decomposition, exact impact vs timing cost, slippage vs VWAP and TWAP, fill probability, completion, markouts (adverse selection), execution time, mean-variance and CARA risk adjustment |
 | **Data** (`data/`, `calibrate/`) | WRDS TAQ pull (ex-ante universe, survivorship-free), cleaning, per stock-day statistics, calibration by the method of moments |
-| **Terminal** (`web/`) | live simulated book with order entry and queue positions, execution lab with replay, strategy comparison, results, interactive mathematics, data |
+| **Terminal** (`web/`) | React + TypeScript app that runs the Python package in the browser (Pyodide): live simulated book with order entry and queue positions, execution lab with replay, strategy comparison, results, interactive mathematics, data |
 
 Every important algorithm is implemented from scratch with NumPy and checked against a trusted library or an
 independent method: SciPy's banded solver and L-BFGS (Almgren–Chriss), SLSQP (propagator), RK45 and a brute-force DP
@@ -160,7 +160,10 @@ python -m optexec sql "SELECT experiment, count(*) AS orders FROM sim_rows GROUP
 `'{\"pj\": 1}'`).
 
 To open the terminal locally: `python -m http.server 8000` in the repository and visit
-<http://127.0.0.1:8000/web/index.html> (it loads Pyodide and Plotly from jsDelivr).
+<http://127.0.0.1:8000/web/index.html> (it loads Pyodide and Plotly from jsDelivr). The built bundle is committed;
+after changing `web/src`, rebuild with `pip install mini-racer==0.14.1` and `python scripts/build_terminal.py --test`,
+which type-checks the TypeScript, runs the terminal's 114 checks and writes `web/app/` without Node
+([web/README.md](web/README.md)).
 
 ## Reproducing everything
 
@@ -192,6 +195,7 @@ python scripts/results_report.py && python scripts/make_reports.py calibration
 python scripts/export_results.py && python scripts/erratum_recalibration.py after   # the oel-2 -> oel-3 comparison
 python scripts/results_report.py && python scripts/export_results.py
 python scripts/build_web.py && python scripts/make_figures.py all
+python scripts/build_terminal.py --test                                    # the terminal app (pip install mini-racer)
 ```
 
 The oel-2 snapshots that the last comparison reads (`results/erratum/recal_before/`) were taken once, before the
@@ -214,7 +218,8 @@ docs/tutorial/      nine chapters of derivations; docs/figures/ their figures
 docs/               PREREGISTRATION.md, DATA.md, API.md
 results/            calibration, empirical aggregates, learned policies, experiment rows (gzipped CSV), summaries, qros manifests
 reports/            RESULTS.md, CALIBRATION.md, figures
-web/                the browser terminal (vanilla JS modules, Plotly, Pyodide)
+web/                the browser terminal: React + TypeScript sources (web/src), the built bundle (web/app), its 114
+                    checks (web/tests), data and engine for Pyodide
 schemas/            JSON schema of a result row
 quant-project.json  machine-readable project metadata
 ```
