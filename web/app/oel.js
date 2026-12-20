@@ -389,6 +389,134 @@ function CondControls({ value, onChange, keys = meta_1.COND_KEYS, season = true,
         pred ? (react_1.default.createElement(controls_1.SelectField, { label: "Strategic counterparties", hint: "react to a large visible order: penny-jump it, or also buy ahead of it", options: meta_1.PRED_OPTIONS, value: value.pred, onChange: (v) => onChange({ ...value, pred: v }) })) : null));
 }
 },
+"src/components/Ladder": function(require, module, exports){
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Ladder = Ladder;
+/* Order-book ladder: asks above (highest first), bids below (best first), depth bars, and own resting orders drawn
+   inside the queue at their position (shares ahead -> own shares). */
+const react_1 = __importStar(require("react"));
+const format_1 = require("../lib/format");
+function Ladder(b) {
+    const scaleRef = (0, react_1.useRef)(0);
+    const L = b.levels || 10;
+    const tick = b.tick || 0.01;
+    const dec = tick >= 0.01 ? 2 : 4;
+    const asks = (b.asks || []).slice(0, L);
+    const bids = (b.bids || []).slice(0, L);
+    const maxQ = Math.max(1, ...asks.map((a) => a[1]), ...bids.map((x) => x[1]));
+    // smoothed scale so the bars do not jump on every update
+    const scale = Math.max(maxQ, scaleRef.current * 0.96);
+    scaleRef.current = scale;
+    const own = (b.own || []).filter((o) => (0, format_1.isNum)(o.price) && o.qty > 0);
+    const shown = new Set([...asks.map((a) => 'a' + a[0]), ...bids.map((x) => 'b' + x[0])]);
+    const at = (side, p) => own.filter((o) => o.side === side && o.price === p);
+    const px = (p) => (p * tick).toFixed(dec);
+    function row(sideCls, lvl, mine, best, key) {
+        const [p, q] = lvl;
+        const w = (100 * q) / scale;
+        const bid = sideCls === 'bid';
+        const segs = mine.map((o) => {
+            const a = (0, format_1.isNum)(o.ahead) ? Math.min(o.ahead, q) : 0;
+            const from = (w * a) / q;
+            const to = (w * Math.min(q, a + o.qty)) / q;
+            return react_1.default.createElement("span", { key: o.cid, className: "oel-lq", style: { [bid ? 'right' : 'left']: `${from.toFixed(2)}%`, width: `${Math.max(1.2, to - from).toFixed(2)}%` } });
+        });
+        const ownTxt = mine.map((o, i) => (react_1.default.createElement(react_1.default.Fragment, { key: o.cid },
+            i ? ' ' : null,
+            react_1.default.createElement("span", { className: "oel-tag oel-tag-you" },
+                bid ? 'B' : 'S',
+                " ",
+                (0, format_1.fmtInt)(o.qty)),
+            react_1.default.createElement("span", { className: "oel-ya" }, (0, format_1.isNum)(o.ahead) ? (0, format_1.fmtInt)(o.ahead) + ' ahead' : 'pending'))));
+        const sizeCell = react_1.default.createElement(react_1.default.Fragment, null,
+            react_1.default.createElement("span", { className: "oel-lbar", style: { width: `${w.toFixed(2)}%` } }),
+            segs,
+            react_1.default.createElement("span", { className: "oel-lqty" }, (0, format_1.fmtInt)(q)));
+        const title = mine.length ? mine.map((o) => `order #${o.cid}: ${(0, format_1.fmtInt)(o.qty)} sh, ${(0, format_1.isNum)(o.ahead) ? (0, format_1.fmtInt)(o.ahead) : '?'} shares ahead of ${(0, format_1.fmtInt)(q)} at this price`).join('; ') : undefined;
+        return (react_1.default.createElement("div", { key: key, className: `oel-lrow oel-${sideCls}row${mine.length ? ' oel-mine' : ''}${best ? ' oel-best' : ''}`, title: title },
+            react_1.default.createElement("div", { className: "oel-lown" }, ownTxt),
+            react_1.default.createElement("div", { className: "oel-lb" }, bid ? sizeCell : null),
+            react_1.default.createElement("div", { className: "oel-lp" }, px(p)),
+            react_1.default.createElement("div", { className: "oel-la" }, bid ? null : sizeCell)));
+    }
+    const empty = (cls, key) => (react_1.default.createElement("div", { key: key, className: `oel-lrow oel-lempty ${cls}` },
+        react_1.default.createElement("div", null),
+        react_1.default.createElement("div", { className: "oel-lb" }),
+        react_1.default.createElement("div", { className: "oel-lp" }, "\u00B7"),
+        react_1.default.createElement("div", { className: "oel-la" })));
+    const rows = [];
+    for (let i = L - 1; i >= 0; i--)
+        rows.push(asks[i] ? row('ask', asks[i], at(-1, asks[i][0]), i === 0, 'a' + i) : empty('oel-askrow', 'a' + i));
+    const bb = bids[0] ? bids[0][0] : null;
+    const ba = asks[0] ? asks[0][0] : null;
+    const parts = [];
+    if (bb != null && ba != null) {
+        parts.push(react_1.default.createElement(react_1.default.Fragment, { key: "s" },
+            "spread ",
+            react_1.default.createElement("b", null, (0, format_1.fmtInt)(ba - bb)),
+            " tick",
+            ba - bb === 1 ? '' : 's'));
+        parts.push(react_1.default.createElement(react_1.default.Fragment, { key: "m" },
+            "mid ",
+            react_1.default.createElement("b", null, (((ba + bb) / 2) * tick).toFixed(dec + 1))));
+    }
+    else
+        parts.push(react_1.default.createElement("b", { key: "e" }, "one side of the book is empty"));
+    if (b.showV && (0, format_1.isNum)(b.V))
+        parts.push(react_1.default.createElement("span", { key: "v", title: "hidden fundamental value" },
+            "V ",
+            react_1.default.createElement("b", null, (b.V * tick).toFixed(dec + 1))));
+    rows.push(react_1.default.createElement("div", { key: "spread", className: "oel-lrow oel-lspread" },
+        react_1.default.createElement("div", null, parts.map((p, i) => react_1.default.createElement(react_1.default.Fragment, { key: i },
+            i ? react_1.default.createElement("span", { "aria-hidden": "true" }, "\u00B7") : null,
+            p)))));
+    for (let i = 0; i < L; i++)
+        rows.push(bids[i] ? row('bid', bids[i], at(1, bids[i][0]), i === 0, 'b' + i) : empty('oel-bidrow', 'b' + i));
+    const deeper = own.filter((o) => !shown.has((o.side > 0 ? 'b' : 'a') + o.price));
+    return (react_1.default.createElement("div", { className: "oel-ladder", role: "group", "aria-label": b.label || `Order book: best bid ${bb != null ? px(bb) : 'none'}, best ask ${ba != null ? px(ba) : 'none'}` },
+        react_1.default.createElement("div", { className: "oel-lhead" },
+            react_1.default.createElement("div", null, "Own \u00B7 queue"),
+            react_1.default.createElement("div", null, "Bid size"),
+            react_1.default.createElement("div", null, "Price"),
+            react_1.default.createElement("div", null, "Ask size")),
+        rows,
+        deeper.length ? (react_1.default.createElement("div", { className: "oel-lfoot" },
+            deeper.length,
+            " own order",
+            deeper.length > 1 ? 's' : '',
+            " rest",
+            deeper.length > 1 ? '' : 's',
+            " deeper than ",
+            L,
+            " levels (",
+            deeper.map((o) => `${o.side > 0 ? 'B' : 'S'} ${(0, format_1.fmtInt)(o.qty)} @ ${px(o.price)}`).join(', '),
+            ").")) : null));
+}
+},
 "src/components/controls": function(require, module, exports){
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -542,134 +670,6 @@ function PlusMinus({ v, se, d = 2 }) {
             react_1.default.createElement("span", { className: "oel-se" },
                 "\u00B1 ",
                 (0, format_1.fmt)(se, d))) : null);
-}
-},
-"src/components/Ladder": function(require, module, exports){
-"use strict";
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Ladder = Ladder;
-/* Order-book ladder: asks above (highest first), bids below (best first), depth bars, and own resting orders drawn
-   inside the queue at their position (shares ahead -> own shares). */
-const react_1 = __importStar(require("react"));
-const format_1 = require("../lib/format");
-function Ladder(b) {
-    const scaleRef = (0, react_1.useRef)(0);
-    const L = b.levels || 10;
-    const tick = b.tick || 0.01;
-    const dec = tick >= 0.01 ? 2 : 4;
-    const asks = (b.asks || []).slice(0, L);
-    const bids = (b.bids || []).slice(0, L);
-    const maxQ = Math.max(1, ...asks.map((a) => a[1]), ...bids.map((x) => x[1]));
-    // smoothed scale so the bars do not jump on every update
-    const scale = Math.max(maxQ, scaleRef.current * 0.96);
-    scaleRef.current = scale;
-    const own = (b.own || []).filter((o) => (0, format_1.isNum)(o.price) && o.qty > 0);
-    const shown = new Set([...asks.map((a) => 'a' + a[0]), ...bids.map((x) => 'b' + x[0])]);
-    const at = (side, p) => own.filter((o) => o.side === side && o.price === p);
-    const px = (p) => (p * tick).toFixed(dec);
-    function row(sideCls, lvl, mine, best, key) {
-        const [p, q] = lvl;
-        const w = (100 * q) / scale;
-        const bid = sideCls === 'bid';
-        const segs = mine.map((o) => {
-            const a = (0, format_1.isNum)(o.ahead) ? Math.min(o.ahead, q) : 0;
-            const from = (w * a) / q;
-            const to = (w * Math.min(q, a + o.qty)) / q;
-            return react_1.default.createElement("span", { key: o.cid, className: "oel-lq", style: { [bid ? 'right' : 'left']: `${from.toFixed(2)}%`, width: `${Math.max(1.2, to - from).toFixed(2)}%` } });
-        });
-        const ownTxt = mine.map((o, i) => (react_1.default.createElement(react_1.default.Fragment, { key: o.cid },
-            i ? ' ' : null,
-            react_1.default.createElement("span", { className: "oel-tag oel-tag-you" },
-                bid ? 'B' : 'S',
-                " ",
-                (0, format_1.fmtInt)(o.qty)),
-            react_1.default.createElement("span", { className: "oel-ya" }, (0, format_1.isNum)(o.ahead) ? (0, format_1.fmtInt)(o.ahead) + ' ahead' : 'pending'))));
-        const sizeCell = react_1.default.createElement(react_1.default.Fragment, null,
-            react_1.default.createElement("span", { className: "oel-lbar", style: { width: `${w.toFixed(2)}%` } }),
-            segs,
-            react_1.default.createElement("span", { className: "oel-lqty" }, (0, format_1.fmtInt)(q)));
-        const title = mine.length ? mine.map((o) => `order #${o.cid}: ${(0, format_1.fmtInt)(o.qty)} sh, ${(0, format_1.isNum)(o.ahead) ? (0, format_1.fmtInt)(o.ahead) : '?'} shares ahead of ${(0, format_1.fmtInt)(q)} at this price`).join('; ') : undefined;
-        return (react_1.default.createElement("div", { key: key, className: `oel-lrow oel-${sideCls}row${mine.length ? ' oel-mine' : ''}${best ? ' oel-best' : ''}`, title: title },
-            react_1.default.createElement("div", { className: "oel-lown" }, ownTxt),
-            react_1.default.createElement("div", { className: "oel-lb" }, bid ? sizeCell : null),
-            react_1.default.createElement("div", { className: "oel-lp" }, px(p)),
-            react_1.default.createElement("div", { className: "oel-la" }, bid ? null : sizeCell)));
-    }
-    const empty = (cls, key) => (react_1.default.createElement("div", { key: key, className: `oel-lrow oel-lempty ${cls}` },
-        react_1.default.createElement("div", null),
-        react_1.default.createElement("div", { className: "oel-lb" }),
-        react_1.default.createElement("div", { className: "oel-lp" }, "\u00B7"),
-        react_1.default.createElement("div", { className: "oel-la" })));
-    const rows = [];
-    for (let i = L - 1; i >= 0; i--)
-        rows.push(asks[i] ? row('ask', asks[i], at(-1, asks[i][0]), i === 0, 'a' + i) : empty('oel-askrow', 'a' + i));
-    const bb = bids[0] ? bids[0][0] : null;
-    const ba = asks[0] ? asks[0][0] : null;
-    const parts = [];
-    if (bb != null && ba != null) {
-        parts.push(react_1.default.createElement(react_1.default.Fragment, { key: "s" },
-            "spread ",
-            react_1.default.createElement("b", null, (0, format_1.fmtInt)(ba - bb)),
-            " tick",
-            ba - bb === 1 ? '' : 's'));
-        parts.push(react_1.default.createElement(react_1.default.Fragment, { key: "m" },
-            "mid ",
-            react_1.default.createElement("b", null, (((ba + bb) / 2) * tick).toFixed(dec + 1))));
-    }
-    else
-        parts.push(react_1.default.createElement("b", { key: "e" }, "one side of the book is empty"));
-    if (b.showV && (0, format_1.isNum)(b.V))
-        parts.push(react_1.default.createElement("span", { key: "v", title: "hidden fundamental value" },
-            "V ",
-            react_1.default.createElement("b", null, (b.V * tick).toFixed(dec + 1))));
-    rows.push(react_1.default.createElement("div", { key: "spread", className: "oel-lrow oel-lspread" },
-        react_1.default.createElement("div", null, parts.map((p, i) => react_1.default.createElement(react_1.default.Fragment, { key: i },
-            i ? react_1.default.createElement("span", { "aria-hidden": "true" }, "\u00B7") : null,
-            p)))));
-    for (let i = 0; i < L; i++)
-        rows.push(bids[i] ? row('bid', bids[i], at(1, bids[i][0]), i === 0, 'b' + i) : empty('oel-bidrow', 'b' + i));
-    const deeper = own.filter((o) => !shown.has((o.side > 0 ? 'b' : 'a') + o.price));
-    return (react_1.default.createElement("div", { className: "oel-ladder", role: "group", "aria-label": b.label || `Order book: best bid ${bb != null ? px(bb) : 'none'}, best ask ${ba != null ? px(ba) : 'none'}` },
-        react_1.default.createElement("div", { className: "oel-lhead" },
-            react_1.default.createElement("div", null, "Own \u00B7 queue"),
-            react_1.default.createElement("div", null, "Bid size"),
-            react_1.default.createElement("div", null, "Price"),
-            react_1.default.createElement("div", null, "Ask size")),
-        rows,
-        deeper.length ? (react_1.default.createElement("div", { className: "oel-lfoot" },
-            deeper.length,
-            " own order",
-            deeper.length > 1 ? 's' : '',
-            " rest",
-            deeper.length > 1 ? '' : 's',
-            " deeper than ",
-            L,
-            " levels (",
-            deeper.map((o) => `${o.side > 0 ? 'B' : 'S'} ${(0, format_1.fmtInt)(o.qty)} @ ${px(o.price)}`).join(', '),
-            ").")) : null));
 }
 },
 "src/context": function(require, module, exports){

@@ -95,7 +95,8 @@ def fetch(name: str, version: str) -> Path:
 def collect(dirs: list[Path]) -> dict[str, str]:
     out = {}
     for d in dirs:
-        for p in sorted(d.rglob("*")):
+        # sort by the POSIX path string: Path ordering ignores case on Windows only, which would change the bundle
+        for p in sorted(d.rglob("*"), key=lambda q: q.relative_to(ROOT).as_posix()):
             if p.suffix in (".ts", ".tsx") and p.is_file():
                 out["/" + p.relative_to(ROOT).as_posix()] = p.read_text(encoding="utf-8")
     return out
