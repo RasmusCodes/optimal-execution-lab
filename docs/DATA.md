@@ -79,5 +79,6 @@ variants use validation days; test days are used once per pre-registered experim
 |---|---|
 | `results/calibration/presets.json` | simulator presets, targets, fit history, fresh-seed check |
 | `results/calibration/groups.json` | stock -> spread group (tick / medium / wide) |
+| `results/calibration/recovery.json` | known-answer check: the calibration re-run on synthetic targets from the fitted presets |
 | `results/calibration/replay_params.json` | per stock, training days: Kyle lambda, spread, depth, daily volatility and volume, volume curve |
 | `results/empirical/*.csv, *.json` | imbalance predictability (train vs test), propagator estimates, intraday curves, stock summary |

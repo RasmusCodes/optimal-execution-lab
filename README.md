@@ -173,6 +173,7 @@ Simulator experiments need only this repository. The TAQ parts need a WRDS subsc
 python scripts/taq_pull.py universe && python scripts/taq_pull.py pull     # WRDS: 415 days, ~75 min, 1.8 GB
 python scripts/taq_stats.py                                                # per stock-day statistics
 python scripts/calibrate_presets.py && python scripts/replay_params.py      # calibration (training days only)
+python scripts/calibration_recovery.py                                     # its known-answer check (~7 min)
 python scripts/empirical_taq.py imbalance && python scripts/empirical_taq.py propagator && python scripts/empirical_taq.py profiles
 python scripts/train_policies.py adaptive                                  # training seeds -> validation choice
 python scripts/train_policies.py qlearn --preset tick --episodes 15000     # also medium, wide
@@ -210,9 +211,10 @@ times are in each run's `manifest.json`.
 
 ```
 src/optexec/        package (lob, sim, execution, theory, mdp, rl, data, calibrate, experiments, webapi, integrations)
-tests/              91 tests: differential order book, known-answer theory checks, MDP/RL, simulator and engine
-                    invariants, own-order handling, predators, TAQ size units, the E5 step-ahead detector, the
-                    statistics (against SciPy) and the DuckDB views
+tests/              97 tests: differential order book, known-answer theory checks, MDP/RL, simulator and engine
+                    invariants, the tutorial's worked examples, calibration fixed point, own-order handling,
+                    predators, TAQ size units, the E5 step-ahead detector, the statistics (against SciPy) and the
+                    DuckDB views
 scripts/            data pull, calibration, training, experiments, reports, exports, web build
 docs/tutorial/      nine chapters of derivations; docs/figures/ their figures
 docs/               PREREGISTRATION.md, DATA.md, API.md

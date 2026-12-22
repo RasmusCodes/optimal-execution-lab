@@ -95,7 +95,7 @@ FROM taq_quotes WHERE ask > bid AND bid > 0 GROUP BY ALL ORDER BY sym, date;
 | `results/erratum/*` | CSV | the oel-1 means read from git history, the hypotheses before the correction, and the peg diagnostic on training seeds (`scripts/erratum_oel2.py`) |
 | `results/summary/strategies.{csv,json}` | CSV / JSON | mean metrics per (experiment, preset/group, strategy) with timestamps and versions |
 | `results/qros/*.json` | quant-research-os run manifests (`qros.run-manifest/1`) | ingest with `qros ingest results/qros/<file>.json` |
-| `results/calibration/*.json` | JSON | presets, fit, groups, replay parameters |
+| `results/calibration/*.json` | JSON | presets, fit, groups, replay parameters, parameter recovery |
 | `results/empirical/*` | CSV / JSON | TAQ aggregates: imbalance predictability, propagator, intraday curves, stock summary |
 | `results/rl/*`, `results/tuning/*` | NPZ / JSON | learned policies (Q tables, DQN weights), learning curves, tuning grids |
 | `quant-project.json` | JSON | machine-readable project metadata (entry points, outputs, provenance, splits) |

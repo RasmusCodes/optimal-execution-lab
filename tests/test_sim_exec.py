@@ -1,6 +1,10 @@
 """Simulator determinism and common random numbers; execution-engine invariants; env/engine consistency."""
+import math
+from dataclasses import replace
+
 import numpy as np
 import pytest
+from scipy.special import zeta
 
 from optexec.execution.core import Parent, SimVenue, baseline_mid, run_parent
 from optexec.execution.metrics import summarize
@@ -8,7 +12,7 @@ from optexec.execution.strategies import (TWAP, VWAP, AdaptiveMicro, AlmgrenChri
                                           ImplementationShortfall, PassivePeg)
 from optexec.lob import BUY, SELL
 from optexec.rl.env import EnvConfig, ExecEnv, PolicyStrategy
-from optexec.sim import Market, MarketParams, Seasonality
+from optexec.sim import Market, MarketParams, Seasonality, SignRuns, pareto_run_length
 from optexec.theory.almgren_chriss import ACParams
 
 P = MarketParams()
@@ -64,6 +68,37 @@ def test_seasonality_round_trip():
     s = Seasonality((2.0, 1.0, 0.5, 1.5), 300.0, 150.0)
     for t in (-50.0, 0.0, 10.0, 299.0, 777.7, 2000.0):
         assert s.to_clock(s.to_business(t)) == pytest.approx(t, abs=1e-9)
+
+
+def test_business_time_arrivals_follow_the_activity_curve():
+    """Constant-rate arrivals in business time, mapped back to clock time, form a Poisson process with intensity
+    rate x u(t): each 5-minute bucket expects 2 mo_rate x u_j x 300 noise orders (docs/tutorial/02_simulator.md)."""
+    mult = (2.0, 1.0, 0.5, 1.5)
+    m = Market(replace(P, mo_rate=1.0, seasonality=mult, season_bucket=300.0, session_offset=0.0), 5, record_dt=None)
+    m.run_until(0.0)
+    counts = []
+    for k in range(1, 5):
+        before = m.counts["mo"]
+        m.run_until(300.0 * k)
+        counts.append(m.counts["mo"] - before)
+    expect = 2 * 1.0 * np.asarray(mult) / np.mean(mult) * 300.0       # 960, 480, 240, 720
+    assert all(abs(c - e) < 4 * math.sqrt(e) for c, e in zip(counts, expect))
+
+
+def test_run_lengths_and_sign_autocorrelation_known_answer():
+    """Noise-order runs: P(L >= l) = l^-alpha exactly, and the sign autocorrelation is zeta(alpha, n+1) / zeta(alpha)."""
+    rng = np.random.default_rng(3)
+    u = rng.random(200_000)
+    L = np.array([pareto_run_length(x, 1.6) for x in u.tolist()])
+    for l in (1, 2, 5, 10, 50, 100):
+        p = l ** -1.6
+        assert abs(np.mean(L >= l) - p) <= 5 * math.sqrt(p * (1 - p) / len(u))
+    # alpha = 2.5: run lengths with finite variance, so a million orders pin the autocorrelation down to ~0.003
+    runs = SignRuns(2.5)
+    uu = np.random.default_rng(4).random((1_000_000, 2)).tolist()
+    s = np.fromiter((runs.next(a, b) for a, b in uu), dtype=float, count=len(uu))
+    for n in (1, 2, 5, 10, 20):
+        assert np.mean(s[:-n] * s[n:]) == pytest.approx(zeta(2.5, n + 1) / zeta(2.5, 1), abs=0.01)
 
 
 STRATS = [lambda: ImmediateMarket(), lambda: PassivePeg(), lambda: TWAP(n_slices=6),

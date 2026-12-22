@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -76,6 +77,39 @@ def calibration() -> None:
           f"- The wide group revises its best quotes {ratio('wide', 'quote_rate_min'):.1f} times as often as TAQ shows.",
           f"- Trade-sign autocorrelation at lag 5 is {pct([ratio(g, 'sign_ac5') for g in doc['fit']])} of the measured "
           "value (Pareto runs capture lag 1, the tail only partly).", ""]
+    rf = ROOT / "results" / "calibration" / "recovery.json"
+    if rf.exists():
+        rec = json.loads(rf.read_text(encoding="utf-8"))
+        names = {"lp_band": "provider band (ticks)", "lo_rate": "limit-order rate", "mo_rate": "noise market-order rate",
+                 "sigma": "sigma", "perm_impact": "permanent impact", "mo_run_alpha": "run exponent alpha"}
+
+        def stop_err(g, ver, k):
+            r = rec["presets"][g]
+            h = next(h for h in r[ver]["path"] if h["max_rel_err"] < 0.03)
+            tv = r["truth"][k]
+            return (h[k] - tv) if k == "lp_band" else (h[k] - tv) / tv
+
+        def cell(g, k):
+            a, b = stop_err(g, "same_seeds", k), stop_err(g, "fresh_seeds", k)
+            return f"{a:+.2f} / {b:+.2f}" if k == "lp_band" else f"{a:+.1%} / {b:+.1%}"
+
+        tk = doc["presets"]["tick"]
+        share = (tk["sigma"] * math.sqrt(300.0) / doc["fit"]["tick"]["targets"]["sd_5m_ticks"]) ** 2
+        s_err = [stop_err("tick", v, "sigma") for v in ("same_seeds", "fresh_seeds")]
+        L += ["## Parameter recovery on synthetic targets", "",
+              "`scripts/calibration_recovery.py` simulates the six targeted moments of each fitted preset and runs the "
+              "calibration again from the usual starting values (docs/tutorial/02_simulator.md, section 2.3). With the "
+              "targets simulated on the iteration's own seeds the fitted parameters are an exact fixed point, so the "
+              "right answer is known; targets from fresh seeds add sampling noise. Error where the 3% stopping rule "
+              "stops (same seeds / fresh seeds):", "",
+              "| Parameter | tick | medium | wide |", "|---|---:|---:|---:|"]
+        L += [f"| {names[k]} | {cell('tick', k)} | {cell('medium', k)} | {cell('wide', k)} |" for k in rec["iterated"]]
+        L += ["", "- The noise rate and the run exponent are recovered within 3% in every case; the band, the limit-order "
+              "rate and the permanent impact trade off against each other.",
+              f"- **sigma is not identified in the tick preset**: it comes back {min(s_err):.0%}-{max(s_err):.0%} too "
+              f"high while every targeted moment matches within 3%. There the diffusion supplies about {share:.0%} of "
+              "the 5-minute variance and order flow the rest, so that split is an assumption of the preset rather "
+              "than a fitted quantity.", ""]
     tf = ROOT / "results" / "erratum" / "sizes_targets.csv"
     if tf.exists():
         t = pd.read_csv(tf).set_index("group")

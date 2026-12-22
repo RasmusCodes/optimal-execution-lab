@@ -71,6 +71,22 @@ Fitted parameters: price $29.37, provider band 11.25 ticks, limit orders 0.125/s
 - The wide group revises its best quotes 2.4 times as often as TAQ shows.
 - Trade-sign autocorrelation at lag 5 is 51%-61% of the measured value (Pareto runs capture lag 1, the tail only partly).
 
+## Parameter recovery on synthetic targets
+
+`scripts/calibration_recovery.py` simulates the six targeted moments of each fitted preset and runs the calibration again from the usual starting values (docs/tutorial/02_simulator.md, section 2.3). With the targets simulated on the iteration's own seeds the fitted parameters are an exact fixed point, so the right answer is known; targets from fresh seeds add sampling noise. Error where the 3% stopping rule stops (same seeds / fresh seeds):
+
+| Parameter | tick | medium | wide |
+|---|---:|---:|---:|
+| provider band (ticks) | +0.00 / +0.00 | -0.07 / -0.08 | -0.40 / -0.92 |
+| limit-order rate | +2.8% / +1.0% | -4.5% / -1.2% | -9.4% / -17.5% |
+| noise market-order rate | -0.3% / -0.5% | +0.3% / -0.7% | -0.3% / -0.3% |
+| sigma | +77.4% / +78.3% | -1.9% / +2.3% | -4.0% / -8.1% |
+| permanent impact | -1.3% / -13.2% | +6.7% / +5.4% | -1.5% / +16.3% |
+| run exponent alpha | -1.0% / +0.0% | -2.9% / +1.2% | +0.0% / +0.5% |
+
+- The noise rate and the run exponent are recovered within 3% in every case; the band, the limit-order rate and the permanent impact trade off against each other.
+- **sigma is not identified in the tick preset**: it comes back 77%-78% too high while every targeted moment matches within 3%. There the diffusion supplies about 6% of the 5-minute variance and order flow the rest, so that split is an assumption of the preset rather than a fitted quantity.
+
 ## Touch-depth targets after the size correction (2026-12-05)
 
 From 2025-11-03 the TAQ quote sizes used for the targets above were 100 times too large (the consolidated feeds switched from round lots to shares that day; see docs/DATA.md and the correction in reports/RESULTS.md), which affected the last 41 of the 190 training days. Corrected, the depth targets are lower. The presets were refitted to the corrected targets by the unchanged procedure (amendment of 2026-12-08 to the pre-registration; model oel-3), and the tables above show that refit. The presets as first fitted (model oel-2) are kept in `results/erratum/recal_before/presets.json`.

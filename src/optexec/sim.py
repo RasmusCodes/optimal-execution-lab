@@ -193,6 +193,41 @@ def _cum(p) -> list[float]:
     return (c / c[-1]).tolist()
 
 
+def pareto_run_length(u: float, alpha: float) -> int:
+    """Run length by inversion: L = floor(u^(-1/alpha)) with u ~ U(0, 1), so for every integer l >= 1
+
+        P(L >= l) = P(u^(-1/alpha) >= l) = P(u <= l^-alpha) = l^-alpha     (capped at 10^6 orders)."""
+    return int(min(1e6, math.floor(max(u, 1e-12) ** (-1.0 / alpha))))
+
+
+class SignRuns:
+    """Noise-trader signs in same-side runs of Pareto length (Lillo, Mike & Farmer 2005).
+
+    Each run's side is a fair coin, independent of earlier runs, so two orders n apart are correlated only if they
+    belong to the same run. For a stationary sequence of runs that probability is E[(L - n)+] / E[L], which gives the
+    exact sign autocorrelation
+
+        C(n) = sum_{k > n} k^-alpha / sum_{k >= 1} k^-alpha = zeta(alpha, n + 1) / zeta(alpha)
+             ~ n^-(alpha - 1) / ((alpha - 1) zeta(alpha))        (alpha > 1; tests/test_sim_exec.py checks it).
+
+    With alpha <= 1 the signs are independent coin flips."""
+
+    def __init__(self, alpha: float):
+        self.alpha = alpha
+        self.side = BUY
+        self.left = 0
+
+    def next(self, u_side: float, u_len: float) -> int:
+        if self.alpha <= 1.0:
+            self.side = BUY if u_side < 0.5 else SELL
+        else:
+            if self.left <= 0:
+                self.side = BUY if u_side < 0.5 else SELL
+                self.left = pareto_run_length(u_len, self.alpha)
+            self.left -= 1
+        return self.side
+
+
 class Seasonality:
     """Piecewise-constant activity multiplier u(t); maps clock time <-> business time b(t) = int_0^t u."""
 
@@ -362,8 +397,7 @@ class Market:
         # schedule the exogenous clocks (in business time) and housekeeping
         self._b_next = {}
         b_start = self.season.to_business(self.t)
-        self._mo_side = BUY
-        self._mo_left = 0
+        self._signs = SignRuns(params.mo_run_alpha)
         for kind, rate, stream in ((LO_BID, params.lo_rate, self.s_lob), (LO_ASK, params.lo_rate, self.s_loa),
                                    (MO, 2.0 * params.mo_rate, self.s_mob),
                                    (INF, params.inf_rate, self.s_inf), (REQ, params.requote_rate, self.s_req)):
@@ -583,15 +617,7 @@ class Market:
         same-side runs whose lengths are Pareto distributed, P(L >= l) = l^-alpha, so trade signs have long memory,
         C(n) ~ n^-(alpha - 1) (Lillo, Mike & Farmer 2005)."""
         u_side, u_len = s.u(), s.u()            # always drawn: the stream's consumption never depends on state
-        a = self.p.mo_run_alpha
-        if a <= 1.0:
-            self._mo_side = BUY if u_side < 0.5 else SELL
-        else:
-            if self._mo_left <= 0:
-                self._mo_side = BUY if u_side < 0.5 else SELL
-                self._mo_left = int(min(1e6, math.floor(max(u_len, 1e-12) ** (-1.0 / a))))
-            self._mo_left -= 1
-        side = self._mo_side
+        side = self._signs.next(u_side, u_len)
         k = bisect_right(self._mo_szc, s.u())
         ref = self.book.best_ask if side == BUY else self.book.best_bid
         self.counts["mo"] += 1

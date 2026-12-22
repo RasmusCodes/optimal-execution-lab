@@ -91,7 +91,7 @@ def test_dqn_gradients_match_torch():
     err = q[torch.arange(32), torch.tensor(a)] - torch.tensor(y)
     lt = torch.nn.functional.huber_loss(err, torch.zeros_like(err), delta=1.0)
     lt.backward()
-    assert float(lt) == pytest.approx(loss, rel=1e-12)
+    assert float(lt.detach()) == pytest.approx(loss, rel=1e-12)
     for g, t in zip(grads, (W0, b0, W1, b1)):
         np.testing.assert_allclose(g, t.grad.numpy(), rtol=1e-10, atol=1e-12)
 

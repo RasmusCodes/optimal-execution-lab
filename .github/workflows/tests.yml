@@ -27,6 +27,24 @@ jobs:
       - name: Command line smoke test
         run: python -m optexec run --preset wide --strategy is --seed 1 --horizon 600
 
+  torch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install (with CPU PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-deps -e .
+      - name: NumPy DQN gradients against PyTorch autograd (must run, not skip)
+        run: |
+          python -m pytest -q tests/test_mdp_rl.py::test_dqn_gradients_match_torch | tee torch.txt
+          grep -q "1 passed" torch.txt
+
   web:
     runs-on: ubuntu-latest
     steps:

@@ -53,10 +53,20 @@ Checkpoints are scored on validation seeds and the best one is kept; the evaluat
 * **Finite differences.** `grad_check` perturbs every parameter by $\pm10^{-6}$ and compares the central difference
   of the loss with backprop: worst relative error below $10^{-6}$.
 * **PyTorch.** The same network rebuilt in PyTorch with identical weights gives the same loss (relative error
-  $<10^{-12}$) and the same gradients ($<10^{-10}$) via autograd (`test_dqn_gradients_match_torch`, run when
-  torch is installed).
+  $<10^{-12}$) and the same gradients ($<10^{-10}$) via autograd (`test_dqn_gradients_match_torch`; it skips
+  without torch, so CI installs the CPU build in a separate job where the test must run).
 * **A problem with a known answer.** In a contextual bandit where action 1 is right when feature 3 is positive and
   action 3 otherwise, the DQN reaches over 90% accuracy within 6,000 samples.
+
+![Backprop against finite differences; DQN training and validation curves by preset](../figures/dqn_training.png)
+
+Left: all 159 gradient entries of a small network (6-8-7-5), backprop against the central difference; the worst
+relative error is $9.4\times10^{-7}$, within the test's limit of $10^{-6}$. Middle: the training shortfall over the
+last 250 episodes falls as exploration is reduced ($\varepsilon$ falls linearly from 1 to 0.05 over the first 60%
+of episodes).
+Right: each checkpoint scored on validation seeds. The kept checkpoint is the best of eight noisy estimates, so its
+validation score is optimistic (the same optimiser's curse as in chapter 7); the results reported in
+`reports/RESULTS.md` come from separate evaluation seeds that played no part in the choice.
 
 ## Limitations
 

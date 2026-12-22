@@ -56,9 +56,20 @@ c_t = c_{t+1}\rho^2 - \frac{b_{t+1}^2\rho^2}{4a_{t+1}},\quad d_t = d_{t+1} + c_{
 starting from $a_T = \theta$, $b_T = g\rho$, $c_T = d_T = 0$.
 
 **Without information** ($g=0$): $b\equiv0$, $a_{T-1} = \tfrac34\theta$, $a_{T-2} = \tfrac23\theta$, … and
-$S^* = W/(\text{periods left})$: equal splitting, whatever $\theta$. The reason is visible in the total cost
+$S^* = W/(\text{periods left})$: equal splitting, whatever $\theta$. In general, with $k = T-t+1$ periods left,
+$a_t = \theta\,\frac{k+1}{2k}$: true for $k=1$, and if $a_{t+1} = \theta\frac{k}{2(k-1)}$ then
+$a_t = \theta - \frac{\theta^2}{4a_{t+1}} = \theta - \theta\frac{k-1}{2k} = \theta\frac{k+1}{2k}$, so the share bought now is
+$S^*/W = 1 - \frac{\theta}{2a_{t+1}} = 1 - \frac{k-1}{k} = \frac1k$. The reason is visible in the total cost
 $\bar SP_0 + \theta\big(\bar S^2 + \sum S_t^2\big)/2$ (linear permanent impact, paid in full on each trade):
 it is minimised by equal $S_t$.
+
+![Value iteration's error against its bounds; the Bertsimas-Lo recursion against its closed form](../figures/dp_convergence.png)
+
+The figure shows the intermediate quantities. Left: value iteration on a random MDP (40 states, 4 actions,
+$\gamma = 0.9$), with $V^*$ from the linear programme. The error, the a-priori bound $\gamma^n\|V_0 - V^*\|_\infty$
+and the stopping estimate all fall by almost exactly $\gamma$ per step, so the bound is tight here; the rule stops
+at $n$ = 239 for a tolerance of $10^{-10}$, while policy iteration needs 4 improvement steps (each a linear solve).
+Middle and right: the backward recursion for $T = 12$ against $(k+1)/(2k)$ and the policy against $1/k$.
 
 **With information** the policy leans into the signal: buy more when $X$ predicts rising prices. Checks
 (`test_bertsimas_lo_*`): the $g=0$ policy is exactly $1/(T-t+1)$; with $g>0$ the Monte Carlo mean cost of the
@@ -98,3 +109,7 @@ induction. This is "model-based RL": the MDP is learned from data, then solved e
 * Unvisited state-action pairs get no estimate; the greedy policy only considers tried actions.
 * Estimation error in $\hat P, \hat R$ propagates through the max operator with an upward bias (the "optimiser's
   curse"); validation on separate seeds measures the real performance.
+* Numerically, value iteration needs about $\log(\text{tol})/\log\gamma$ steps (239 at $\gamma = 0.9$, about ten
+  times as many at 0.99), and policy evaluation solves $(I-\gamma P_\pi)V = R_\pi$, whose condition number is at most
+  $(1+\gamma)/(1-\gamma)$ in the sup norm. The execution problems here have a finite horizon and $\gamma = 1$ and
+  are solved by backward induction, which needs neither iteration nor a solve.

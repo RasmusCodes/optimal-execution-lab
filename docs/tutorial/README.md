@@ -7,13 +7,13 @@ not just results; the interactive terminal (`web/`) lets you move the parameters
 
 | # | Chapter | Main ideas | Verified against |
 |---|---|---|---|
-| 1 | [The limit order book](01_order_book.md) | price-time priority, queue position, partial fills, latency | naive reference book (differential test) |
-| 2 | [The market simulator](02_simulator.md) | order-flow model, hidden value, persistent flow, business time, common random numbers, calibration | TAQ moments (targeted and untargeted) |
+| 1 | [The limit order book](01_order_book.md) | price-time priority, queue position, partial fills, latency | naive reference book (differential test), a worked example |
+| 2 | [The market simulator](02_simulator.md) | order-flow model, hidden value, persistent flow, business time, common random numbers, calibration | exact run-length and sign-autocorrelation laws (`scipy.special.zeta`), recovery of known parameters, TAQ moments |
 | 3 | [Spreads and market impact](03_spreads_and_impact.md) | Roll, Glosten–Milgrom, Kyle, the propagator, Obizhaeva–Wang, the square-root law | simulation, SciPy SLSQP, synthetic kernels |
 | 4 | [Almgren–Chriss](04_almgren_chriss.md) | the impact/risk trade-off, sinh trajectories, the efficient frontier, implementation shortfall | `scipy.linalg.solve_banded`, L-BFGS |
 | 5 | [Stochastic control](05_stochastic_control.md) | HJB, Riccati, Cartea–Jaimungal; limit-order liquidation (GLFT) | RK45, brute-force DP, `expm`, Monte Carlo |
-| 6 | [Measuring execution](06_measuring_execution.md) | shortfall decomposition, exact counterfactual impact, markouts, the historical replay | identities checked in tests |
-| 7 | [Dynamic programming](07_dynamic_programming.md) | MDPs, value/policy iteration, LP, Bertsimas–Lo, execution as an MDP | `scipy.optimize.linprog`, enumeration, Monte Carlo |
+| 6 | [Measuring execution](06_measuring_execution.md) | shortfall decomposition, exact counterfactual impact, markouts, the historical replay | a hand-computed example, identities checked in tests |
+| 7 | [Dynamic programming](07_dynamic_programming.md) | MDPs, value/policy iteration, LP, Bertsimas–Lo, execution as an MDP | `scipy.optimize.linprog`, enumeration, closed form, Monte Carlo |
 | 8 | [Q-learning](08_q_learning.md) | stochastic approximation, exploration, batch RL = DP on an estimated model | exact $Q^*$ |
 | 9 | [Deep Q-networks](09_deep_rl.md) | backprop by hand, Huber, Adam, target networks, Double DQN | finite differences, PyTorch autograd |
 

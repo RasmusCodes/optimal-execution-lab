@@ -24,7 +24,9 @@
     "replay": "python scripts/run_replay.py {tune|eval|sens|x2way|xiceberg}",
     "step_ahead": "python scripts/step_ahead.py {taq --split test|sim --seeds eval|report --split test}",
     "erratum": "python scripts/erratum_oel2.py && python scripts/erratum_sizes.py && python scripts/erratum_sizes.py prebreak && python scripts/erratum_recalibration.py {before|before-replay|empty-book|after}",
+    "calibration": "python scripts/calibrate_presets.py && python scripts/calibration_recovery.py (known-answer check)",
     "reports": "python scripts/results_report.py && python scripts/make_reports.py calibration",
+    "figures": "python scripts/make_figures.py {theory|empirical|simulator|tutorial|cover|all}",
     "web_assets": "python scripts/build_web.py",
     "web_terminal": "python scripts/build_terminal.py [--test|--verify|--check] (React + TypeScript; needs mini-racer, not Node)"
   },

@@ -1,6 +1,7 @@
 # 6. Measuring execution quality
 
-**Code:** `execution/metrics.py`, `execution/replay.py` · **Tests:** `tests/test_sim_exec.py`
+**Code:** `execution/metrics.py`, `execution/replay.py` · **Tests:** `tests/test_metrics.py` (the worked example),
+`tests/test_sim_exec.py`
 
 All costs are signed so that **positive = cost** for buys and sells alike ($s = +1$ buy, $-1$ sell) and are quoted
 in basis points of the arrival notional $XP_0$, where $P_0$ is the mid when the parent order is decided.
@@ -16,6 +17,28 @@ $$\mathrm{IS} = \underbrace{s\sum_k q_k(p_k - m_k)}_{\text{spread}} + \underbrac
 * **Opportunity cost**: unfilled shares valued at the end mid. With the default cleanup (cross at the horizon) it is
   zero and completion is 100%; the cost of chasing then shows up in spread and drift.
 
+## Worked example
+
+A buy of $X$ = 1,000 shares decided when the mid is $P_0$ = $10.00, so the notional is $10,000 and $1 is one basis
+point. Three fills, and the mid that the same market would have had without the order (known only in a simulator):
+
+| Fill | Time | Shares | Price | Mid just before | Mid without the order | Spread | Drift | Fee |
+|---|---|---|---|---|---|---|---|---|
+| market order | 10 s | 400 | $10.01 | $10.000 | $10.000 | +$4.00 | $0.00 | +$1.20 |
+| passive (maker) | 200 s | 300 | $10.01 | $10.020 | $10.010 | −$3.00 | +$6.00 | −$0.60 |
+| clean-up at the horizon | 600 s | 300 | $10.04 | $10.035 | $10.020 | +$1.50 | +$10.50 | +$0.90 |
+| **total** | | 1,000 | avg $10.019 | | | **$2.50** | **$16.50** | **$1.50** |
+
+So IS = 2.50 + 16.50 + 1.50 = **$20.50 = 20.5 bps**, the same as the definition directly: $19.00 paid above $P_0$
+(400 × 1¢ + 300 × 1¢ + 300 × 4¢) plus $1.50 of fees. The passive fill *earned* the spread, but it came 2 cents
+after arrival, and the clean-up paid 3.5 cents of drift and half a cent of spread. The drift splits into impact,
+300 × 1¢ + 300 × 1.5¢ = $7.50, and timing, 300 × 1¢ + 300 × 2¢ = $9.00, which add up to the $16.50.
+
+Without the clean-up the last 300 shares stay unbought: opportunity cost 300 × 3.5¢ = $10.50, and IS = 1.00 + 6.00
++ 0.60 + 10.50 = $18.10. That is *lower* than $20.50 only because the opportunity cost values the shares at the
+mid, not at what buying them would have cost ($2.40 more in spread and fee). Every number here is asserted by
+`tests/test_metrics.py`.
+
 ## Exact impact in the simulator
 
 Because every random stream is shared between runs with the same seed (common random numbers), the simulator can
@@ -23,6 +46,20 @@ run the *same market without the order*. The difference between the two mid path
 $$\text{impact cost} = s\sum_k q_k(m_k - m_k^{\text{cf}}),\qquad \text{timing cost} = s\sum_k q_k(m^{\text{cf}}_k - P_0),$$
 with impact + timing = drift (test). Impact at the end of the order and 5 and 15 minutes later measures how much of
 it is permanent. No historical backtest can measure this; it is the main reason to use a simulator.
+
+![A TWAP buy in the medium preset: the mid with and without the order, and the cost accumulated fill by fill](../figures/shortfall_decomposition.png)
+
+The figure decomposes a real simulated order, the in-browser terminal's default run: a TWAP buy of 6,684 shares over
+30 minutes in the medium preset, seed 1. Without the order the market drifted *down* (timing −4.2 bps), but the order
+pushed the mid up as it bought, so impact cost 49.8 bps; with spread 21.6 and fees 1.9 the shortfall is 69.1 bps.
+The steps after 30 minutes are the clean-up: 1,475 shares (22% of the order) that the slices left unfilled,
+bought by crossing the spread at the horizon.
+
+**How this is checked.** Implementation shortfall is a definition, not an estimate, so there is no library to
+compare it with; it is checked by identities instead. The components add up to the definition (worked example),
+impact + timing = drift on every strategy and seed (`test_every_strategy_completes_without_overfill`), and the
+learning environment's per-step rewards add up to minus the engine's shortfall (chapter 7,
+`test_env_rewards_sum_to_engine_shortfall`).
 
 ## Benchmarks and other metrics
 
@@ -62,3 +99,13 @@ cannot react to the strategy's orders, so the replay states its assumptions:
 
 These rules are fixed in the pre-registration; the results report how sensitive conclusions are to the impact model
 and to the crossing-quote rule.
+
+## Assumptions and limitations of the metrics
+
+* The pre-trade mid stands in for the fair price. With a wide spread the mid is a coarse estimate, so the split
+  between "spread" and "drift" is less precise than the total.
+* Opportunity cost values unfilled shares at the end mid, which understates what completing them would cost (worked
+  example); comparisons in this lab therefore use the clean-up by default, so every strategy finishes.
+* Exact impact needs the counterfactual market, so it exists only in the simulator; on historical data the drift
+  cannot be split into impact and timing.
+* Fees are the flat schedule of chapter 1.

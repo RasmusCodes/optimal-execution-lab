@@ -1,6 +1,7 @@
 # 2. The market simulator
 
-**Code:** `src/optexec/sim.py`, `calibrate/presets.py` · **Tests:** `tests/test_sim_exec.py` ·
+**Code:** `src/optexec/sim.py`, `calibrate/presets.py`, `scripts/calibration_recovery.py` ·
+**Tests:** `tests/test_sim_exec.py`, `tests/test_calibration.py` ·
 **Calibration report:** [`reports/CALIBRATION.md`](../../reports/CALIBRATION.md)
 
 ## Why a simulator
@@ -48,6 +49,31 @@ training-period intraday volume curve of the stock group (5-minute buckets). Gen
 $\beta$ and mapping back to clock time is exact for a time-inhomogeneous Poisson process, and keeps the random
 streams aligned across runs (thinning would not).
 
+**Three known answers.** Each building block of the order flow has an exact prediction, and the code is checked
+against it (`tests/test_sim_exec.py`, figure below).
+
+1. *Run lengths.* `pareto_run_length` draws $L = \lfloor u^{-1/\alpha}\rfloor$ with $u$ uniform, so for every integer
+   $l\ge1$: $P(L\ge l) = P(u^{-1/\alpha}\ge l) = P(u\le l^{-\alpha}) = l^{-\alpha}$ (inversion sampling).
+2. *Sign autocorrelation.* Each run's side is a fair coin, independent of earlier runs (`SignRuns`), so two orders
+   $n$ apart are correlated only when they fall in the same run. In a stationary sequence of runs a run of length
+   $L$ contains $(L-n)^+$ such pairs out of $L$ positions, so
+   $$C(n) = \frac{\mathbb E[(L-n)^+]}{\mathbb E[L]} = \frac{\sum_{k>n}P(L\ge k)}{\sum_{k\ge1}P(L\ge k)}
+   = \frac{\zeta(\alpha, n+1)}{\zeta(\alpha)} \approx \frac{n^{-(\alpha-1)}}{(\alpha-1)\,\zeta(\alpha)},$$
+   with $\zeta(\alpha, q) = \sum_{k\ge0}(k+q)^{-\alpha}$ the Hurwitz zeta function (SciPy's `zeta`). For
+   $1<\alpha<2$ the runs have a finite mean but infinite variance, which is what makes the memory long, and also
+   what makes it hard to measure: in the figure, a million simulated orders with $\alpha = 1.6$ still sit slightly
+   below the exact curve at long lags, while with $\alpha = 2.5$ they match it.
+3. *Business time.* A bucket $j$ with activity $u_j$ (mean 1) must receive on average $2\lambda_{MO}u_j \cdot 300$
+   noise orders. The right panel counts them in the simulator itself, with the medium group's curve. The last
+   bucket, 15:55–16:00, carries 13 to 16 times the average activity in all three groups; the experiments' orders run
+   from 10:00 to 10:45, so it never matters for them.
+
+![Run lengths, the exact sign autocorrelation and business-time arrivals against simulation](../figures/sim_known_answers.png)
+
+The calibrated exponents ($\alpha$ = 1.92–1.96) give an autocorrelation of noise *orders* of 0.41–0.42 at lag 1 by
+the formula. The moment the calibration targets is the autocorrelation of *prints*, 0.44–0.54 in the simulator: an
+order that walks the book prints several trades of the same sign.
+
 ## 2.2 Common random numbers
 
 Each process (each side's providers, noise flow, informed flow, quote revision, value shocks, latency jitter) draws
@@ -82,6 +108,44 @@ Untargeted moments are kept back as checks: 1-minute volatility, share of one-ti
 never used in the iteration, is in `reports/CALIBRATION.md`. Known misses: the immediate (1 s) response is too small
 in the tick and medium presets, one-tick spreads are rarer than in TAQ, the wide preset revises its best quotes
 2.4 times as often as TAQ shows, and the lag-5 sign autocorrelation is 51–61% of the measured value.
+
+![Simulated moments on fresh seeds divided by their TAQ targets, by group](../figures/calibration_fit.png)
+
+**Why a fixed-point iteration and not a library optimiser.** Each evaluation of the moments is a simulation of
+36 market-hours (12 seeds × 3 hours), and the moments jump when a small parameter change reorders two events, so
+gradient-based or finite-difference optimisers (SciPy's `least_squares`, say) have no smooth function to work with.
+The iteration needs no derivatives: each parameter is nudged by the error of the moment it controls most
+(multiplicatively for rates and volatilities, additively for the band and $\alpha$), damped by 0.7 so that coupled
+moments do not make it oscillate, until every moment is within 3%. The price is that it finds *a* parameter set that
+matches, not necessarily the one that generated the data, which is the next check.
+
+**A known answer: recovering parameters that are known.** `scripts/calibration_recovery.py` takes each preset's
+fitted parameters $\theta^*$, simulates their six targeted moments, and calibrates again from the usual starting
+values. With the targets simulated on the iteration's own seeds, $\theta^*$ reproduces them exactly, so it is a
+fixed point (`test_calibration_stops_at_the_parameters_that_made_the_targets`) and the correct answer is known; with
+targets from fresh seeds, they carry sampling noise as real targets do. Error at the point where the 3% rule stops:
+
+| | tick (same / fresh seeds) | medium (same / fresh seeds) | wide (same / fresh seeds) |
+|---|---|---|---|
+| band $b_0$ (ticks) | +0.00 / +0.00 | -0.07 / -0.08 | -0.40 / -0.92 |
+| $\lambda_{LO}$ | +2.8% / +1.0% | -4.5% / -1.2% | -9.4% / -17.5% |
+| $\lambda_{MO}$ | -0.3% / -0.5% | +0.3% / -0.7% | -0.3% / -0.3% |
+| $\sigma$ | +77.4% / +78.3% | -1.9% / +2.3% | -4.0% / -8.1% |
+| $\lambda_p$ | -1.3% / -13.2% | +6.7% / +5.4% | -1.5% / +16.3% |
+| $\alpha$ | -1.0% / +0.0% | -2.9% / +1.2% | +0.0% / +0.5% |
+| stops at evaluation | 7 / 7 | 4 / 6 | 9 / 7 |
+
+(true bands: 0, 1.48 and 11.25 ticks.) The noise rate and the run exponent come back within 3% every time. The band,
+the limit-order rate and the permanent impact trade off against each other: in the wide preset, a band 0.9 ticks
+narrower with 17.5% fewer limit orders gives the same spread and depth to within 3%. The fundamental volatility
+$\sigma$ of the **tick-constrained preset is not identified**: it comes back 77–78% too high while every targeted
+moment matches. There $\sigma\sqrt{300\,\text{s}}$ = 0.42 ticks against a measured 5-minute volatility of 1.75
+ticks, so the diffusion supplies about 6% of the 5-minute variance (85% and 68% in the medium and wide presets) and
+order flow the rest; the moment barely responds to $\sigma$. The split of that preset's volatility between
+fundamental moves and order flow, and with it how often quotes go stale against the hidden value, is therefore an
+assumption rather than a fitted quantity.
+
+![The iteration on synthetic targets: largest moment error and each parameter relative to the truth](../figures/calibration_recovery.png)
 
 ## 2.4 What the model leaves out
 

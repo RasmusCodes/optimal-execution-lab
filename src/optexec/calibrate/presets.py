@@ -1,4 +1,4 @@
-"""Simulator presets calibrated to the training period of the TAQ sample (docs/tutorial/02_simulator.md, §6).
+"""Simulator presets calibrated to the training period of the TAQ sample (docs/tutorial/02_simulator.md, §2.3).
 
 Groups. The 30 stocks fall into three microstructure regimes, defined by their *training-period* median quoted
 spread: tick-constrained (<= 1.5 ticks: the one-cent tick binds, queues are long), medium (1.5-10 ticks) and wide
@@ -8,15 +8,17 @@ passive orders fare.
 Method of moments. For each group the targets are medians across its stocks of per-stock medians over training
 days. A damped fixed-point iteration adjusts one parameter per *targeted* moment,
 
-    spread           <- lp_band (providers' minimum distance from value)
-    touch depth      <- lo_rate (limit-order arrival rate)
-    lit trade rate   <- mo_rate (noise market orders)
-    5-minute mid sd  <- sigma   (fundamental diffusion)
-    300-s response   <- perm_impact (permanent impact per uninformed share)
+    spread                    <- lp_band      (providers' minimum distance from value)
+    touch depth               <- lo_rate      (limit-order arrival rate)
+    lit trade rate            <- mo_rate      (noise market orders; informed rate = 0.1 x mo_rate)
+    5-minute mid sd           <- sigma        (fundamental diffusion)
+    60-s response per trade   <- perm_impact  (permanent impact per uninformed share)
+    lag-1 sign autocorrel.    <- mo_run_alpha (Pareto exponent of noise-order runs)
 
-while the 1-minute sd, the probability of a one-tick spread, the quote-update rate and the 1-s and 60-s responses
-are *not* targeted and serve as checks of the model. Every evaluation uses the same simulation seeds (common
-random numbers), so the iteration is deterministic.
+while the 1-minute sd, the share of one-tick spreads, the quote-update rate, the 1-s and 300-s responses, the mean
+trade size and the lag-5 sign autocorrelation are *not* targeted and serve as checks of the model. Every evaluation
+uses the same simulation seeds (common random numbers), so the iteration is deterministic.
+scripts/calibration_recovery.py checks the method on synthetic targets whose parameters are known.
 """
 from __future__ import annotations
 
@@ -133,8 +135,12 @@ def initial_params(name: str, t: dict) -> MarketParams:
 
 
 def calibrate(name: str, t: dict, n_iter: int = 16, seeds=tuple(range(101, 113)), hours: float = 3.0,
-              verbose: bool = True) -> tuple[MarketParams, list[dict]]:
-    p = initial_params(name, t)
+              verbose: bool = True, p0: MarketParams | None = None,
+              tol: float = 0.03) -> tuple[MarketParams, list[dict]]:
+    """Damped fixed-point iteration from ``p0`` (default: ``initial_params``); stops once every targeted moment is
+    within ``tol`` (relative) of its target or after ``n_iter`` evaluations. Returns the parameters and the history
+    (parameters and simulated moments at each evaluation)."""
+    p = initial_params(name, t) if p0 is None else p0
     hist = []
     damp = 0.7
     for it in range(n_iter):
@@ -145,7 +151,7 @@ def calibrate(name: str, t: dict, n_iter: int = 16, seeds=tuple(range(101, 113))
                      "max_rel_err": max(abs(v) for v in err.values())})
         if verbose:
             print(f"  [{name}] it {it}: " + "  ".join(f"{k} {m[k]:.3g}/{t[k]:.3g}" for k in TARGETED), flush=True)
-        if max(abs(v) for v in err.values()) < 0.03:
+        if max(abs(v) for v in err.values()) < tol:
             break
         band = max(0.0, p.lp_band + damp * 0.5 * (t["spread_ticks"] - m["spread_ticks"]))
         lo_rate = p.lo_rate * (t["depth"] / max(m["depth"], 1.0)) ** damp
