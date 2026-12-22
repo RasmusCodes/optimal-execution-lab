@@ -8,9 +8,11 @@ in basis points of the arrival notional $XP_0$, where $P_0$ is the mid when the 
 
 ## Implementation shortfall and its decomposition
 
-For fills $(p_k, q_k)$ with pre-trade mids $m_k$, residual $R$ and end mid $P_{\text{end}}$:
-$$\mathrm{IS} = \underbrace{s\sum_k q_k(p_k - m_k)}_{\text{spread}} + \underbrace{s\sum_k q_k(m_k - P_0)}_{\text{drift}}
-+ \text{fees} + \underbrace{sR(P_{\text{end}} - P_0)}_{\text{opportunity}} .$$
+For fills $(p_k, q_k)$ with pre-trade mids $m_k$, residual $R$ and end mid $`P_{\text{end}}`$:
+```math
+\mathrm{IS} = \underbrace{s\sum_k q_k(p_k - m_k)}_{\text{spread}} + \underbrace{s\sum_k q_k(m_k - P_0)}_{\text{drift}}
++ \text{fees} + \underbrace{sR(P_{\text{end}} - P_0)}_{\text{opportunity}} .
+```
 * **Spread**: what each fill paid relative to the mid just before it. Positive for market orders (half the spread
   plus any book walking), negative for passive fills (the spread is earned).
 * **Drift**: how far the mid had moved since arrival at each fill, from the order's own impact and from the market.
@@ -43,7 +45,9 @@ mid, not at what buying them would have cost ($2.40 more in spread and fee). Eve
 
 Because every random stream is shared between runs with the same seed (common random numbers), the simulator can
 run the *same market without the order*. The difference between the two mid paths is its causal impact:
-$$\text{impact cost} = s\sum_k q_k(m_k - m_k^{\text{cf}}),\qquad \text{timing cost} = s\sum_k q_k(m^{\text{cf}}_k - P_0),$$
+```math
+\text{impact cost} = s\sum_k q_k(m_k - m_k^{\text{cf}}),\qquad \text{timing cost} = s\sum_k q_k(m^{\text{cf}}_k - P_0),
+```
 with impact + timing = drift (test). Impact at the end of the order and 5 and 15 minutes later measures how much of
 it is permanent. No historical backtest can measure this; it is the main reason to use a simulator.
 
@@ -72,7 +76,7 @@ learning environment's per-step rewards add up to minus the engine's shortfall (
 | Completion before cleanup | share of the order done before the horizon |
 | Markout at $h$ | $s(m(t_k + h) - p_k)/P_0$, volume-weighted; negative after passive fills = adverse selection |
 | Execution time | time to the last fill |
-| Risk-adjusted cost | $\mathbb E[\mathrm{IS}] + \lambda\,\mathrm{Var}[\mathrm{IS}]$ with $\lambda = 0.01$/bp; CARA certainty equivalent |
+| Risk-adjusted cost | $`\mathbb E[\mathrm{IS}] + \lambda\,\mathrm{Var}[\mathrm{IS}]`$ with $\lambda = 0.01$/bp; CARA certainty equivalent |
 
 Comparisons are always **paired**: the same seed (or the same historical stock-day and start time) for every
 strategy, so market noise that is common to all strategies cancels in the difference.

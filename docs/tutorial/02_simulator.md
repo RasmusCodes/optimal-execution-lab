@@ -14,14 +14,16 @@ model, so the model is calibrated to real data and its misses are reported.
 ## 2.1 The model
 
 **Hidden value.** In ticks,
-$$V(t) = V_0 + \sigma W(t) + \lambda_p U(t),$$
+```math
+V(t) = V_0 + \sigma W(t) + \lambda_p U(t),
+```
 $W$ a Brownian motion and $U$ the cumulative signed volume of *uninformed* market orders, the trader's included: the market
 cannot tell uninformed from informed flow, so it updates on all of it (Kyle, chapter 3). $V$ is what informed
 traders know and what liquidity providers anchor to.
 
 **Order flow** (independent Poisson clocks, each with its own random stream):
 
-1. *Liquidity providers*, rate $\lambda_{LO}$ per side. A buy order is placed $i$ ticks below the best ask,
+1. *Liquidity providers*, rate $`\lambda_{LO}`$ per side. A buy order is placed $i$ ticks below the best ask,
    $i\sim p_i\propto e^{-i/\ell}$ (Cont, Stoikov & Talreja 2010: placement relative to the opposite quote, so
    $i=1$ narrows a wide spread), but never above $V - b$, where each provider's band $b\sim U(b_0/2, 3b_0/2)$.
    Each order gets an exponential lifetime (hazard $\theta$); if still resting then, it is cancelled.
@@ -29,14 +31,14 @@ traders know and what liquidity providers anchor to.
    on the wrong side of their band. Without this the book lags $V$ for minutes and prices trend artificially
    (the first version of the simulator did exactly that: its 5-minute volatility was 40% above $\sqrt5$ times the
    1-minute volatility).
-3. *Noise traders* send market orders at total rate $2\lambda_{MO}$ in **same-side runs of Pareto length**,
+3. *Noise traders* send market orders at total rate $`2\lambda_{MO}`$ in **same-side runs of Pareto length**,
    $P(L\ge l) = l^{-\alpha}$. Split orders make trade signs persistent with slowly decaying autocorrelation
    $C(n)\sim n^{-(\alpha-1)}$ (Lillo, Mike & Farmer 2005).
 4. *Informed traders* arrive at rate $\lambda_I$ and buy only if $V$ exceeds the ask by a threshold (sell
    symmetrically): they pick off stale quotes, including the trader's.
 
 **Why persistence was necessary.** With independent signs and a per-trade impact $g$, the variance that order flow
-adds over a window of length $t$ is $g^2\,r\,\mathbb E[s^2]\,t$ (rate $r$, sizes $s$). For the tick-constrained
+adds over a window of length $t$ is $`g^2\,r\,\mathbb E[s^2]\,t`$ (rate $r$, sizes $s$). For the tick-constrained
 stocks, the measured per-trade response ($g\approx0.26$ ticks per print) then implies *more* 5-minute volatility than
 those stocks have, whatever $\sigma$ is. For a sign process with autocorrelation $C$, the measured response
 $R\approx g\sum_n C(n)$ while the variance grows only like $g^2\sum C$: persistent flow lets a large response
@@ -44,7 +46,7 @@ coexist with modest volatility (the "efficiency paradox" of Bouchaud et al.). A 
 correlation (0.47) but decayed to almost zero by lag 5; Pareto runs with $\alpha\approx1.6$ reproduce the whole
 measured profile (0.47, 0.37, 0.24, 0.16, 0.08 at lags 1, 2, 5, 10, 20).
 
-**Intraday pattern.** All background clocks run in business time $\beta(t) = \int_0^tu(s)\,ds$, with $u$ the
+**Intraday pattern.** All background clocks run in business time $`\beta(t) = \int_0^tu(s)\,ds`$, with $u$ the
 training-period intraday volume curve of the stock group (5-minute buckets). Generating arrivals at constant rate in
 $\beta$ and mapping back to clock time is exact for a time-inhomogeneous Poisson process, and keeps the random
 streams aligned across runs (thinning would not).
@@ -57,13 +59,15 @@ against it (`tests/test_sim_exec.py`, figure below).
 2. *Sign autocorrelation.* Each run's side is a fair coin, independent of earlier runs (`SignRuns`), so two orders
    $n$ apart are correlated only when they fall in the same run. In a stationary sequence of runs a run of length
    $L$ contains $(L-n)^+$ such pairs out of $L$ positions, so
-   $$C(n) = \frac{\mathbb E[(L-n)^+]}{\mathbb E[L]} = \frac{\sum_{k>n}P(L\ge k)}{\sum_{k\ge1}P(L\ge k)}
-   = \frac{\zeta(\alpha, n+1)}{\zeta(\alpha)} \approx \frac{n^{-(\alpha-1)}}{(\alpha-1)\,\zeta(\alpha)},$$
-   with $\zeta(\alpha, q) = \sum_{k\ge0}(k+q)^{-\alpha}$ the Hurwitz zeta function (SciPy's `zeta`). For
+
+   $`\displaystyle C(n) = \frac{\mathbb E[(L-n)^+]}{\mathbb E[L]} = \frac{\sum_{k>n}P(L\ge k)}{\sum_{k\ge1}P(L\ge k)}
+   = \frac{\zeta(\alpha, n+1)}{\zeta(\alpha)} \approx \frac{n^{-(\alpha-1)}}{(\alpha-1)\,\zeta(\alpha)},`$
+
+   with $`\zeta(\alpha, q) = \sum_{k\ge0}(k+q)^{-\alpha}`$ the Hurwitz zeta function (SciPy's `zeta`). For
    $1<\alpha<2$ the runs have a finite mean but infinite variance, which is what makes the memory long, and also
    what makes it hard to measure: in the figure, a million simulated orders with $\alpha = 1.6$ still sit slightly
    below the exact curve at long lags, while with $\alpha = 2.5$ they match it.
-3. *Business time.* A bucket $j$ with activity $u_j$ (mean 1) must receive on average $2\lambda_{MO}u_j \cdot 300$
+3. *Business time.* A bucket $j$ with activity $u_j$ (mean 1) must receive on average $`2\lambda_{MO}u_j \cdot 300`$
    noise orders. The right panel counts them in the simulator itself, with the medium group's curve. The last
    bucket, 15:55–16:00, carries 13 to 16 times the average activity in all three groups; the experiments' orders run
    from 10:00 to 10:45, so it never matters for them.
@@ -120,8 +124,8 @@ moments do not make it oscillate, until every moment is within 3%. The price is 
 matches, not necessarily the one that generated the data, which is the next check.
 
 **A known answer: recovering parameters that are known.** `scripts/calibration_recovery.py` takes each preset's
-fitted parameters $\theta^*$, simulates their six targeted moments, and calibrates again from the usual starting
-values. With the targets simulated on the iteration's own seeds, $\theta^*$ reproduces them exactly, so it is a
+fitted parameters $`\theta^*`$, simulates their six targeted moments, and calibrates again from the usual starting
+values. With the targets simulated on the iteration's own seeds, $`\theta^*`$ reproduces them exactly, so it is a
 fixed point (`test_calibration_stops_at_the_parameters_that_made_the_targets`) and the correct answer is known; with
 targets from fresh seeds, they carry sampling noise as real targets do. Error at the point where the 3% rule stops:
 
@@ -139,7 +143,7 @@ targets from fresh seeds, they carry sampling noise as real targets do. Error at
 the limit-order rate and the permanent impact trade off against each other: in the wide preset, a band 0.9 ticks
 narrower with 17.5% fewer limit orders gives the same spread and depth to within 3%. The fundamental volatility
 $\sigma$ of the **tick-constrained preset is not identified**: it comes back 77–78% too high while every targeted
-moment matches. There $\sigma\sqrt{300\,\text{s}}$ = 0.42 ticks against a measured 5-minute volatility of 1.75
+moment matches. There $`\sigma\sqrt{300\,\text{s}}`$ = 0.42 ticks against a measured 5-minute volatility of 1.75
 ticks, so the diffusion supplies about 6% of the 5-minute variance (85% and 68% in the medium and wide presets) and
 order flow the rest; the moment barely responds to $\sigma$. The split of that preset's volatility between
 fundamental moves and order flow, and with it how often quotes go stale against the hidden value, is therefore an

@@ -19,6 +19,11 @@ not just results; the interactive terminal (`web/`) lets you move the parameters
 
 **Suggested order for a first reading:** 1 → 4 → 3 → 6 → 2 → 5 → 7 → 8 → 9.
 
+The chapters are written for GitHub, which reads markdown before it looks for math: displayed equations are
+` ```math ` blocks, and inline formulas that contain characters markdown would act on are written `` $`...`$ ``.
+`python scripts/check_math_rendering.py` renders every chapter through GitHub's Markdown API and checks that each
+formula reaches the renderer exactly as written (it needs the GitHub CLI, `gh`, logged in).
+
 ## Notation
 
 | Symbol | Meaning |

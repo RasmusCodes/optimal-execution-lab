@@ -215,7 +215,8 @@ tests/              97 tests: differential order book, known-answer theory check
                     invariants, the tutorial's worked examples, calibration fixed point, own-order handling,
                     predators, TAQ size units, the E5 step-ahead detector, the statistics (against SciPy) and the
                     DuckDB views
-scripts/            data pull, calibration, training, experiments, reports, exports, web build
+scripts/            data pull, calibration, training, experiments, reports, exports, web build, the tutorial's
+                    math check (every formula as GitHub renders it)
 docs/tutorial/      nine chapters of derivations; docs/figures/ their figures
 docs/               PREREGISTRATION.md, DATA.md, API.md
 results/            calibration, empirical aggregates, learned policies, experiment rows (gzipped CSV), summaries, qros manifests

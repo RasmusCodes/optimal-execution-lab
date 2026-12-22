@@ -3,38 +3,44 @@
 **Code:** `src/optexec/rl/dqn.py` · **Tests:** `tests/test_mdp_rl.py::test_dqn_*`
 
 Tabular Q-learning needs a coarse grid of states. A deep Q-network replaces the table by a function
-$Q_\theta(s,\cdot)$, here a multilayer perceptron fed with the continuous features of chapter 7.3, so nearby
+$`Q_\theta(s,\cdot)`$, here a multilayer perceptron fed with the continuous features of chapter 7.3, so nearby
 states share what they learn (Mnih et al. 2015; for execution, Ning, Lin & Jaimungal 2018).
 
 ## 9.1 The network and backpropagation
 
-Layers $z_\ell = h_{\ell-1}W_\ell + b_\ell$, $h_\ell = \max(z_\ell, 0)$ (ReLU) for hidden layers, linear output
+Layers $`z_\ell = h_{\ell-1}W_\ell + b_\ell`$, $`h_\ell = \max(z_\ell, 0)`$ (ReLU) for hidden layers, linear output
 $q = z_L$ with one unit per action. For a minibatch and a loss $\mathcal L$, the chain rule gives, layer by layer
 from the top,
-$$\delta_L = \frac{\partial\mathcal L}{\partial z_L},\qquad
+```math
+\delta_L = \frac{\partial\mathcal L}{\partial z_L},\qquad
 \frac{\partial\mathcal L}{\partial W_\ell} = h_{\ell-1}^{\!\top}\delta_\ell,\qquad
 \frac{\partial\mathcal L}{\partial b_\ell} = \mathbf 1^{\!\top}\delta_\ell,\qquad
-\delta_{\ell-1} = \big(\delta_\ell W_\ell^{\!\top}\big)\odot\mathbb 1[z_{\ell-1} > 0].$$
+\delta_{\ell-1} = \big(\delta_\ell W_\ell^{\!\top}\big)\odot\mathbb 1[z_{\ell-1} > 0].
+```
 `MLP.backward` is exactly these four lines. Weights start with He initialisation,
 $W\sim\mathcal N(0, 2/\text{fan-in})$, which keeps the variance of ReLU activations constant across layers.
 
 ## 9.2 The temporal-difference loss
 
 For a transition $(s,a,r,s')$ the Double-DQN target (van Hasselt, Guez & Silver 2016) is
-$$y = r + \gamma(1-\text{done})\,Q_{\bar\theta}\big(s', \arg\max_{a'}Q_\theta(s',a')\big):$$
+```math
+y = r + \gamma(1-\text{done})\,Q_{\bar\theta}\big(s', \arg\max_{a'}Q_\theta(s',a')\big):
+```
 the *online* network chooses the next action and the *target* network $\bar\theta$ (a periodic copy) evaluates it.
-Separating choice and evaluation removes most of the upward bias of $\max_{a'}$ over noisy estimates. The loss is
-the Huber function of the error $e = Q_\theta(s,a) - y$,
-$$\ell(e) = \begin{cases}\tfrac12e^2 & |e|\le\delta\\ \delta(|e| - \tfrac12\delta) & |e|>\delta\end{cases},\qquad
-\ell'(e) = \mathrm{clip}(e, -\delta, \delta),$$
+Separating choice and evaluation removes most of the upward bias of $`\max_{a'}`$ over noisy estimates. The loss is
+the Huber function of the error $`e = Q_\theta(s,a) - y`$,
+```math
+\ell(e) = \begin{cases}\tfrac12e^2 & |e|\le\delta\\ \delta(|e| - \tfrac12\delta) & |e|>\delta\end{cases},\qquad
+\ell'(e) = \mathrm{clip}(e, -\delta, \delta),
+```
 quadratic near zero and linear in the tails, so a rare huge shortfall (a price jump) cannot blow up a gradient.
 Only the output unit of the action taken receives a gradient: $\delta_L[i, a_i] = \ell'(e_i)/B$.
 
 ## 9.3 Adam
 
-With gradient $g_t$: $m_t = \beta_1m_{t-1} + (1-\beta_1)g_t$, $v_t = \beta_2v_{t-1} + (1-\beta_2)g_t^2$,
+With gradient $g_t$: $`m_t = \beta_1m_{t-1} + (1-\beta_1)g_t`$, $`v_t = \beta_2v_{t-1} + (1-\beta_2)g_t^2`$,
 bias corrections $\hat m_t = m_t/(1-\beta_1^t)$, $\hat v_t = v_t/(1-\beta_2^t)$ (the averages start at zero), and
-$\theta_t = \theta_{t-1} - \alpha\,\hat m_t/(\sqrt{\hat v_t} + \epsilon)$: a per-parameter step that is roughly
+$`\theta_t = \theta_{t-1} - \alpha\,\hat m_t/(\sqrt{\hat v_t} + \epsilon)`$: a per-parameter step that is roughly
 invariant to the gradient's scale.
 
 ## 9.4 Stabilisers and why they matter
