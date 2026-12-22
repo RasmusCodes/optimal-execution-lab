@@ -107,7 +107,7 @@ DP policy (200,000 paths) equals the value function's prediction within 4 standa
 
 **Why this reward.** Write $Q_j$ for the shares filled in step $j$. The shortfall's drift term telescopes:
 ```math
-\sum_k q_k(m_{j(k)} - P_0) = \sum_j Q_j(m_j - m_0) = \sum_j Q_j\sum_{i<j}(m_{i+1}-m_i)
+\sum_k q_k(m_{j(k)} - P_0) = \sum_j Q_j(m_j - m_0) = \sum_j Q_j\sum_{i < j}(m_{i+1}-m_i)
 = \sum_i (m_{i+1} - m_i)\sum_{j>i}Q_j = \sum_i R_{i+1}(m_{i+1}-m_i).
 ```
 Hence $\sum_j r_j = -\mathrm{IS}$ **exactly** (in bps), so maximising expected return is minimising expected

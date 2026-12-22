@@ -47,7 +47,7 @@ market cannot tell. This is the justification for the simulator's permanent impa
 Trade signs are persistent (traders split large orders), yet prices are close to a random walk. Bouchaud, Gefen,
 Potters & Wyart (2004) reconcile the two with a decaying impact kernel: the mid before trade $n$ is
 ```math
-m_n = \sum_{j<n}G_0(n-j)\,\varepsilon_j + \text{noise}.
+m_n = \sum_{j < n}G_0(n-j)\,\varepsilon_j + \text{noise}.
 ```
 Multiplying $`m_{n+\ell} - m_n`$ by $\varepsilon_n$ and taking expectations with
 $`C(j) = \mathbb E[\varepsilon_n \varepsilon_{n+j}]`$:
@@ -68,7 +68,7 @@ In a block-shaped book of depth $q$ shares per price unit that refills at rate $
 the price by $n/q$ and that displacement decays like $e^{-\rho t}$: the propagator $G(t) = e^{-\rho t}/q$. For trades
 $n_1,\dots,n_N$ at times $t_1,\dots,t_N$, each trade pays the impact left by earlier trades plus half its own:
 ```math
-C(n) = \sum_k n_k\Big(\sum_{j<k}G(t_k - t_j)n_j + \tfrac12G(0)n_k\Big) = \tfrac12\,n^\top\Gamma n,\qquad
+C(n) = \sum_k n_k\Big(\sum_{j < k}G(t_k - t_j)n_j + \tfrac12G(0)n_k\Big) = \tfrac12\,n^\top\Gamma n,\qquad
 \Gamma_{kj} = G(|t_k - t_j|).
 ```
 Minimising subject to $\mathbf 1^\top n = X$ (Lagrange multiplier $\mu$): $\Gamma n = \mu\mathbf 1$, so

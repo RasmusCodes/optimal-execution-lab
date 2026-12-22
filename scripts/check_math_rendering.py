@@ -5,7 +5,8 @@ GitHub parses markdown before it looks for math, so inside ordinary $...$ and $$
 becomes a list item, and a formula that spans a line break is not recognised. The tutorial therefore writes display
 math as ```math blocks and any inline formula with such characters as $`...`$; both are code to markdown and reach
 the math renderer verbatim. One exception: inside a list item that also has inline math, GitHub shows a ```math block
-as code, so a displayed formula there is written as its own paragraph $`\\displaystyle ...`$.
+as code, so a displayed formula there is written as its own paragraph $`\\displaystyle ...`$. And in a displayed
+formula the page reads '<' followed by a letter as the start of an HTML tag, so write j < k with spaces.
 
 This script renders each file through GitHub's Markdown API (`gh api markdown`, so the GitHub CLI must be logged in)
 and reports (1) formulas that were not recognised: a '$' left in the text that is not a price, or a ```math block
@@ -23,17 +24,21 @@ import json
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def render(text: str) -> str:
-    r = subprocess.run(["gh", "api", "markdown", "--input", "-"], capture_output=True, text=True, encoding="utf-8",
-                       input=json.dumps({"text": text, "mode": "gfm", "context": "RasmusCodes/optimal-execution-lab"}))
-    if r.returncode:
-        raise SystemExit(f"gh api markdown failed: {r.stderr.strip()}")
-    return r.stdout
+def render(text: str, tries: int = 4) -> str:
+    payload = json.dumps({"text": text, "mode": "gfm", "context": "RasmusCodes/optimal-execution-lab"})
+    for attempt in range(tries):
+        r = subprocess.run(["gh", "api", "markdown", "--input", "-"], capture_output=True, text=True,
+                           encoding="utf-8", input=payload)
+        if r.returncode == 0:
+            return r.stdout
+        time.sleep(2 + 3 * attempt)                          # network hiccups (TLS timeouts) are common
+    raise SystemExit(f"gh api markdown failed: {r.stderr.strip()}")
 
 
 def squash(s: str) -> str:
@@ -50,6 +55,9 @@ def check(path: Path) -> tuple[int, list[str], list[str]]:
         inner = tex[2:-2] if tex.startswith("$$") and tex.endswith("$$") else tex[1:-1]
         if squash(inner) not in squash(src):
             changed.append(re.sub(r"\s+", " ", inner)[:120])
+        # seen on github.com, not in the API's HTML: in a displayed formula the page parses '<' + letter as a tag
+        elif tex.startswith("$$") and re.search(r"<[A-Za-z/!?]", inner):
+            changed.append("'<' before a letter (the page reads a tag): " + re.sub(r"\s+", " ", inner)[:80])
     rest = re.sub(r"<math-renderer.*?</math-renderer>", "M", out, flags=re.S)
     missed = []
     for m in re.finditer(r'<pre lang="math".*?</pre>', rest, flags=re.S):    # a ```math block GitHub left as code
