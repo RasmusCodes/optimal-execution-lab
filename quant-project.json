@@ -1,5 +1,5 @@
 {
-  "schema": "rasmusquant.project/1",
+  "schema": "rasmuscodes.project/1",
   "name": "optimal-execution-lab",
   "title": "Optimal Execution Lab",
   "summary": "How to execute a large order in an illiquid stock: an order-book simulator calibrated to TAQ data for 30 illiquid US stocks, classical and learned execution algorithms, stochastic control and dynamic programming, pre-registered experiments and a historical replay on TAQ.",

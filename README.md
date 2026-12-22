@@ -241,7 +241,7 @@ they are corrected where the data are loaded ([docs/DATA.md](docs/DATA.md)).
 manifest (package and model version, git commit, UTC timestamps, seeds, data provenance); `results/summary/` holds the
 hypothesis table and per-strategy summaries in JSON and CSV; `results/qros/` holds one
 [quant-research-os](https://github.com/RasmusCodes/quant-research-os) run manifest per experiment, preset and
-strategy. Nothing here requires the central platform to run.
+strategy. The project runs on its own.
 
 ## Limitations
 
