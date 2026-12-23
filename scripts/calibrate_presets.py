@@ -1,6 +1,7 @@
 """Fit the three simulator presets to training-period TAQ moments -> results/calibration/presets.json."""
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import time
@@ -45,4 +46,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     main()

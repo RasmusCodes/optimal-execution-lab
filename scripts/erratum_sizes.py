@@ -23,6 +23,7 @@ Run after scripts/taq_stats.py and scripts/replay_params.py have been re-run on 
 """
 from __future__ import annotations
 
+import argparse
 import io
 import json
 import subprocess
@@ -136,7 +137,9 @@ def prebreak(n_days: int = 15, workers: int = 12) -> None:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["prebreak"]:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("part", nargs="?", choices=["prebreak"], help="run only part 6 (a replay, a few minutes)")
+    if ap.parse_args().part == "prebreak":
         prebreak()
     else:
         main()

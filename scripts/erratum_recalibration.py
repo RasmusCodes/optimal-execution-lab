@@ -16,6 +16,7 @@ learned policies' replay rows change with the recalibration).
 """
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import sys
@@ -218,4 +219,7 @@ def after() -> None:
 
 
 if __name__ == "__main__":
-    {"before": before, "before-replay": before_replay, "empty-book": empty_book, "after": after}[sys.argv[1]]()
+    steps = {"before": before, "before-replay": before_replay, "empty-book": empty_book, "after": after}
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("step", choices=list(steps))
+    steps[ap.parse_args().step]()

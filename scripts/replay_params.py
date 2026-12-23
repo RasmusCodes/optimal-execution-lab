@@ -1,6 +1,7 @@
 """Per-stock replay parameters from training-day statistics -> results/calibration/replay_params.json."""
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -25,4 +26,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     main()

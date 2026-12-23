@@ -5,6 +5,7 @@ web/data/*.json (aggregated results with provenance). Run after experiments to r
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import json
 import math
@@ -171,4 +172,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     main()

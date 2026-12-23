@@ -16,6 +16,7 @@ everything else at theta*, for 16 evaluations without early stopping. Two versio
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import time
@@ -85,4 +86,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     main()
