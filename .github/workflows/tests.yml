@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ["3.12", "3.13"]
+        python: ["3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -26,6 +26,8 @@ jobs:
         run: python -m pytest -q -m "not slow"
       - name: Command line smoke test
         run: python -m optexec run --preset wide --strategy is --seed 1 --horizon 600
+      - name: Published result rows match their schema
+        run: python scripts/check_schema.py
 
   torch:
     runs-on: ubuntu-latest

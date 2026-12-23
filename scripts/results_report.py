@@ -59,6 +59,25 @@ def f1(x, d=1):
     return "n/a" if x is None or (isinstance(x, float) and not math.isfinite(x)) else f"{x:,.{d}f}"
 
 
+def no_arrival_price(d: pd.DataFrame | None) -> list[dict]:
+    """Seeds whose simulated book was empty on both sides as the order arrived, per preset and condition: there is
+    no arrival price, the costs are empty, and every analysis leaves the seed out for all strategies alike."""
+    if d is None:
+        return []
+    out = []
+    for (pr, cond), g in d[d.is_bps.isna()].groupby(["preset", "cond"]):
+        cell = d[(d.preset == pr) & (d.cond == cond)]
+        seeds = sorted(set(g.seed.astype(int)))
+        if len(g) != len(seeds) * cell.strategy_key.nunique():
+            raise ValueError(f"{pr} {cond}: a seed lacks the arrival price for some strategies only")
+        out.append({"preset": pr, "cond": cond, "seeds": seeds, "of": cell.seed.nunique(), "orders": len(g)})
+    return out
+
+
+def _seeds(c: dict) -> str:
+    return f"seed{'s' if len(c['seeds']) > 1 else ''} {', '.join(map(str, c['seeds']))}"
+
+
 def savefig(fig, name, rect=None):
     """rect: the tight_layout box, leaving room for a figure-level legend outside the axes."""
     FIG.mkdir(parents=True, exist_ok=True)
@@ -1209,9 +1228,14 @@ def main() -> None:
 
     # ------------------------------------------------------------------ E3 robustness
     if E3 is not None and E1 is not None:
+        gone = no_arrival_price(E3)
         out += ["## E3. Robustness: one market condition changed at a time (SIMULATION, 200 seeds)", "",
                 "Mean shortfall (bps). Columns change one condition from the base: volatility, liquidity (limit-order "
-                "rate), informed flow, latency, horizon. RL policies were trained on base conditions only.", ""]
+                "rate), informed flow, latency, horizon. RL policies were trained on base conditions only."
+                + ("" if not gone else " Seeds whose simulated book was empty on both sides as the order arrived have "
+                   "no arrival price and are left out for every strategy: "
+                   + "; ".join(f"{c['preset']} `{c['cond']}`, {_seeds(c)} ({c['of'] - len(c['seeds'])} of "
+                               f"{c['of']} seeds remain)" for c in gone) + "."), ""]
         taus = []
         for pr in PRESETS:
             base = E1[(E1.preset == pr) & (E1.seed <= 200)].groupby("strategy_key").is_bps.mean()
@@ -1357,6 +1381,14 @@ def main() -> None:
         f = RES / "tuning" / f"adaptive_{pr}.json"
         if f.exists() and str(json.loads(f.read_text(encoding="utf-8"))["selected"].get("imb_take")) in ("inf", "Infinity"):
             off.append(pr)
+    prereg = (("V1", V1), ("E1", E1), ("E2", E2), ("E3", E3), ("E4", E4))
+    gone_eval = [(name, c) for name, d in prereg for c in no_arrival_price(d)]
+    eval_gone = ("" if not gone_eval else
+                 f" In the evaluation the same happened to {sum(c['orders'] for _, c in gone_eval):,} of the "
+                 f"{sum(len(d) for _, d in prereg if d is not None):,} pre-registered simulator orders ("
+                 + "; ".join(f"{name} {c['preset']} `{c['cond']}`, {_seeds(c)}" for name, c in gone_eval)
+                 + "): their costs are empty in the published rows, and every analysis leaves those seeds out for "
+                 "all strategies alike.")
     size_dev = []
     if (RES / "erratum" / "sizes_targets.csv").exists():
         t = pd.read_csv(RES / "erratum" / "sizes_targets.csv").set_index("group")
@@ -1373,7 +1405,7 @@ def main() -> None:
                        "- **Episodes without an arrival price** (simulated book empty on both sides at the start; "
                        "medium preset only) are skipped when the learned policies are trained and validated (dated note "
                        "of 2026-12-11 in the amendment); a first oel-3 training run that included them was discarded "
-                       "before anything was evaluated."]
+                       "before anything was evaluated." + eval_gone]
                       if MODEL_VERSION not in ("oel-1", "oel-2") else
                       ["- **Simulator not recalibrated after the size correction:** its depth targets were too high by "
                        + ", ".join(f"{e[g]:.0%} ({g})" for g in PRESETS) + "; V1 and E1-E4 were not re-run."]),

@@ -93,8 +93,8 @@ FROM taq_quotes WHERE ask > bid AND bid > 0 GROUP BY ALL ORDER BY sym, date;
 | `results/summary/hypotheses.csv` | CSV | the hypothesis table |
 | `results/summary/hypotheses_e4.csv` | CSV | the E4 family H7a-H7e (30 tests, Holm-corrected together) |
 | `results/erratum/*` | CSV | the oel-1 means read from git history, the hypotheses before the correction, and the peg diagnostic on training seeds (`scripts/erratum_oel2.py`) |
-| `results/summary/strategies.{csv,json}` | CSV / JSON | mean metrics per (experiment, preset/group, strategy) with timestamps and versions |
-| `results/qros/*.json` | quant-research-os run manifests (`qros.run-manifest/1`) | ingest with `qros ingest results/qros/<file>.json` |
+| `results/summary/strategies.{csv,json}` | CSV / JSON | mean metrics per (experiment, preset/group, strategy) with timestamps and versions; `n` counts every order run, and the means leave out orders without an arrival price (see below) |
+| `results/qros/*.json` | quant-research-os run manifests (`qros.run-manifest/1`) | ingest with `qros ingest results/qros/<file>.json`; `n_runs` counts like `n` above |
 | `results/calibration/*.json` | JSON | presets, fit, groups, replay parameters, parameter recovery |
 | `results/empirical/*` | CSV / JSON | TAQ aggregates: imbalance predictability, propagator, intraday curves, stock summary |
 | `results/rl/*`, `results/tuning/*` | NPZ / JSON | learned policies (Q tables, DQN weights), learning curves, tuning grids |
@@ -103,3 +103,9 @@ FROM taq_quotes WHERE ask > bid AND bid > 0 GROUP BY ALL ORDER BY sym, date;
 Every manifest and summary carries the package version, the model version (`MODEL_VERSION`, bumped whenever simulator
 or strategy behaviour changes), the git commit and UTC timestamps. Synthetic (simulation), historical (TAQ
 aggregates), backtest (replay) and live (none) results are labelled as such.
+
+Every published `rows.csv.gz` matches [schemas/execution_result.schema.json](../schemas/execution_result.schema.json);
+CI checks this with `python scripts/check_schema.py`, which also takes your own files. The costs are empty for orders
+whose simulated book was empty on both sides as the order arrived (no arrival price): 80 of the 133,800
+pre-registered simulator orders, in E3 and E4, medium preset. Every analysis leaves those seeds out for all strategies
+alike ([reports/RESULTS.md](../reports/RESULTS.md), "Deviations from the pre-registration").

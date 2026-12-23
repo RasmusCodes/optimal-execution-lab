@@ -29,7 +29,8 @@
     "figures": "python scripts/make_figures.py {theory|empirical|simulator|tutorial|cover|all}",
     "web_assets": "python scripts/build_web.py",
     "web_terminal": "python scripts/build_terminal.py [--test|--verify|--check] (React + TypeScript; needs mini-racer, not Node)",
-    "tutorial_math": "python scripts/check_math_rendering.py (renders docs/tutorial through GitHub's Markdown API; needs gh)"
+    "tutorial_math": "python scripts/check_math_rendering.py (renders docs/tutorial through GitHub's Markdown API; needs gh)",
+    "schema_check": "python scripts/check_schema.py [FILE.csv.gz ...] (published rows against schemas/execution_result.schema.json)"
   },
   "api": {
     "python": [
