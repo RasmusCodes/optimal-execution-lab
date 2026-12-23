@@ -219,7 +219,9 @@ export function ExecTab() {
       s.R = D;
       const pr = D.raw.predators;
       const predText = pr ? ` Predators: profit ${fmtUsd(pr.pnl, 0)} (marked to the mid at the end), ${fmtInt(pr.volume)} sh traded, ${fmtInt(pr.signal_wakes)} decisions with a large order detected.` : '';
-      status(`${stratLabel(strategy)} · ${preset} · seed ${seed} · ${fmtInt(D.parent.qty)} sh over ${fmtDur(hor)} · ${condText(c)}. Computed in ${fmt(res.ms / 1000, 2)} s in your browser (${fmt(res.bytes / 1024, 0)} KB).${predText}`);
+      // the simulated book can be empty on both sides as the order arrives: no arrival price, so no shortfall
+      const noArrival = isNum(D.metrics.arrival_mid) ? '' : ' No arrival price: the simulated book was empty on both sides when the order arrived, so the shortfall and its parts are undefined (the experiments leave such seeds out). Try another seed.';
+      status(`${stratLabel(strategy)} · ${preset} · seed ${seed} · ${fmtInt(D.parent.qty)} sh over ${fmtDur(hor)} · ${condText(c)}. Computed in ${fmt(res.ms / 1000, 2)} s in your browser (${fmt(res.bytes / 1024, 0)} KB).${predText}${noArrival}`, !!noArrival);
       setShown(true);
       setRsub(`book every ${bdt} s; own orders highlighted`);
       s.cursorX = 0;

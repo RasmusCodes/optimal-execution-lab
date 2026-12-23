@@ -23,10 +23,15 @@ interface Pair { key: string; n: number; diff: number; se: number; lo: number; h
 /** what the tables and charts show: a snapshot taken after each seed */
 interface View { rows: Row[]; strategies: string[]; skipped: Record<string, string> }
 
+/** Seeds whose simulated book was empty on both sides as the order arrived: no arrival price, so no costs. */
+function noArrivalSeeds(rows: Row[]): number[] {
+  return [...new Set(rows.filter((x) => !isNum(x.is_bps)).map((x) => x.seed as number))].sort((a, b) => a - b);
+}
+
 function summary(rows: Row[]): Sum[] {
   const keys = [...new Set(rows.map((x) => x.strategy as string))];
   return keys.map((k) => {
-    const rs = rows.filter((x) => x.strategy === k);
+    const rs = rows.filter((x) => x.strategy === k && isNum(x.is_bps));    // left out, as in the experiments
     const is = rs.map((x) => x.is_bps);
     const m = Object.fromEntries(METRICS.map((key) => [key, mean(rs.map((x) => x[key]))]));
     const s = sd(is);
@@ -146,7 +151,9 @@ export function CompareTab() {
       const v = predRows.filter((x) => x.strategy === k).map((x) => x.pred_pnl as number);
       return v.length ? `${stratLabel(k)} ${fmtUsd(v.reduce((a, b) => a + b, 0) / v.length, 0)}` : null;
     }).filter(Boolean).join(', ') + '.' : '';
-    status(`${s.stop ? 'Stopped' : 'Finished'}: ${done} seed${done === 1 ? '' : 's'} × ${s.strategies.length} strategies on ${preset}, ${condText(c)}, in ${fmt(el, 1)} s (${fmt(done ? el / done : 0, 2)} s per seed).${predText}${skipped ? ' ' + skipped : ''}`, !!skipped);
+    const gone = noArrivalSeeds(s.rows);
+    const goneText = gone.length ? ` Seed${gone.length === 1 ? '' : 's'} ${gone.join(', ')} had no arrival price (the simulated book was empty on both sides when the order arrived) and ${gone.length === 1 ? 'is' : 'are'} left out of the statistics, as in the experiments.` : '';
+    status(`${s.stop ? 'Stopped' : 'Finished'}: ${done} seed${done === 1 ? '' : 's'} × ${s.strategies.length} strategies on ${preset}, ${condText(c)}, in ${fmt(el, 1)} s (${fmt(done ? el / done : 0, 2)} s per seed).${predText}${goneText}${skipped ? ' ' + skipped : ''}`, !!skipped);
     s.running = false;
     setRunning(false);
   }

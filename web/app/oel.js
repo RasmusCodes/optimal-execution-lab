@@ -1710,10 +1710,14 @@ const DEFAULT_ON = ['immediate', 'passive', 'twap', 'vwap', 'ac', 'adaptive'];
 const METRICS = ['is_bps', 'spread_bps', 'drift_bps', 'impact_cost_bps', 'timing_cost_bps', 'fees_bps', 'maker_share', 'passive_fill_rate', 'completion_before_cleanup', 'markout_passive_60s_bps', 'exec_time', 'impact_end_bps', 'impact_post5m_bps'];
 const HORIZON_OPTIONS = meta_1.HORIZONS.map(([v, t]) => [String(v), t]);
 const BASE_OPTIONS = meta_1.STRATEGIES.map((s) => [s.key, s.label]);
+/** Seeds whose simulated book was empty on both sides as the order arrived: no arrival price, so no costs. */
+function noArrivalSeeds(rows) {
+    return [...new Set(rows.filter((x) => !(0, format_1.isNum)(x.is_bps)).map((x) => x.seed))].sort((a, b) => a - b);
+}
 function summary(rows) {
     const keys = [...new Set(rows.map((x) => x.strategy))];
     return keys.map((k) => {
-        const rs = rows.filter((x) => x.strategy === k);
+        const rs = rows.filter((x) => x.strategy === k && (0, format_1.isNum)(x.is_bps)); // left out, as in the experiments
         const is = rs.map((x) => x.is_bps);
         const m = Object.fromEntries(METRICS.map((key) => [key, (0, format_1.mean)(rs.map((x) => x[key]))]));
         const s = (0, format_1.sd)(is);
@@ -1846,7 +1850,9 @@ function CompareTab() {
             const v = predRows.filter((x) => x.strategy === k).map((x) => x.pred_pnl);
             return v.length ? `${(0, meta_1.stratLabel)(k)} ${(0, format_1.fmtUsd)(v.reduce((a, b) => a + b, 0) / v.length, 0)}` : null;
         }).filter(Boolean).join(', ') + '.' : '';
-        status(`${s.stop ? 'Stopped' : 'Finished'}: ${done} seed${done === 1 ? '' : 's'} × ${s.strategies.length} strategies on ${preset}, ${(0, meta_1.condText)(c)}, in ${(0, format_1.fmt)(el, 1)} s (${(0, format_1.fmt)(done ? el / done : 0, 2)} s per seed).${predText}${skipped ? ' ' + skipped : ''}`, !!skipped);
+        const gone = noArrivalSeeds(s.rows);
+        const goneText = gone.length ? ` Seed${gone.length === 1 ? '' : 's'} ${gone.join(', ')} had no arrival price (the simulated book was empty on both sides when the order arrived) and ${gone.length === 1 ? 'is' : 'are'} left out of the statistics, as in the experiments.` : '';
+        status(`${s.stop ? 'Stopped' : 'Finished'}: ${done} seed${done === 1 ? '' : 's'} × ${s.strategies.length} strategies on ${preset}, ${(0, meta_1.condText)(c)}, in ${(0, format_1.fmt)(el, 1)} s (${(0, format_1.fmt)(done ? el / done : 0, 2)} s per seed).${predText}${goneText}${skipped ? ' ' + skipped : ''}`, !!skipped);
         s.running = false;
         setRunning(false);
     }
@@ -2452,7 +2458,9 @@ function ExecTab() {
             s.R = D;
             const pr = D.raw.predators;
             const predText = pr ? ` Predators: profit ${(0, format_1.fmtUsd)(pr.pnl, 0)} (marked to the mid at the end), ${(0, format_1.fmtInt)(pr.volume)} sh traded, ${(0, format_1.fmtInt)(pr.signal_wakes)} decisions with a large order detected.` : '';
-            status(`${(0, meta_1.stratLabel)(strategy)} · ${preset} · seed ${seed} · ${(0, format_1.fmtInt)(D.parent.qty)} sh over ${(0, format_1.fmtDur)(hor)} · ${(0, meta_1.condText)(c)}. Computed in ${(0, format_1.fmt)(res.ms / 1000, 2)} s in your browser (${(0, format_1.fmt)(res.bytes / 1024, 0)} KB).${predText}`);
+            // the simulated book can be empty on both sides as the order arrives: no arrival price, so no shortfall
+            const noArrival = (0, format_1.isNum)(D.metrics.arrival_mid) ? '' : ' No arrival price: the simulated book was empty on both sides when the order arrived, so the shortfall and its parts are undefined (the experiments leave such seeds out). Try another seed.';
+            status(`${(0, meta_1.stratLabel)(strategy)} · ${preset} · seed ${seed} · ${(0, format_1.fmtInt)(D.parent.qty)} sh over ${(0, format_1.fmtDur)(hor)} · ${(0, meta_1.condText)(c)}. Computed in ${(0, format_1.fmt)(res.ms / 1000, 2)} s in your browser (${(0, format_1.fmt)(res.bytes / 1024, 0)} KB).${predText}${noArrival}`, !!noArrival);
             setShown(true);
             setRsub(`book every ${bdt} s; own orders highlighted`);
             s.cursorX = 0;
